@@ -1,0 +1,39 @@
+import { apiSlice } from './apiSlice';
+
+export interface TransactionItem {
+  productId: string;
+  quantity: number;
+}
+
+export interface CreateTransactionDto {
+  idempotencyKey: string;
+  storeId?: string;
+  sellerId: string;
+  customerId?: string;
+  type: 'SALE' | 'RETURN';
+  paymentMethod: 'CASH' | 'CARD' | 'DEBT';
+  promoCode?: string;
+  items: TransactionItem[];
+}
+
+export const transactionsApi = apiSlice.injectEndpoints({
+  endpoints: (builder) => ({
+    getTransactions: builder.query<any[], void>({
+      query: () => '/transactions',
+      providesTags: ['Transaction'],
+    }),
+    createTransaction: builder.mutation<any, CreateTransactionDto>({
+      query: (body) => ({
+        url: '/transactions',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Transaction', 'Product'],
+    }),
+  }),
+});
+
+export const {
+  useGetTransactionsQuery,
+  useCreateTransactionMutation,
+} = transactionsApi;
