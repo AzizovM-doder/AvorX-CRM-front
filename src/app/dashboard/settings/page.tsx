@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { toast } from 'sonner';
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Ном бояд ҳадди аққал 2 ҳарф бошад'),
@@ -84,7 +85,7 @@ export default function SettingsPage() {
       setTimeout(() => setSuccessMessage(null), 3000);
       reset({ ...values, password: '' });
     } catch (err: any) {
-      alert(err.data?.message || 'Хатогӣ ҳангоми навсозии профил');
+      toast.error(err.data?.message || 'Хатогӣ ҳангоми навсозии профил');
     }
   };
 
@@ -95,7 +96,7 @@ export default function SettingsPage() {
       const link = `https://t.me/AvorXBot?start=${res.token}`;
       window.open(link, '_blank');
     } catch (err) {
-      alert('Хатогӣ ҳангоми таҳияи токен');
+      toast.error('Хатогӣ ҳангоми таҳияи токен');
     }
   };
 

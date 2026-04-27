@@ -6,8 +6,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Save, Loader2, Package, Barcode, DollarSign, Database, Sparkles, FileText, AlertCircle } from 'lucide-react';
-import { useCreateProductMutation } from '@/store/api/productsApi';
+import { useCreateProductMutation, useUpdateProductMutation } from '@/store/api/productsApi';
 import { useGenerateDescriptionMutation } from '@/store/api/analyticsApi';
+import { toast } from 'sonner';
 
 const productSchema = z.object({
   name: z.string().min(2, 'Номи маҳсулот бояд ҳадди аққал 2 ҳарф бошад'),
@@ -25,10 +26,12 @@ type ProductFormValues = z.infer<typeof productSchema>;
 interface ProductModalProps {
   isOpen: boolean;
   onClose: () => void;
+  editData?: any;
 }
 
-export function ProductModal({ isOpen, onClose }: ProductModalProps) {
-  const [createProduct, { isLoading }] = useCreateProductMutation();
+export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
+  const [createProduct, { isLoading: isCreating }] = useCreateProductMutation();
+  const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
   const [generateDescription, { isLoading: isGenerating }] = useGenerateDescriptionMutation();
   
   const { register, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<ProductFormValues>({
@@ -38,17 +41,44 @@ export function ProductModal({ isOpen, onClose }: ProductModalProps) {
     }
   });
 
+  React.useEffect(() => {
+    if (editData) {
+      reset({
+        name: editData.name,
+        barcode: editData.barcode || '',
+        costPrice: Number(editData.costPrice),
+        minPrice: Number(editData.minPrice),
+        maxPrice: Number(editData.maxPrice),
+        quantity: Number(editData.quantity),
+        minStock: Number(editData.minStock || 5),
+        description: editData.description || '',
+      });
+    } else {
+      reset({
+        name: '',
+        barcode: '',
+        costPrice: 0,
+        minPrice: 0,
+        maxPrice: 0,
+        quantity: 0,
+        minStock: 5,
+        description: '',
+      });
+    }
+  }, [editData, reset, isOpen]);
+
   const productName = watch('name');
 
   const handleGenerateDescription = async () => {
     if (!productName || productName.length < 2) {
-      alert('Лутфан аввал номи маҳсулотро ворид кунед');
+      toast.error('Лутфан аввал номи маҳсулотро ворид кунед');
       return;
     }
     try {
       const result = await generateDescription({ name: productName }).unwrap();
       if (result.description) {
         setValue('description', result.description);
+        toast.success('Тавсиф тавлид шуд');
       }
     } catch (err) {
       console.error('Failed to generate description', err);
@@ -57,13 +87,20 @@ export function ProductModal({ isOpen, onClose }: ProductModalProps) {
 
   const onSubmit = async (data: ProductFormValues) => {
     try {
-      await createProduct(data).unwrap();
-      reset();
+      if (editData) {
+        await updateProduct({ id: editData.id, body: data }).unwrap();
+        toast.success('Маҳсулот нав карда шуд');
+      } else {
+        await createProduct(data).unwrap();
+        toast.success('Маҳсулот илова карда шуд');
+      }
       onClose();
     } catch (err: any) {
-      alert(err.data?.message || 'Хатогӣ ҳангоми сохтани маҳсулот');
+      toast.error(err.data?.message || 'Хатогӣ ҳангоми захираи маҳсулот');
     }
   };
+
+  const isLoading = isCreating || isUpdating;
 
   return (
     <AnimatePresence>
@@ -89,7 +126,9 @@ export function ProductModal({ isOpen, onClose }: ProductModalProps) {
                   <Package className="w-6 h-6 text-amber-500" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white uppercase tracking-tight">Маҳсулоти Нав</h3>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-tight">
+                    {editData ? 'Таҳрири маҳсулот' : 'Маҳсулоти Нав'}
+                  </h3>
                   <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-0.5">Industrial Inventory Management</p>
                 </div>
               </div>
@@ -222,7 +261,7 @@ export function ProductModal({ isOpen, onClose }: ProductModalProps) {
                   className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 active:scale-[0.98] disabled:opacity-50"
                 >
                   {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6" />}
-                  ИЛОВА КАРДАНИ МАҲСУЛОТ
+                  {editData ? 'ЗАХИРА КАРДАНИ ТАҒЙИРОТ' : 'ИЛОВА КАРДАНИ МАҲСУЛОТ'}
                 </button>
               </div>
             </form>

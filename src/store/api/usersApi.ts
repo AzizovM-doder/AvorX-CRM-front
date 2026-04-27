@@ -28,7 +28,32 @@ export const usersApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['User'],
     }),
+    getStaff: builder.query<UserProfile[], void>({
+      query: () => '/users/staff',
+      providesTags: ['User'],
+    }),
+    createStaff: builder.mutation<UserProfile, any>({
+      query: (body) => ({
+        url: '/users/staff',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['User'],
+    }),
+    removeStaff: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/users/staff/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['User'],
+    }),
   }),
 });
 
-export const { useGetMeQuery, useUpdateProfileMutation } = usersApi;
+export const { 
+  useGetMeQuery, 
+  useUpdateProfileMutation,
+  useGetStaffQuery,
+  useCreateStaffMutation,
+  useRemoveStaffMutation
+} = usersApi;

@@ -111,3 +111,47 @@ body {
   color: var(--primary);
   margin-left: 2px;
 }
+
+/* ─── Premium Toast Styles ───────────────────────────────────── */
+[data-sonner-toast] {
+  font-family: var(--font-sans) !important;
+}
+
+[data-sonner-toast].toast-success {
+  border-left: 3px solid #10b981 !important;
+}
+[data-sonner-toast].toast-success [data-icon] svg {
+  color: #10b981 !important;
+}
+
+[data-sonner-toast].toast-error {
+  border-left: 3px solid #ef4444 !important;
+}
+[data-sonner-toast].toast-error [data-icon] svg {
+  color: #ef4444 !important;
+}
+
+[data-sonner-toast].toast-warning {
+  border-left: 3px solid #fbbf24 !important;
+}
+[data-sonner-toast].toast-warning [data-icon] svg {
+  color: #fbbf24 !important;
+}
+
+[data-sonner-toast].toast-info {
+  border-left: 3px solid #60a5fa !important;
+}
+[data-sonner-toast].toast-info [data-icon] svg {
+  color: #60a5fa !important;
+}
+
+/* Close button */
+[data-sonner-toast] [data-close-button] {
+  background: rgb(30 41 59) !important;
+  border-color: rgb(51 65 85) !important;
+  color: rgb(148 163 184) !important;
+}
+[data-sonner-toast] [data-close-button]:hover {
+  background: rgb(51 65 85) !important;
+  color: rgb(248 250 252) !important;
+}

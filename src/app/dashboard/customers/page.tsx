@@ -2,32 +2,46 @@
 
 import React, { useState } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { useGetCustomersQuery, useCreateCustomerMutation } from '@/store/api/customersApi';
+import { useGetCustomersQuery, useCreateCustomerMutation, useDeleteCustomerMutation } from '@/store/api/customersApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
-import { Users, Plus, Phone, CreditCard, Search, Loader2 } from 'lucide-react';
+import { Users, Plus, Phone, CreditCard, Search, Loader2, Edit2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { CustomerModal } from '@/components/customers/CustomerModal';
+import { ConfirmModal } from '@/components/ui/ConfirmModal';
 
 export default function CustomersPage() {
   const { user } = useSelector((state: RootState) => state.auth);
   const { data: customers = [], isLoading } = useGetCustomersQuery();
-  const [createCustomer, { isLoading: isCreating }] = useCreateCustomerMutation();
+  const [deleteCustomer, { isLoading: isDeleting }] = useDeleteCustomerMutation();
   
-  const [showAddModal, setShowAddModal] = useState(false);
-  const [newName, setNewName] = useState('');
-  const [newPhone, setNewPhone] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingCustomer, setEditingCustomer] = useState<any>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const handleAddCustomer = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user) return;
+  const handleEdit = (customer: any) => {
+    setEditingCustomer(customer);
+    setIsModalOpen(true);
+  };
+
+  const handleDelete = (id: string) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteId) return;
     try {
-      await createCustomer({ storeId: user.storeId!, name: newName, phone: newPhone }).unwrap();
-      setShowAddModal(false);
-      setNewName('');
-      setNewPhone('');
+      await deleteCustomer(deleteId).unwrap();
+      toast.success('Мизоҷ муваффақона нест карда шуд');
+      setDeleteId(null);
     } catch (err) {
-      toast.error('Хатогӣ ҳангоми иловаи мизоҷ');
+      toast.error('Хатогӣ ҳангоми нест кардани мизоҷ');
     }
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingCustomer(null);
   };
 
   return (
@@ -42,13 +56,28 @@ export default function CustomersPage() {
             <p className="text-slate-500 text-sm mt-1">Идоракунии пойгоҳи мизоҷон ва қарзҳо</p>
           </div>
           <button 
-            onClick={() => setShowAddModal(true)}
+            onClick={() => setIsModalOpen(true)}
             className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
           >
             <Plus className="w-5 h-5" />
             МИЗОҶИ НАВ
           </button>
         </header>
+
+        <CustomerModal 
+          isOpen={isModalOpen} 
+          onClose={closeModal} 
+          editData={editingCustomer}
+        />
+
+        <ConfirmModal 
+          isOpen={!!deleteId} 
+          onClose={() => setDeleteId(null)} 
+          onConfirm={confirmDelete}
+          title="Нест кардани мизоҷ"
+          message="Оё шумо дар ҳақиқат мехоҳед ин мизоҷро нест кунед? Ин амалро баргардонида намешавад."
+          isLoading={isDeleting}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
@@ -58,7 +87,7 @@ export default function CustomersPage() {
           <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
             <div className="text-amber-500/50 text-xs font-bold uppercase tracking-widest mb-1">Қарзи умумӣ</div>
             <div className="text-3xl font-space font-bold text-amber-500">
-              {customers.reduce((sum, c) => sum + Number(c.totalDebt), 0).toLocaleString()} <span className="text-sm font-sans">TJS</span>
+              {customers.reduce((sum, c) => sum + Number(c.totalDebt || 0), 0).toLocaleString()} <span className="text-sm font-sans">TJS</span>
             </div>
           </div>
         </div>
@@ -70,19 +99,20 @@ export default function CustomersPage() {
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Ном</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Телефон</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Қарз</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Амалҳо</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
               {isLoading ? (
                 <tr>
-                  <td colSpan={3} className="px-6 py-12 text-center text-slate-600">
+                  <td colSpan={4} className="px-6 py-12 text-center text-slate-600">
                     <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 opacity-20" />
                     Боргирӣ...
                   </td>
                 </tr>
               ) : customers.length === 0 ? (
                 <tr>
-                  <td colSpan={3} className="px-6 py-12 text-center text-slate-600 font-medium">Мизоҷон ёфт нашуданд</td>
+                  <td colSpan={4} className="px-6 py-12 text-center text-slate-600 font-medium">Мизоҷон ёфт нашуданд</td>
                 </tr>
               ) : customers.map((customer) => (
                 <tr key={customer.id} className="hover:bg-slate-800/30 transition-colors group">
@@ -97,7 +127,25 @@ export default function CustomersPage() {
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className={`font-space font-bold ${Number(customer.totalDebt) > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
-                      {Number(customer.totalDebt).toLocaleString()} TJS
+                      {Number(customer.totalDebt || 0).toLocaleString()} TJS
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 text-right">
+                    <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button 
+                        onClick={() => handleEdit(customer)}
+                        className="p-2 text-blue-400 hover:bg-blue-400/10 rounded-lg transition-all"
+                        title="Таҳрир"
+                      >
+                        <Edit2 size={16} />
+                      </button>
+                      <button 
+                        onClick={() => handleDelete(customer.id)}
+                        className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-all"
+                        title="Нест кардан"
+                      >
+                        <Trash2 size={16} />
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -107,54 +155,6 @@ export default function CustomersPage() {
         </div>
       </div>
 
-      {/* Add Modal */}
-      {showAddModal && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] flex items-center justify-center p-6">
-          <div className="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-8 shadow-2xl shadow-amber-500/5">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <Users className="text-amber-500" />
-              Мизоҷи нав
-            </h2>
-            <form onSubmit={handleAddCustomer} className="space-y-5">
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Ном</label>
-                <input 
-                  type="text" 
-                  className="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 px-4 text-slate-200 focus:outline-none focus:border-amber-500/50 transition-all"
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Телефон (ихтиёрӣ)</label>
-                <input 
-                  type="text" 
-                  className="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 px-4 text-slate-200 focus:outline-none focus:border-amber-500/50 transition-all"
-                  value={newPhone}
-                  onChange={(e) => setNewPhone(e.target.value)}
-                />
-              </div>
-              <div className="flex gap-4 pt-4">
-                <button 
-                  type="button" 
-                  onClick={() => setShowAddModal(false)}
-                  className="flex-1 px-6 py-4 rounded-2xl border border-slate-800 text-slate-400 font-bold hover:bg-slate-800 transition-all"
-                >
-                  БЕКОР
-                </button>
-                <button 
-                  type="submit"
-                  disabled={isCreating}
-                  className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-4 rounded-2xl transition-all disabled:opacity-50 flex items-center justify-center"
-                >
-                  {isCreating ? <Loader2 className="w-5 h-5 animate-spin" /> : 'САБТ'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </DashboardLayout>
   );
 }

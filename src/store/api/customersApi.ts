@@ -21,7 +21,27 @@ export const customersApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Customer' as any],
     }),
+    updateCustomer: builder.mutation<Customer, Partial<Customer> & { id: string }>({
+      query: ({ id, ...body }) => ({
+        url: `/customers/${id}`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['Customer' as any],
+    }),
+    deleteCustomer: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/customers/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Customer' as any],
+    }),
   }),
 });
 
-export const { useGetCustomersQuery, useCreateCustomerMutation } = customersApi;
+export const { 
+  useGetCustomersQuery, 
+  useCreateCustomerMutation,
+  useUpdateCustomerMutation,
+  useDeleteCustomerMutation
+} = customersApi;

@@ -5,13 +5,45 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { useGetProductsQuery } from '@/store/api/productsApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
-import { Package, Plus, Search, AlertTriangle, Loader2 } from 'lucide-react';
+import { Package, Plus, Search, AlertTriangle, Loader2, Edit2, Trash2 } from 'lucide-react';
 import { ProductModal } from '@/components/inventory/ProductModal';
+import { useDeleteProductMutation } from '@/store/api/productsApi';
+import { toast } from 'sonner';
+import { ConfirmModal } from '@/components/ui/ConfirmModal';
 
 export default function InventoryPage() {
   const { user } = useSelector((state: RootState) => state.auth);
   const { data: products = [], isLoading } = useGetProductsQuery();
+  const [deleteProduct, { isLoading: isDeleting }] = useDeleteProductMutation();
+  
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<any>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
+  const handleEdit = (product: any) => {
+    setEditingProduct(product);
+    setIsModalOpen(true);
+  };
+
+  const handleDelete = (id: string) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteId) return;
+    try {
+      await deleteProduct(deleteId).unwrap();
+      toast.success('Маҳсулот муваффақона нест карда шуд');
+      setDeleteId(null);
+    } catch (err) {
+      toast.error('Хатогӣ ҳангоми нест кардани маҳсулот');
+    }
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingProduct(null);
+  };
 
   return (
     <DashboardLayout>
@@ -35,7 +67,17 @@ export default function InventoryPage() {
 
         <ProductModal 
           isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
+          onClose={closeModal}
+          editData={editingProduct}
+        />
+
+        <ConfirmModal 
+          isOpen={!!deleteId} 
+          onClose={() => setDeleteId(null)} 
+          onConfirm={confirmDelete}
+          title="Нест кардани маҳсулот"
+          message="Оё шумо дар ҳақиқат мехоҳед ин маҳсулотро нест кунед? Ин амалро баргардонида намешавад."
+          isLoading={isDeleting}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -46,13 +88,13 @@ export default function InventoryPage() {
           <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
             <div className="text-amber-500/50 text-xs font-bold uppercase tracking-widest mb-1">Миқдори умумӣ</div>
             <div className="text-3xl font-space font-bold text-white">
-              {products.reduce((sum, p) => sum + p.quantity, 0)}
+              {products.reduce((sum, p) => sum + Number(p.quantity), 0)}
             </div>
           </div>
           <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
             <div className="text-red-500/50 text-xs font-bold uppercase tracking-widest mb-1">Камбуд дар анбор</div>
             <div className="text-3xl font-space font-bold text-red-400">
-              {products.filter(p => p.quantity <= p.minStock).length}
+              {products.filter(p => Number(p.quantity) <= (p.minStock || 5)).length}
             </div>
           </div>
         </div>
@@ -64,20 +106,21 @@ export default function InventoryPage() {
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Маҳсулот</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Штрих-код</th>
                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Миқдор</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Нарх (Max)</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Нарх (Max)</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Амалҳо</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
               {isLoading ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-slate-600">
+                  <td colSpan={5} className="px-6 py-12 text-center text-slate-600">
                     <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 opacity-20" />
                     Боргирӣ...
                   </td>
                 </tr>
               ) : products.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-slate-600 font-medium">Маҳсулот ёфт нашуд</td>
+                  <td colSpan={5} className="px-6 py-12 text-center text-slate-600 font-medium">Маҳсулот ёфт нашуд</td>
                 </tr>
               ) : products.map((product) => (
                 <tr key={product.id} className="hover:bg-slate-800/30 transition-colors group">
@@ -89,15 +132,33 @@ export default function InventoryPage() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <span className={`font-space font-bold ${product.quantity <= product.minStock ? 'text-red-400' : 'text-emerald-400'}`}>
+                      <span className={`font-space font-bold ${Number(product.quantity) <= (product.minStock || 5) ? 'text-red-400' : 'text-emerald-400'}`}>
                         {product.quantity}
                       </span>
-                      {product.quantity <= product.minStock && <AlertTriangle className="w-4 h-4 text-red-500" />}
+                      {Number(product.quantity) <= (product.minStock || 5) && <AlertTriangle className="w-4 h-4 text-red-500" />}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className="font-space font-bold text-white">
+                      {Number(product.maxPrice).toLocaleString()} TJS
                     </div>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <div className="font-space font-bold text-white">
-                      {Number(product.maxPrice).toLocaleString()} TJS
+                    <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button 
+                        onClick={() => handleEdit(product)}
+                        className="p-2 text-blue-400 hover:bg-blue-400/10 rounded-lg transition-all"
+                        title="Таҳрир"
+                      >
+                        <Edit2 size={16} />
+                      </button>
+                      <button 
+                        onClick={() => handleDelete(product.id)}
+                        className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-all"
+                        title="Нест кардан"
+                      >
+                        <Trash2 size={16} />
+                      </button>
                     </div>
                   </td>
                 </tr>

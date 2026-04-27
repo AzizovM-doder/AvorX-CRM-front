@@ -23,6 +23,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { PromoInput } from '@/components/pos/PromoInput';
 import { PromoCode } from '@/store/api/promoApi';
+import { toast } from 'sonner';
 
 interface CartItem {
   id: string;
@@ -90,7 +91,7 @@ export default function POSPage() {
   const handleCheckout = async () => {
     if (cart.length === 0 || !user) return;
     if (paymentMethod === 'DEBT' && !customerId) {
-      alert('Барои пардохти қарзӣ лутфан мизоҷро интихоб кунед! ⚠️');
+      toast.warning('Барои пардохти қарзӣ лутфан мизоҷро интихоб кунед! ⚠️');
       return;
     }
     
@@ -113,10 +114,10 @@ export default function POSPage() {
       setCustomerId('');
       setPaymentMethod('CASH');
       setAppliedPromo(null);
-      alert('Фурӯш бомуваффақият анҷом ёфт! ✅');
+      toast.success('Фурӯш бомуваффақият анҷом ёфт! ✅');
     } catch (err: any) {
       const message = err.data?.message || 'Хатогӣ ҳангоми фурӯш';
-      alert(`Хатогӣ: ${message} ❌`);
+      toast.error(`Хатогӣ: ${message} ❌`);
     }
   };
 

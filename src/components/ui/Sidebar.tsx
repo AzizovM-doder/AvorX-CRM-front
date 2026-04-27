@@ -89,7 +89,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
         {/* AMBER: CORE (POS, Customers, History, Inventory) */}
         <NavLink item={{ name: 'Дастгоҳ', href: '/dashboard', icon: LayoutDashboard }} isActive={pathname === '/dashboard'} colorClass="bg-amber-500" />
 
-        {mounted && (user?.role === 'MANAGER' || user?.role === 'SELLER') && (
+        {mounted && (user?.role === 'SUPERADMIN' || user?.role === 'MANAGER' || user?.role === 'SELLER') && (
           <>
             <NavLink item={{ name: 'POS (Фурӯш)', href: '/dashboard/pos', icon: ShoppingCart }} isActive={pathname === '/dashboard/pos'} colorClass="bg-amber-500" />
             <NavLink item={{ name: 'Мизоҷон', href: '/dashboard/customers', icon: Users }} isActive={pathname === '/dashboard/customers'} colorClass="bg-amber-500" />
@@ -98,7 +98,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 
         <NavLink item={{ name: 'Таърих', href: '/dashboard/history', icon: History }} isActive={pathname === '/dashboard/history'} colorClass="bg-amber-500" />
 
-        {mounted && user?.role === 'MANAGER' && (
+        {mounted && (user?.role === 'SUPERADMIN' || user?.role === 'MANAGER') && (
           <NavLink item={{ name: 'Анбор', href: '/dashboard/inventory', icon: Package }} isActive={pathname === '/dashboard/inventory'} colorClass="bg-amber-500" />
         )}
 
@@ -118,6 +118,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
             <NavLink item={{ name: 'AI Чат', href: '/dashboard/ai-chat', icon: Bot }} isActive={pathname === '/dashboard/ai-chat'} colorClass="bg-purple-500" />
             <NavLink item={{ name: 'Аналитика', href: '/dashboard/analytics', icon: BarChart3 }} isActive={pathname === '/dashboard/analytics'} colorClass="bg-purple-500" />
             <NavLink item={{ name: 'Ҳисоботҳо', href: '/dashboard/reports', icon: FileText }} isActive={pathname === '/dashboard/reports'} colorClass="bg-purple-500" />
+            <NavLink item={{ name: 'Гурӯҳ', href: '/dashboard/users', icon: Users }} isActive={pathname === '/dashboard/users'} colorClass="bg-purple-500" />
           </>
         )}
 

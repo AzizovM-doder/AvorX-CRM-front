@@ -7,23 +7,40 @@ import PurchaseOrderForm from '../../../components/procurement/PurchaseOrderForm
 import { useGetPurchaseOrdersQuery, useUpdatePOStatusMutation, useDeletePurchaseOrderMutation } from '../../../store/api/procurementApi';
 import { useAppSelector } from '../../../store/hooks';
 import { Package, CheckCircle, Edit2, Trash2 } from 'lucide-react';
+import { ConfirmModal } from '../../../components/ui/ConfirmModal';
+import { toast } from 'sonner';
 
 export default function ProcurementPage() {
   const storeId = useAppSelector((state) => state.auth.user?.storeId);
   const { data: pos, refetch } = useGetPurchaseOrdersQuery(storeId || '', { skip: !storeId });
   const [updateStatus, { isLoading: isUpdating }] = useUpdatePOStatusMutation();
-  const [deletePO] = useDeletePurchaseOrderMutation();
+  const [deletePO, { isLoading: isDeleting }] = useDeletePurchaseOrderMutation();
   
   const [editingPo, setEditingPo] = useState<any>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const handleReceive = async (id: string) => {
     if (!storeId) return;
-    await updateStatus({ id, storeId, status: 'RECEIVED' });
+    try {
+      await updateStatus({ id, storeId, status: 'RECEIVED' }).unwrap();
+      toast.success('Фармоиш қабул шуд');
+    } catch (err) {
+      toast.error('Хатогӣ ҳангоми қабули фармоиш');
+    }
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Дар ҳақиқат мехоҳед ин фармоишро нест кунед?')) {
-      await deletePO({ id, storeId: storeId || '' });
+  const handleDelete = (id: string) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteId || !storeId) return;
+    try {
+      await deletePO({ id: deleteId, storeId }).unwrap();
+      toast.success('Фармоиш нест карда шуд');
+      setDeleteId(null);
+    } catch (err) {
+      toast.error('Хатогӣ ҳангоми нест кардани фармоиш');
     }
   };
 
@@ -106,6 +123,14 @@ export default function ProcurementPage() {
             </div>
           </div>
         </div>
+        <ConfirmModal 
+          isOpen={!!deleteId} 
+          onClose={() => setDeleteId(null)} 
+          onConfirm={confirmDelete}
+          title="Нест кардани фармоиш"
+          message="Оё шумо дар ҳақиқат мехоҳед ин фармоишро нест кунед? Ин амалро баргардонида намешавад."
+          isLoading={isDeleting}
+        />
       </div>
     </DashboardLayout>
   );

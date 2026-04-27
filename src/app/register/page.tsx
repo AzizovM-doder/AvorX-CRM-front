@@ -8,6 +8,7 @@ import { setCredentials } from '@/store/slices/authSlice';
 import { Lock, Phone, User, ArrowRight, ShieldCheck, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { toast } from 'sonner';
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
@@ -24,7 +25,7 @@ export default function RegisterPage() {
       dispatch(setCredentials({ user: result.user, token: result.access_token }));
       router.push('/dashboard');
     } catch (err: any) {
-      alert(err.data?.message || 'Хатогӣ ҳангоми бақайдгирӣ');
+      toast.error(err.data?.message || 'Хатогӣ ҳангоми бақайдгирӣ');
     }
   };
 
