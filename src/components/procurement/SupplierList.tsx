@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useGetSuppliersQuery, useCreateSupplierMutation, useUpdateSupplierMutation, useDeleteSupplierMutation } from '../../store/api/procurementApi';
+import { useGetSuppliersQuery, useCreateSupplierMutation, useUpdateSupplierMutation, useDeleteSupplierMutation } from '@/store/api/procurementApi';
 import { Plus, Users, Phone, Edit2, Trash2 } from 'lucide-react';
-import { useAppSelector } from '../../store/hooks';
+import { useAppSelector } from '@/store/hooks';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { toast } from 'sonner';
 

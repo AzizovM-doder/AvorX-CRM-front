@@ -21,6 +21,7 @@ export interface AuditResponse {
 }
 
 export const auditApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getAuditLogs: builder.query<AuditResponse, { limit?: number; offset?: number; storeId?: string }>({
       query: (params) => ({

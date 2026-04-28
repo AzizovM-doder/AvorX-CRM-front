@@ -1,4 +1,4 @@
-import { useGetCurrentSubscriptionQuery, SubscriptionTier } from '../store/api/subscriptionApi';
+import { useGetCurrentSubscriptionQuery, useGetLimitsStatusQuery, SubscriptionTier } from '../store/api/subscriptionApi';
 import { useMemo } from 'react';
 
 const TIER_ORDER: Record<SubscriptionTier, number> = {
@@ -10,7 +10,8 @@ const TIER_ORDER: Record<SubscriptionTier, number> = {
 };
 
 export const useSubscription = () => {
-  const { data, isLoading, error } = useGetCurrentSubscriptionQuery();
+  const { data, isLoading: subLoading, error: subError } = useGetCurrentSubscriptionQuery();
+  const { data: limits, isLoading: limitsLoading } = useGetLimitsStatusQuery();
 
   const currentTier = data?.subscription?.tier || SubscriptionTier.FREE;
 
@@ -22,13 +23,26 @@ export const useSubscription = () => {
     return data?.features.some(f => f.feature === featureName && f.enabled) || false;
   }, [data?.features]);
 
+  const checkLimit = useMemo(() => (type: 'products' | 'users') => {
+    if (!limits) return { isReached: false, current: 0, limit: 0 };
+    const status = limits[type];
+    return {
+      isReached: status.current >= status.limit,
+      current: status.current,
+      limit: status.limit,
+      percent: Math.min(100, Math.round((status.current / status.limit) * 100)),
+    };
+  }, [limits]);
+
   return {
     subscription: data?.subscription,
     features: data?.features,
+    limits,
     currentTier,
-    isLoading,
-    error,
+    isLoading: subLoading || limitsLoading,
+    error: subError,
     isAtLeast,
     isFeatureEnabled,
+    checkLimit,
   };
 };

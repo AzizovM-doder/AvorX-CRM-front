@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLazyValidatePromoQuery, PromoCode } from '../../store/api/promoApi';
+import { useValidatePromoMutation, PromoCode } from '../../store/api/promoApi';
 import { Tag, CheckCircle2, XCircle } from 'lucide-react';
 
 interface PromoInputProps {
@@ -11,12 +11,12 @@ interface PromoInputProps {
 export const PromoInput: React.FC<PromoInputProps> = ({ onApply }) => {
   const [code, setCode] = useState('');
   const [appliedPromo, setAppliedPromo] = useState<PromoCode | null>(null);
-  const [trigger, { isLoading, error }] = useLazyValidatePromoQuery();
+  const [validatePromo, { isLoading, error }] = useValidatePromoMutation();
 
   const handleApply = async () => {
     if (!code) return;
     try {
-      const result = await trigger(code).unwrap();
+      const result = await validatePromo(code).unwrap();
       setAppliedPromo(result);
       onApply(result);
     } catch (err) {
@@ -53,14 +53,14 @@ export const PromoInput: React.FC<PromoInputProps> = ({ onApply }) => {
             disabled={!code || isLoading}
             className="px-4 py-2 bg-slate-800 text-slate-100 font-semibold rounded-xl hover:bg-slate-700 active:scale-95 transition-all disabled:opacity-50"
           >
-            {isLoading ? '...' : 'Apply'}
+            {isLoading ? '...' : 'Қабул'}
           </button>
         ) : (
           <button
             onClick={handleRemove}
             className="px-4 py-2 bg-red-500/10 text-red-400 font-semibold rounded-xl hover:bg-red-500/20 active:scale-95 transition-all"
           >
-            Remove
+            Нест кардан
           </button>
         )}
       </div>
@@ -68,14 +68,14 @@ export const PromoInput: React.FC<PromoInputProps> = ({ onApply }) => {
       {appliedPromo && (
         <div className="mt-2 flex items-center gap-2 text-sm text-green-400">
           <CheckCircle2 className="h-4 w-4" />
-          <span>Скидка {appliedPromo.value}% применена</span>
+          <span>Тахфифи {appliedPromo.value}% қабул шуд</span>
         </div>
       )}
 
       {error && !appliedPromo && (
         <div className="mt-2 flex items-center gap-2 text-sm text-red-400">
           <XCircle className="h-4 w-4" />
-          <span>Невалидный код</span>
+          <span>Код нодуруст аст</span>
         </div>
       )}
     </div>

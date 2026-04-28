@@ -24,10 +24,26 @@ export interface FeatureAccess {
   enabled: boolean;
 }
 
+export interface LimitStatus {
+  current: number;
+  limit: number;
+}
+
+export interface LimitsResponse {
+  products: LimitStatus;
+  users: LimitStatus;
+  tier: SubscriptionTier;
+}
+
 export const subscriptionApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getCurrentSubscription: builder.query<{ subscription: Subscription | null; features: FeatureAccess[] }, void>({
       query: () => '/subscriptions/current',
+      providesTags: ['Subscription'],
+    }),
+    getLimitsStatus: builder.query<LimitsResponse, void>({
+      query: () => '/subscriptions/my-limits',
       providesTags: ['Subscription'],
     }),
     activateMockSubscription: builder.mutation<Subscription, { tier: SubscriptionTier; days: number }>({
@@ -38,10 +54,24 @@ export const subscriptionApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Subscription'],
     }),
+    createSubscriptionRequest: builder.mutation<any, void>({
+      query: () => ({
+        url: '/subscriptions/requests',
+        method: 'POST',
+      }),
+      invalidatesTags: ['Subscription'],
+    }),
+    getMySubscriptionRequests: builder.query<any[], void>({
+      query: () => '/subscriptions/requests/my',
+      providesTags: ['Subscription'],
+    }),
   }),
 });
 
 export const {
   useGetCurrentSubscriptionQuery,
+  useGetLimitsStatusQuery,
   useActivateMockSubscriptionMutation,
+  useCreateSubscriptionRequestMutation,
+  useGetMySubscriptionRequestsQuery,
 } = subscriptionApi;

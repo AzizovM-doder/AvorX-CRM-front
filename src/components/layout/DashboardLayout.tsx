@@ -8,10 +8,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useGetProfileQuery } from '@/store/api/authApi';
 import { useDispatch } from 'react-redux';
 import { updateUser } from '@/store/slices/authSlice';
+import { usePathname, useRouter } from 'next/navigation';
+import { useGetCurrentSubscriptionQuery } from '@/store/api/subscriptionApi';
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const dispatch = useDispatch();
+  const router = useRouter();
+  const pathname = usePathname();
   
   // Force sync profile on every dashboard load to prevent stale LocalStorage roles
   const { data: profile } = useGetProfileQuery(undefined, {
@@ -19,11 +23,41 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     pollingInterval: 30000, // Sync every 30s
   });
 
+  const { data: subData, isLoading: subLoading, isFetching: subFetching } = useGetCurrentSubscriptionQuery(undefined, {
+    skip: !profile,
+  });
+
   useEffect(() => {
     if (profile) {
       dispatch(updateUser(profile));
     }
   }, [profile, dispatch]);
+
+  useEffect(() => {
+    if (profile && !subLoading && !subFetching) {
+      const isSuperAdmin = profile.role === 'SUPERADMIN';
+      
+      // console.log('[RedirectCheck]', { pathname, role: profile.role, isSuperAdmin });
+
+      if (isSuperAdmin) {
+        if (pathname === '/subscription-request') {
+          router.push('/dashboard');
+        }
+        return; // SuperAdmin never gets restricted
+      }
+
+      // Only check subscription for regular users
+      const hasActiveSub = subData?.subscription?.isActive && new Date(subData.subscription.endsAt) > new Date();
+      
+      if (!hasActiveSub && pathname !== '/subscription-request') {
+        router.push('/subscription-request');
+      }
+      
+      if (hasActiveSub && pathname === '/subscription-request') {
+        router.push('/dashboard');
+      }
+    }
+  }, [profile, subData, subLoading, subFetching, pathname, router]);
 
   return (
     <div className="h-screen bg-slate-950 flex flex-col md:flex-row overflow-hidden">

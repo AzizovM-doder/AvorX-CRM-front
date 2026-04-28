@@ -6,10 +6,18 @@ export const apiSlice = createApi({
   baseQuery: fetchBaseQuery({ 
     baseUrl: '/api/v1',
     prepareHeaders: (headers, { getState }) => {
-      const token = (getState() as RootState).auth.token;
+      const state = getState() as RootState;
+      const token = state.auth.token;
+      const storeId = state.auth.user?.storeId;
+
       if (token) {
         headers.set('authorization', `Bearer ${token}`);
       }
+      
+      if (storeId) {
+        headers.set('x-tenant-id', storeId);
+      }
+      
       return headers;
     },
   }),

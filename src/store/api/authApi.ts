@@ -1,6 +1,7 @@
 import { apiSlice } from './apiSlice';
 
 export const authApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     login: builder.mutation<{ access_token: string; user: any }, { phone: string; pass: string }>({
       query: (credentials) => ({

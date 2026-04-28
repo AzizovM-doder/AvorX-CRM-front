@@ -9,6 +9,8 @@ import { X, Save, Loader2, Package, Barcode, DollarSign, Database, Sparkles, Fil
 import { useCreateProductMutation, useUpdateProductMutation } from '@/store/api/productsApi';
 import { useGenerateDescriptionMutation } from '@/store/api/analyticsApi';
 import { toast } from 'sonner';
+import { useSubscription } from '@/hooks/useSubscription';
+import Link from 'next/link';
 
 const productSchema = z.object({
   name: z.string().min(2, 'Номи маҳсулот бояд ҳадди аққал 2 ҳарф бошад'),
@@ -99,6 +101,10 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
       toast.error(err.data?.message || 'Хатогӣ ҳангоми захираи маҳсулот');
     }
   };
+
+  const { checkLimit } = useSubscription();
+  const productLimit = checkLimit('products');
+  const isLimitReached = !editData && productLimit.isReached;
 
   const isLoading = isCreating || isUpdating;
 
@@ -254,11 +260,22 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                 </div>
               </div>
 
+              {isLimitReached && (
+                <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-2xl flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+                  <div className="text-xs text-rose-400">
+                    <p className="font-bold uppercase tracking-widest mb-1">Лимити тарифӣ</p>
+                    <p>Шумо ба ҳадди ниҳоии маҳсулот ({productLimit.limit}) расидед. Барои илова кардани маҳсулоти нав тарифро нав кунед.</p>
+                    <Link href="/settings/subscription" className="inline-block mt-2 font-black underline underline-offset-2 hover:text-rose-300">НАВСОЗИИ ТАРИФ</Link>
+                  </div>
+                </div>
+              )}
+
               <div className="pt-4">
                 <button 
                   type="submit"
-                  disabled={isLoading}
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 active:scale-[0.98] disabled:opacity-50"
+                  disabled={isLoading || isLimitReached}
+                  className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
                 >
                   {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6" />}
                   {editData ? 'ЗАХИРА КАРДАНИ ТАҒЙИРОТ' : 'ИЛОВА КАРДАНИ МАҲСУЛОТ'}

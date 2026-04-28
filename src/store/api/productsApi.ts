@@ -12,6 +12,7 @@ export interface Product {
 }
 
 export const productsApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getProducts: builder.query<Product[], void>({
       query: () => '/products',

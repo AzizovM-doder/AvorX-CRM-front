@@ -30,6 +30,7 @@ export interface PurchaseOrder {
 }
 
 export const procurementApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getSuppliers: builder.query<Supplier[], string>({
       query: (storeId) => `/suppliers?storeId=${storeId}`,

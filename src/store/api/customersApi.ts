@@ -8,6 +8,7 @@ export interface Customer {
 }
 
 export const customersApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getCustomers: builder.query<Customer[], void>({
       query: () => '/customers',

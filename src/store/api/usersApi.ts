@@ -14,10 +14,19 @@ export interface UpdateProfileRequest {
   password?: string;
 }
 
+export interface UserPermissions {
+  pages: string[];
+}
+
 export const usersApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getMe: builder.query<UserProfile, void>({
       query: () => '/users/me',
+      providesTags: ['User'],
+    }),
+    getMyPermissions: builder.query<UserPermissions, void>({
+      query: () => '/users/me/permissions',
       providesTags: ['User'],
     }),
     updateProfile: builder.mutation<UserProfile, UpdateProfileRequest>({
@@ -55,5 +64,6 @@ export const {
   useUpdateProfileMutation,
   useGetStaffQuery,
   useCreateStaffMutation,
-  useRemoveStaffMutation
+  useRemoveStaffMutation,
+  useGetMyPermissionsQuery
 } = usersApi;

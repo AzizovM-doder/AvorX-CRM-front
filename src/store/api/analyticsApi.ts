@@ -26,6 +26,7 @@ export interface SellerPerformance {
 }
 
 export const analyticsApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getAnalyticsSummary: builder.query<AnalyticsSummary, { startDate?: string; endDate?: string }>({
       query: (params) => ({

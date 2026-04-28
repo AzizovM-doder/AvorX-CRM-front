@@ -17,12 +17,16 @@ import {
   ShieldAlert,
   Settings,
   Bot,
-  Truck
+  Truck,
+  Store,
+  CreditCard,
+  ShieldCheck
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '@/store';
 import { logout } from '@/store/slices/authSlice';
+import { useGetMyPermissionsQuery } from '@/store/api/usersApi';
 
 // Navigation logic is explicitly rendered below with role-based access control
 import { useEffect, useState } from 'react';
@@ -35,6 +39,9 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
   const router = useRouter();
   const { user } = useSelector((state: RootState) => state.auth);
   const [mounted, setMounted] = useState(false);
+  const { data: permissions, isLoading, isError } = useGetMyPermissionsQuery(undefined, {
+    skip: !user
+  });
 
   useEffect(() => {
     setMounted(true);
@@ -66,6 +73,16 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
     </Link>
   );
 
+  const NavSkeleton = () => (
+    <div className="px-3 py-2.5 flex items-center gap-4 animate-pulse">
+      <div className="w-5 h-5 bg-slate-800 rounded-md" />
+      <div className="h-4 bg-slate-800 rounded-md flex-1" />
+    </div>
+  );
+
+  // If backend is unreachable or returns an error, hide the sidebar per user request
+  if (isError) return null;
+
   return (
     <aside className="h-full w-64 bg-slate-950 border-r border-slate-800 flex flex-col overflow-y-auto">
       <div className="p-6">
@@ -86,49 +103,81 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
       </div>
 
       <nav className="flex-1 px-4 space-y-1 mt-4">
-        {/* AMBER: CORE (POS, Customers, History, Inventory) */}
-        <NavLink item={{ name: 'Дастгоҳ', href: '/dashboard', icon: LayoutDashboard }} isActive={pathname === '/dashboard'} colorClass="bg-amber-500" />
-
-        {mounted && (user?.role === 'SUPERADMIN' || user?.role === 'MANAGER' || user?.role === 'SELLER') && (
+        {mounted && (
           <>
-            <NavLink item={{ name: 'POS (Фурӯш)', href: '/dashboard/pos', icon: ShoppingCart }} isActive={pathname === '/dashboard/pos'} colorClass="bg-amber-500" />
-            <NavLink item={{ name: 'Мизоҷон', href: '/dashboard/customers', icon: Users }} isActive={pathname === '/dashboard/customers'} colorClass="bg-amber-500" />
+            {/* Loading state skeletons */}
+            {isLoading && (
+              <div className="space-y-1">
+                <NavSkeleton />
+                <NavSkeleton />
+                <NavSkeleton />
+                <NavSkeleton />
+                <NavSkeleton />
+              </div>
+            )}
+
+            {!isLoading && (
+              <>
+                {/* Common Items */}
+                <NavLink item={{ name: 'Дастгоҳ', href: '/dashboard', icon: LayoutDashboard }} isActive={pathname === '/dashboard'} colorClass="bg-amber-500" />
+                
+                {/* Dynamic Items based on Permissions */}
+                {permissions?.pages.includes('/dashboard/pos') && (
+                  <NavLink item={{ name: 'POS (Фурӯш)', href: '/dashboard/pos', icon: ShoppingCart }} isActive={pathname === '/dashboard/pos'} colorClass="bg-amber-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/customers') && (
+                  <NavLink item={{ name: 'Мизоҷон', href: '/dashboard/customers', icon: Users }} isActive={pathname === '/dashboard/customers'} colorClass="bg-amber-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/inventory') && (
+                  <NavLink item={{ name: 'Анбор', href: '/dashboard/inventory', icon: Package }} isActive={pathname === '/dashboard/inventory'} colorClass="bg-amber-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/promo') && (
+                  <NavLink item={{ name: 'Промокодҳо', href: '/dashboard/promo', icon: Ticket }} isActive={pathname === '/dashboard/promo'} colorClass="bg-emerald-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/procurement') && (
+                  <NavLink item={{ name: 'Таъминот', href: '/dashboard/procurement', icon: Truck }} isActive={pathname === '/dashboard/procurement'} colorClass="bg-blue-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/ai-chat') && (
+                  <NavLink item={{ name: 'AI Чат', href: '/dashboard/ai-chat', icon: Bot }} isActive={pathname === '/dashboard/ai-chat'} colorClass="bg-purple-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/analytics') && (
+                  <NavLink item={{ name: 'Аналитика', href: '/dashboard/analytics', icon: BarChart3 }} isActive={pathname === '/dashboard/analytics'} colorClass="bg-purple-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/reports') && (
+                  <NavLink item={{ name: 'Ҳисоботҳо', href: '/dashboard/reports', icon: FileText }} isActive={pathname === '/dashboard/reports'} colorClass="bg-purple-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/users') && (
+                  <NavLink item={{ name: 'Гурӯҳ', href: '/dashboard/users', icon: Users }} isActive={pathname === '/dashboard/users'} colorClass="bg-purple-500" />
+                )}
+
+                {/* Platform Admin Section */}
+                {user?.role === 'SUPERADMIN' && (
+                  <div className="pt-4 mt-4 border-t border-slate-900 space-y-1">
+                    <p className="px-3 text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] mb-2 ml-1">Администратори Платформа</p>
+                    {permissions?.pages.includes('/dashboard/admin') && (
+                      <NavLink item={{ name: 'Назорати Умумӣ', href: '/dashboard/admin', icon: LayoutDashboard }} isActive={pathname === '/dashboard/admin'} colorClass="bg-indigo-500" />
+                    )}
+                    {permissions?.pages.includes('/dashboard/stores') && (
+                      <NavLink item={{ name: 'Идоракунии Мағозаҳо', href: '/dashboard/stores', icon: Store }} isActive={pathname === '/dashboard/stores'} colorClass="bg-indigo-500" />
+                    )}
+                    {permissions?.pages.includes('/dashboard/subscriptions') && (
+                      <NavLink item={{ name: 'Обунаҳо ва Тарифҳо', href: '/dashboard/subscriptions', icon: CreditCard }} isActive={pathname === '/dashboard/subscriptions'} colorClass="bg-indigo-500" />
+                    )}
+                    {permissions?.pages.includes('/dashboard/audit') && (
+                      <NavLink item={{ name: 'Таърихи Амалҳо', href: '/dashboard/audit', icon: ShieldCheck }} isActive={pathname === '/dashboard/audit'} colorClass="bg-indigo-500" />
+                    )}
+                    {permissions?.pages.includes('/dashboard/requests') && (
+                      <NavLink item={{ name: 'Дархостҳои Обуна', href: '/dashboard/requests', icon: FileText }} isActive={pathname === '/dashboard/requests'} colorClass="bg-indigo-500" />
+                    )}
+                    <NavLink item={{ name: 'Ҳуқуқҳои дастрасӣ', href: '/dashboard/permissions', icon: ShieldAlert }} isActive={pathname === '/dashboard/permissions'} colorClass="bg-indigo-500" />
+                  </div>
+                )}
+
+                {/* Settings is always visible for authenticated users */}
+                <NavLink item={{ name: 'Танзимот', href: '/dashboard/settings', icon: Settings }} isActive={pathname === '/dashboard/settings'} colorClass="bg-slate-400" />
+              </>
+            )}
           </>
-        )}
-
-        <NavLink item={{ name: 'Таърих', href: '/dashboard/history', icon: History }} isActive={pathname === '/dashboard/history'} colorClass="bg-amber-500" />
-
-        {mounted && (user?.role === 'SUPERADMIN' || user?.role === 'MANAGER') && (
-          <NavLink item={{ name: 'Анбор', href: '/dashboard/inventory', icon: Package }} isActive={pathname === '/dashboard/inventory'} colorClass="bg-amber-500" />
-        )}
-
-        {/* EMERALD: SALES & PROMOTION */}
-        {mounted && user?.role === 'SUPERADMIN' && (
-          <NavLink item={{ name: 'Промокодҳо', href: '/dashboard/promo', icon: Ticket }} isActive={pathname === '/dashboard/promo'} colorClass="bg-emerald-500" />
-        )}
-
-        {/* BLUE: SUPPLY (Procurement) */}
-        {mounted && user?.role === 'MANAGER' && (
-          <NavLink item={{ name: 'Таъминот', href: '/dashboard/procurement', icon: Truck }} isActive={pathname === '/dashboard/procurement'} colorClass="bg-blue-500" />
-        )}
-
-        {/* PURPLE: INTEL & ANALYTICS */}
-        {mounted && (user?.role === 'SUPERADMIN' || user?.role === 'MANAGER') && (
-          <>
-            <NavLink item={{ name: 'AI Чат', href: '/dashboard/ai-chat', icon: Bot }} isActive={pathname === '/dashboard/ai-chat'} colorClass="bg-purple-500" />
-            <NavLink item={{ name: 'Аналитика', href: '/dashboard/analytics', icon: BarChart3 }} isActive={pathname === '/dashboard/analytics'} colorClass="bg-purple-500" />
-            <NavLink item={{ name: 'Ҳисоботҳо', href: '/dashboard/reports', icon: FileText }} isActive={pathname === '/dashboard/reports'} colorClass="bg-purple-500" />
-            <NavLink item={{ name: 'Гурӯҳ', href: '/dashboard/users', icon: Users }} isActive={pathname === '/dashboard/users'} colorClass="bg-purple-500" />
-          </>
-        )}
-
-        {mounted && user?.role === 'SUPERADMIN' && (
-          <NavLink item={{ name: 'Аудит', href: '/dashboard/audit', icon: ShieldAlert }} isActive={pathname === '/dashboard/audit'} colorClass="bg-purple-500" />
-        )}
-
-        {/* Settings - Neutral */}
-        {mounted && (user?.role === 'SUPERADMIN' || user?.role === 'MANAGER') && (
-          <NavLink item={{ name: 'Танзимот', href: '/dashboard/settings', icon: Settings }} isActive={pathname === '/dashboard/settings'} colorClass="bg-slate-700" />
         )}
       </nav>
 

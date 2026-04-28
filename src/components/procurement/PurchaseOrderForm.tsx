@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useGetSuppliersQuery, useCreatePurchaseOrderMutation, useUpdatePurchaseOrderMutation } from '../../store/api/procurementApi';
-import { useGetProductsQuery } from '../../store/api/productsApi';
-import { useAppSelector } from '../../store/hooks';
+import { useGetSuppliersQuery, useCreatePurchaseOrderMutation, useUpdatePurchaseOrderMutation } from '@/store/api/procurementApi';
+import { useGetProductsQuery } from '@/store/api/productsApi';
+import { useAppSelector } from '@/store/hooks';
 import { Plus, Trash2, ShoppingBag, X } from 'lucide-react';
 
 export default function PurchaseOrderForm({ onSuccess, editingPo, onCancelEdit }: { onSuccess: () => void, editingPo?: any, onCancelEdit?: () => void }) {

@@ -17,6 +17,7 @@ export interface CreateTransactionDto {
 }
 
 export const transactionsApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getTransactions: builder.query<any[], void>({
       query: () => '/transactions',
