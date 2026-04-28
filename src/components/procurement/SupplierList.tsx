@@ -29,11 +29,11 @@ export default function SupplierList() {
     if (!newSupplier.name) return;
     try {
       if (editingId) {
-        await updateSupplier({ storeId, id: editingId, ...newSupplier }).unwrap();
+        await updateSupplier({ storeId: storeId!, id: editingId, ...newSupplier }).unwrap();
         toast.success('Таъминкунанда навсозӣ шуд');
         setEditingId(null);
       } else {
-        await createSupplier({ storeId, ...newSupplier }).unwrap();
+        await createSupplier({ storeId: storeId!, ...newSupplier }).unwrap();
         toast.success('Таъминкунандаи нав илова шуд');
       }
       setIsAdding(false);

@@ -6,6 +6,7 @@ export interface UserProfile {
   name: string;
   role: string;
   storeId?: string;
+  telegramChatId?: string | null;
 }
 
 export interface UpdateProfileRequest {
@@ -56,6 +57,9 @@ export const usersApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['User'],
     }),
+    getTelegramLink: builder.query<{ token: string; botUrl: string }, void>({
+      query: () => '/users/telegram-link',
+    }),
   }),
 });
 
@@ -65,5 +69,6 @@ export const {
   useGetStaffQuery,
   useCreateStaffMutation,
   useRemoveStaffMutation,
-  useGetMyPermissionsQuery
+  useGetMyPermissionsQuery,
+  useGetTelegramLinkQuery,
 } = usersApi;

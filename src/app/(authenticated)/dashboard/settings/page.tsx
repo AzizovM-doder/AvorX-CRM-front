@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 
-import { useGenerateTelegramTokenMutation } from '@/store/api/authApi';
 import { useGetMeQuery, useUpdateProfileMutation } from '@/store/api/usersApi';
+import { TelegramLinking } from '@/components/settings/TelegramLinking';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '@/store';
 import { updateUser } from '@/store/slices/authSlice';
@@ -44,10 +44,7 @@ export default function SettingsPage() {
   const { user } = useSelector((state: RootState) => state.auth);
   const { data: profile, isLoading: isProfileLoading } = useGetMeQuery();
   const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
-  const [generateToken, { isLoading: isGenerating }] = useGenerateTelegramTokenMutation();
 
-  const [token, setToken] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -86,25 +83,6 @@ export default function SettingsPage() {
       reset({ ...values, password: '' });
     } catch (err: any) {
       toast.error(err.data?.message || 'Хатогӣ ҳангоми навсозии профил');
-    }
-  };
-
-  const handleLinkTelegram = async () => {
-    try {
-      const res = await generateToken().unwrap();
-      setToken(res.token);
-      const link = `https://t.me/AvorXBot?start=${res.token}`;
-      window.open(link, '_blank');
-    } catch (err) {
-      toast.error('Хатогӣ ҳангоми таҳияи токен');
-    }
-  };
-
-  const copyToClipboard = () => {
-    if (token) {
-      navigator.clipboard.writeText(token);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -222,84 +200,7 @@ export default function SettingsPage() {
 
             {/* Telegram Notification Section */}
             <section className="bg-slate-900/40 border border-slate-800/60 rounded-[32px] p-8 backdrop-blur-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                <Send className="w-32 h-32 text-blue-500 rotate-12" />
-              </div>
-
-              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
-                <div className="bg-blue-500/10 p-4 rounded-2xl border border-blue-500/20">
-                  <BellRing className="w-8 h-8 text-blue-500" />
-                </div>
-
-                <div className="flex-1 space-y-6">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white flex items-center gap-3">
-                      Telegram Огоҳиномаҳо
-                      <span className="px-3 py-1 bg-blue-500/20 text-blue-400 text-[10px] rounded-full uppercase tracking-widest font-black border border-blue-500/30">
-                        Pro Active
-                      </span>
-                    </h3>
-                    <p className="text-slate-400 text-base mt-2 leading-relaxed">
-                      Ҳамаи амалиётҳоро дар вақти воқеӣ назорат кунед. Ҳар як фурӯш ё тағйирот фавран ба Telegram-и шумо фиристода мешавад.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      'Огоҳиномаи фурӯш',
-                      'Гузоришҳои рӯзона',
-                      'Ҳолати анбор',
-                      'Назорати қарзҳо'
-                    ].map((feature, i) => (
-                      <div key={i} className="flex items-center gap-3 text-sm text-slate-300 font-medium bg-slate-950/50 p-3 rounded-xl border border-slate-800/50">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="pt-4">
-                    {!token ? (
-                      <button
-                        onClick={handleLinkTelegram}
-                        disabled={isGenerating}
-                        className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-black flex items-center gap-3 transition-all shadow-xl shadow-blue-500/20 active:scale-95 disabled:opacity-50"
-                      >
-                        {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
-                        ПАЙВАСТ КАРДАНИ BOT
-                      </button>
-                    ) : (
-                      <div className="space-y-4 w-full">
-                        <div className="flex items-center gap-3 p-5 bg-slate-950 rounded-2xl border border-blue-500/30 shadow-inner">
-                          <code className="text-blue-400 font-mono font-bold flex-1 text-center text-xl tracking-[0.2em]">
-                            {token}
-                          </code>
-                          <button
-                            onClick={copyToClipboard}
-                            className="p-3 hover:bg-slate-800 rounded-xl transition-colors text-slate-500 hover:text-white"
-                          >
-                            {copied ? <CheckCircle2 className="w-6 h-6 text-emerald-500" /> : <Copy className="w-6 h-6" />}
-                          </button>
-                        </div>
-                        <div className="flex items-start gap-3 bg-amber-500/5 p-4 rounded-2xl border border-amber-500/20">
-                          <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-                          <p className="text-xs text-amber-500/80 font-medium leading-relaxed">
-                            Лутфан ин кодро ба Bot-и расмии AvorX (@AvorXBot) фиристед. Барои осонӣ тугмаи зерро пахш кунед.
-                          </p>
-                        </div>
-                        <a
-                          href={`https://t.me/AvorXBot?start=${token}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-blue-400 font-bold hover:text-blue-300 transition-colors group"
-                        >
-                          КУШОДАНИ ТЕЛЕГРАМ <ExternalLink className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
+              <TelegramLinking />
             </section>
           </div>
 

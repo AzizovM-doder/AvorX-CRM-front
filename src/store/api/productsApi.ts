@@ -8,6 +8,7 @@ export interface Product {
   minPrice: number;
   maxPrice: number;
   quantity: number;
+  minStock?: number;
   storeId: string;
 }
 

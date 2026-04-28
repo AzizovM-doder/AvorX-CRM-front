@@ -9,7 +9,7 @@ import { Plus, Trash2, ShoppingBag, X } from 'lucide-react';
 export default function PurchaseOrderForm({ onSuccess, editingPo, onCancelEdit }: { onSuccess: () => void, editingPo?: any, onCancelEdit?: () => void }) {
   const storeId = useAppSelector((state) => state.auth.user?.storeId);
   const { data: suppliers } = useGetSuppliersQuery(storeId || '', { skip: !storeId });
-  const { data: products } = useGetProductsQuery(storeId || '', { skip: !storeId });
+  const { data: products } = useGetProductsQuery(undefined, { skip: !storeId });
   
   const [createPO, { isLoading: isCreating }] = useCreatePurchaseOrderMutation();
   const [updatePO, { isLoading: isUpdating }] = useUpdatePurchaseOrderMutation();
