@@ -53,7 +53,19 @@ export const superadminApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Subscription'],
     }),
-    getAuditLogs: builder.query<{ items: any[]; total: number }, { skip?: number; take?: number }>({
+    getAuditLogs: builder.query<
+      { items: any[]; meta: { total: number; page: number; limit: number; totalPages: number } },
+      {
+        page?: number;
+        limit?: number;
+        storeId?: string;
+        userId?: string;
+        entity?: string;
+        action?: string;
+        startDate?: string;
+        endDate?: string;
+      }
+    >({
       query: (params) => ({
         url: '/superadmin/audit-logs',
         params,
