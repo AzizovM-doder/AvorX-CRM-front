@@ -36,7 +36,7 @@ export const PromoInput: React.FC<PromoInputProps> = ({ onApply }) => {
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Tag className="h-5 w-5 text-slate-500" />
+            <Tag className="h-5 w-5 text-muted-foreground" />
           </div>
           <input
             type="text"
@@ -44,14 +44,14 @@ export const PromoInput: React.FC<PromoInputProps> = ({ onApply }) => {
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="Промокод"
             disabled={!!appliedPromo || isLoading}
-            className="block w-full pl-10 pr-3 py-2 border border-slate-800 rounded-xl bg-slate-900/50 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 disabled:opacity-50 transition-all"
+            className="block w-full pl-10 pr-3 py-2 border border-border rounded-xl bg-card/50 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 disabled:opacity-50 transition-all"
           />
         </div>
         {!appliedPromo ? (
           <button
             onClick={handleApply}
             disabled={!code || isLoading}
-            className="px-4 py-2 bg-slate-800 text-slate-100 font-semibold rounded-xl hover:bg-slate-700 active:scale-95 transition-all disabled:opacity-50"
+            className="px-4 py-2 bg-muted text-foreground font-semibold rounded-xl hover:bg-muted active:scale-95 transition-all disabled:opacity-50"
           >
             {isLoading ? '...' : 'Қабул'}
           </button>

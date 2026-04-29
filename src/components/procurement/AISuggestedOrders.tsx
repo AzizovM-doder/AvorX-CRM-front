@@ -42,8 +42,8 @@ export const AISuggestedOrders = () => {
 
   if (isHealthLoading) {
     return (
-      <div className="animate-pulse bg-slate-900/50 border border-slate-800 rounded-2xl p-6 h-64 flex items-center justify-center">
-        <div className="text-slate-500 flex flex-col items-center gap-3">
+      <div className="animate-pulse bg-card/50 border border-border rounded-2xl p-6 h-64 flex items-center justify-center">
+        <div className="text-muted-foreground flex flex-col items-center gap-3">
           <Sparkles className="w-8 h-8 animate-spin" />
           <p>Таҳлили анбор тавассути AI...</p>
         </div>
@@ -54,7 +54,7 @@ export const AISuggestedOrders = () => {
   if (!health || health.length === 0) return null;
 
   return (
-    <div className="relative group overflow-hidden bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 transition-all duration-500 hover:border-indigo-500/30">
+    <div className="relative group overflow-hidden bg-card/50 backdrop-blur-xl border border-border rounded-3xl p-6 transition-all duration-500 hover:border-indigo-500/30">
       {/* Background Decorative Gradient */}
       <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none transition-all duration-700 group-hover:bg-indigo-500/10" />
       
@@ -65,8 +65,8 @@ export const AISuggestedOrders = () => {
               <Sparkles className="w-6 h-6 text-indigo-400" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-white tracking-tight">AI Procurement Suggestions</h3>
-              <p className="text-slate-400 text-sm">Таҳлили интеллектуалии анбор ва пешниҳодҳо</p>
+              <h3 className="text-xl font-bold text-foreground tracking-tight">AI Procurement Suggestions</h3>
+              <p className="text-muted-foreground text-sm">Таҳлили интеллектуалии анбор ва пешниҳодҳо</p>
             </div>
           </div>
           
@@ -76,7 +76,7 @@ export const AISuggestedOrders = () => {
             className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium transition-all duration-300 shadow-lg shadow-indigo-500/20 active:scale-95 group/btn"
           >
             {isGenerating ? (
-              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-muted border-t-foreground rounded-full animate-spin" />
             ) : (
               <PlusCircle className="w-5 h-5 group-hover/btn:rotate-90 transition-transform duration-300" />
             )}
@@ -86,39 +86,39 @@ export const AISuggestedOrders = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* Summary Cards */}
-          <div className="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 flex items-center gap-4">
+          <div className="bg-muted/40 border border-border/50 rounded-2xl p-4 flex items-center gap-4">
             <div className="p-2.5 bg-rose-500/10 rounded-xl border border-rose-500/20">
               <AlertTriangle className="w-5 h-5 text-rose-400" />
             </div>
             <div>
-              <p className="text-slate-400 text-xs font-medium uppercase tracking-wider">Ҳолати критикӣ</p>
-              <p className="text-2xl font-bold text-white">{criticalItems.length} маҳсулот</p>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Ҳолати критикӣ</p>
+              <p className="text-2xl font-bold text-foreground">{criticalItems.length} маҳсулот</p>
             </div>
           </div>
 
-          <div className="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 flex items-center gap-4">
+          <div className="bg-muted/40 border border-border/50 rounded-2xl p-4 flex items-center gap-4">
             <div className="p-2.5 bg-amber-500/10 rounded-xl border border-amber-500/20">
               <Package className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <p className="text-slate-400 text-xs font-medium uppercase tracking-wider">Огоҳиномаҳо</p>
-              <p className="text-2xl font-bold text-white">{warningItems.length} маҳсулот</p>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Огоҳиномаҳо</p>
+              <p className="text-2xl font-bold text-foreground">{warningItems.length} маҳсулот</p>
             </div>
           </div>
 
-          <div className="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 flex items-center gap-4">
+          <div className="bg-muted/40 border border-border/50 rounded-2xl p-4 flex items-center gap-4">
             <div className="p-2.5 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
               <TrendingUp className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <p className="text-slate-400 text-xs font-medium uppercase tracking-wider">Оптимизатсия</p>
-              <p className="text-2xl font-bold text-white">Автоматӣ</p>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Оптимизатсия</p>
+              <p className="text-2xl font-bold text-foreground">Автоматӣ</p>
             </div>
           </div>
         </div>
 
         <div className="mt-8 space-y-3">
-          <h4 className="text-slate-300 font-semibold text-sm flex items-center gap-2 px-1">
+          <h4 className="text-muted-foreground font-semibold text-sm flex items-center gap-2 px-1">
             <ArrowRight className="w-4 h-4 text-indigo-400" />
             Маҳсулоти афзалиятнок барои фармоиш
           </h4>
@@ -127,26 +127,26 @@ export const AISuggestedOrders = () => {
             {criticalItems.slice(0, 5).map((item: any) => (
               <div 
                 key={item.productId}
-                className="group/item flex items-center justify-between p-4 bg-slate-800/30 hover:bg-slate-800/60 border border-slate-700/50 rounded-2xl transition-all duration-300"
+                className="group/item flex items-center justify-between p-4 bg-muted/30 hover:bg-muted/60 border border-border/50 rounded-2xl transition-all duration-300"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center border border-slate-700">
-                    <Package className="w-5 h-5 text-slate-500" />
+                  <div className="w-10 h-10 bg-card rounded-xl flex items-center justify-center border border-border">
+                    <Package className="w-5 h-5 text-muted-foreground" />
                   </div>
                   <div>
-                    <p className="text-white font-medium group-hover/item:text-indigo-300 transition-colors">{item.name}</p>
-                    <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
+                    <p className="text-foreground font-medium group-hover/item:text-indigo-300 transition-colors">{item.name}</p>
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground mt-1">
                       <span className="flex items-center gap-1">
                         <Truck className="w-3 h-3" /> {item.supplierName}
                       </span>
-                      <span className="text-slate-600">|</span>
+                      <span className="text-muted-foreground">|</span>
                       <span>Runway: <span className="text-rose-400 font-bold">{item.daysRemaining} рӯз</span></span>
                     </div>
                   </div>
                 </div>
                 
                 <div className="text-right">
-                  <p className="text-white font-bold">{item.currentStock} <span className="text-slate-500 font-normal text-xs uppercase">боқӣ</span></p>
+                  <p className="text-foreground font-bold">{item.currentStock} <span className="text-muted-foreground font-normal text-xs uppercase">боқӣ</span></p>
                   <p className="text-xs text-rose-500 font-medium">Критикӣ</p>
                 </div>
               </div>

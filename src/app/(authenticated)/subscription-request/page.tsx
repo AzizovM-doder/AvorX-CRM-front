@@ -34,15 +34,15 @@ export default function SubscriptionRequestPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] animate-in fade-in zoom-in-95 duration-500">
-      <div className="w-full max-w-lg bg-slate-900/50 border border-slate-800 p-8 rounded-3xl backdrop-blur-sm text-center">
+      <div className="w-full max-w-lg bg-card/50 border border-border p-8 rounded-3xl backdrop-blur-sm text-center">
         <div className="w-20 h-20 bg-amber-500/10 border border-amber-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
           <Lock className="w-10 h-10 text-amber-500" />
         </div>
         
-        <h1 className="text-3xl font-space font-bold text-white tracking-tight mb-2">
+        <h1 className="text-3xl font-space font-bold text-foreground tracking-tight mb-2">
           Access Restricted
         </h1>
-        <p className="text-slate-400 mb-8 leading-relaxed">
+        <p className="text-muted-foreground mb-8 leading-relaxed">
           AvorX CRM requires an active, approved subscription to access its core features. Please request access from the platform administrators.
         </p>
 
@@ -66,7 +66,7 @@ export default function SubscriptionRequestPage() {
             <button 
               onClick={handleRequestAccess}
               disabled={isSubmitting}
-              className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50"
+              className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50"
             >
               {isSubmitting ? 'Submitting...' : 'Submit New Request'}
             </button>
@@ -81,7 +81,7 @@ export default function SubscriptionRequestPage() {
           <button 
             onClick={handleRequestAccess}
             disabled={isSubmitting}
-            className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50"
+            className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50"
           >
             {isSubmitting ? 'Submitting...' : 'Request Subscription Access'}
           </button>

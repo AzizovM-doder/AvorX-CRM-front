@@ -117,30 +117,30 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
+            className="absolute inset-0 bg-background/80 backdrop-blur-md"
           />
           
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-[32px] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-2xl bg-card border border-border rounded-[32px] shadow-2xl overflow-hidden"
           >
-            <div className="p-8 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+            <div className="p-8 border-b border-border flex justify-between items-center bg-card/50">
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-amber-500/10 rounded-2xl border border-amber-500/20">
                   <Package className="w-6 h-6 text-amber-500" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white uppercase tracking-tight">
+                  <h3 className="text-xl font-bold text-foreground uppercase tracking-tight">
                     {editData ? 'Таҳрири маҳсулот' : 'Маҳсулоти Нав'}
                   </h3>
-                  <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-0.5">Industrial Inventory Management</p>
+                  <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mt-0.5">Industrial Inventory Management</p>
                 </div>
               </div>
               <button 
                 onClick={onClose}
-                className="p-2 hover:bg-slate-800 rounded-xl transition-colors text-slate-500 hover:text-white"
+                className="p-2 hover:bg-muted rounded-xl transition-colors text-muted-foreground hover:text-foreground"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -149,12 +149,12 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
             <form onSubmit={handleSubmit(onSubmit)} className="p-8 space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Номи маҳсулот</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Номи маҳсулот</label>
                   <div className="relative">
-                    <Package className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <Package className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       {...register('name')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="Масалан: Coca-Cola 0.5L"
                     />
                   </div>
@@ -162,12 +162,12 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Штрих-код</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Штрих-код</label>
                   <div className="relative">
-                    <Barcode className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <Barcode className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       {...register('barcode')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-slate-700 font-mono"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-muted-foreground font-mono"
                       placeholder="Ихтиёрӣ"
                     />
                   </div>
@@ -175,7 +175,7 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
 
                 <div className="space-y-2 md:col-span-2">
                   <div className="flex justify-between items-center ml-1">
-                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest">Тавсифи маҳсулот (AI)</label>
+                    <label className="text-xs font-black text-muted-foreground uppercase tracking-widest">Тавсифи маҳсулот (AI)</label>
                     <button 
                       type="button"
                       onClick={handleGenerateDescription}
@@ -187,24 +187,24 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                     </button>
                   </div>
                   <div className="relative">
-                    <FileText className="absolute left-4 top-4 w-5 h-5 text-slate-600" />
+                    <FileText className="absolute left-4 top-4 w-5 h-5 text-muted-foreground" />
                     <textarea 
                       {...register('description')}
                       rows={3}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-slate-700 resize-none"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-muted-foreground resize-none"
                       placeholder="Тавсифи маҳсулотро ворид кунед ё бо AI тавлид кунед..."
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Миқдор</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Миқдор</label>
                   <div className="relative">
-                    <Database className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <Database className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       type="number"
                       {...register('quantity')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="0"
                     />
                   </div>
@@ -212,13 +212,13 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Ҳадди ақал (Alert)</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Ҳадди ақал (Alert)</label>
                   <div className="relative">
                     <AlertCircle className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-600/50" />
                     <input 
                       type="number"
                       {...register('minStock')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="Ҳадди огоҳинома"
                     />
                   </div>
@@ -226,14 +226,14 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Нархи харид (Cost)</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Нархи харид (Cost)</label>
                   <div className="relative">
-                    <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       type="number"
                       step="0.01"
                       {...register('costPrice')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="0.00"
                     />
                   </div>
@@ -241,14 +241,14 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Нархи фурӯш (Sale)</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Нархи фурӯш (Sale)</label>
                   <div className="relative">
                     <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-emerald-600" />
                     <input 
                       type="number"
                       step="0.01"
                       {...register('maxPrice')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="0.00"
                     />
                   </div>
@@ -275,7 +275,7 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                 <button 
                   type="submit"
                   disabled={isLoading || isLimitReached}
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
+                  className="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
                 >
                   {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6" />}
                   {editData ? 'ЗАХИРА КАРДАНИ ТАҒЙИРОТ' : 'ИЛОВА КАРДАНИ МАҲСУЛОТ'}

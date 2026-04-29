@@ -34,7 +34,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
       {/* Background Ambient Glow */}
       <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-amber-500/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
@@ -50,29 +50,29 @@ export default function LoginPage() {
               className="object-contain drop-shadow-2xl shadow-amber-500/20"
             />
           </div>
-          <h1 className="text-4xl font-space font-bold text-white tracking-tighter leading-none">AVORX</h1>
-          <p className="text-slate-500 text-[10px] uppercase tracking-[0.3em] font-black mt-3">Industrial CRM System</p>
+          <h1 className="text-4xl font-space font-bold text-foreground tracking-tighter leading-none">AVORX</h1>
+          <p className="text-muted-foreground text-[10px] uppercase tracking-[0.3em] font-black mt-3">Industrial CRM System</p>
         </div>
 
         {/* Login Form */}
-        <div className="bg-slate-900/40 border border-slate-800 rounded-3xl p-8 backdrop-blur-xl shadow-2xl">
+        <div className="bg-card/40 border border-border rounded-3xl p-8 backdrop-blur-xl shadow-2xl">
           <div className="mb-8">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
               <ShieldCheck className="text-amber-500" />
               Воридшавӣ
             </h2>
-            <p className="text-slate-400 text-sm mt-1">Лутфан маълумоти худро ворид кунед.</p>
+            <p className="text-muted-foreground text-sm mt-1">Лутфан маълумоти худро ворид кунед.</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Телефон</label>
+              <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest ml-1">Телефон</label>
               <div className="relative group">
-                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600 group-focus-within:text-amber-500 transition-colors" />
+                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
                 <input 
                   type="text" 
                   placeholder="900 000 000"
-                  className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl py-4 pl-12 pr-4 text-slate-200 placeholder:text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500/50 transition-all"
+                  className="w-full bg-background/50 border border-border rounded-2xl py-4 pl-12 pr-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500/50 transition-all"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
@@ -81,13 +81,13 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Рамз</label>
+              <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest ml-1">Рамз</label>
               <div className="relative group">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600 group-focus-within:text-amber-500 transition-colors" />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
                 <input 
                   type="password" 
                   placeholder="••••••••"
-                  className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl py-4 pl-12 pr-4 text-slate-200 placeholder:text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500/50 transition-all"
+                  className="w-full bg-background/50 border border-border rounded-2xl py-4 pl-12 pr-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500/50 transition-all"
                   value={pass}
                   onChange={(e) => setPass(e.target.value)}
                   required
@@ -98,7 +98,7 @@ export default function LoginPage() {
             <button 
               type="submit"
               disabled={isLoading}
-              className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-4 rounded-2xl transition-all shadow-lg shadow-amber-500/20 active:scale-[0.98] flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-amber-500/20 active:scale-[0.98] flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -111,40 +111,40 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-center text-slate-500 text-sm mt-6">
+          <p className="text-center text-muted-foreground text-sm mt-6">
             Ҳисоб надоред?{' '}
             <Link href="/register" className="text-amber-500 font-bold hover:underline">Бақайдгирӣ</Link>
           </p>
 
           {mounted && (
             <>
-              <div className="mt-8 pt-6 border-t border-slate-800/50">
-                <p className="text-[10px] text-slate-600 font-bold uppercase tracking-widest text-center mb-4">Quick Login (Testing)</p>
+              <div className="mt-8 pt-6 border-t border-border">
+                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest text-center mb-4">Quick Login (Testing)</p>
                 <div className="grid grid-cols-3 gap-2">
                   <button 
                     onClick={() => { setPhone('900000001'); setPass('password123'); }}
-                    className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded-lg transition-colors border border-slate-700"
+                    className="text-[10px] bg-muted hover:bg-muted text-muted-foreground py-2 rounded-lg transition-colors border border-border"
                   >
                     SuperAdmin
                   </button>
                   <button 
                     onClick={() => { setPhone('900000002'); setPass('password123'); }}
-                    className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded-lg transition-colors border border-slate-700"
+                    className="text-[10px] bg-muted hover:bg-muted text-muted-foreground py-2 rounded-lg transition-colors border border-border"
                   >
                     Manager
                   </button>
                   <button 
                     onClick={() => { setPhone('900000003'); setPass('password123'); }}
-                    className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded-lg transition-colors border border-slate-700"
+                    className="text-[10px] bg-muted hover:bg-muted text-muted-foreground py-2 rounded-lg transition-colors border border-border"
                   >
                     Seller
                   </button>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-slate-800/50 flex justify-between items-center text-[10px] text-slate-600 font-bold uppercase tracking-widest">
+              <div className="mt-6 pt-6 border-t border-border flex justify-between items-center text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
                 <span>AVORX v1.0 MVP</span>
-                <span className="text-slate-800">&bull;</span>
+                <span className="text-muted-foreground">&bull;</span>
                 <span>Industrial OS</span>
               </div>
             </>
@@ -152,7 +152,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer Info */}
-        <p className="text-center text-slate-600 text-[10px] mt-8 uppercase tracking-widest">
+        <p className="text-center text-muted-foreground text-[10px] mt-8 uppercase tracking-widest">
           &copy; 2026 AvorX Systems.
         </p>
       </div>

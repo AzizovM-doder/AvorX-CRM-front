@@ -20,8 +20,8 @@ interface TrendChartProps {
 
 export const TrendChart: React.FC<TrendChartProps> = ({ data, title }) => {
   return (
-    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm h-[400px]">
-      <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6">{title}</h3>
+    <div className="p-6 bg-card rounded-2xl border border-border shadow-sm h-[400px]">
+      <h3 className="text-lg font-bold text-foreground mb-6">{title}</h3>
       <div className="h-full pb-8">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>

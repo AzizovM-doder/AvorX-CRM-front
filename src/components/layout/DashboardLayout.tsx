@@ -58,9 +58,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   }, [profile, subData, subLoading, subFetching, pathname, router]);
 
   return (
-    <div className="h-screen bg-slate-950 flex flex-col md:flex-row overflow-hidden">
+    <div className="h-screen bg-background flex flex-col md:flex-row overflow-hidden">
       {/* Mobile Header */}
-      <header className="md:hidden flex items-center justify-between p-4 bg-slate-900 border-b border-slate-800 z-50 sticky top-0">
+      <header className="md:hidden flex items-center justify-between p-4 bg-card border-b border-border z-50 sticky top-0">
         <div className="flex items-center gap-3">
           <div className="relative w-8 h-8">
             <Image 
@@ -71,11 +71,11 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               className="object-contain"
             />
           </div>
-          <span className="font-space font-bold text-white tracking-tight text-lg">AvorX</span>
+          <span className="font-space font-bold text-foreground tracking-tight text-lg">AvorX</span>
         </div>
         <button 
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="p-2 text-slate-400 hover:text-white"
+          className="p-2 text-muted-foreground hover:text-foreground"
         >
           {isSidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>

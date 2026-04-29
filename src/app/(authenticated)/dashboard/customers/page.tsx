@@ -49,15 +49,15 @@ export default function CustomersPage() {
       <div className="space-y-8">
         <header className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-space font-bold text-white tracking-tight flex items-center gap-3">
+            <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
               <Users className="text-amber-500 w-8 h-8" />
               Мизоҷон
             </h1>
-            <p className="text-slate-500 text-sm mt-1">Идоракунии пойгоҳи мизоҷон ва қарзҳо</p>
+            <p className="text-muted-foreground text-sm mt-1">Идоракунии пойгоҳи мизоҷон ва қарзҳо</p>
           </div>
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
+            className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
           >
             <Plus className="w-5 h-5" />
             МИЗОҶИ НАВ
@@ -80,11 +80,11 @@ export default function CustomersPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
-            <div className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Умумӣ</div>
-            <div className="text-3xl font-space font-bold text-white">{customers.length}</div>
+          <div className="bg-card/40 border border-border p-6 rounded-3xl backdrop-blur-xl">
+            <div className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-1">Умумӣ</div>
+            <div className="text-3xl font-space font-bold text-foreground">{customers.length}</div>
           </div>
-          <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
+          <div className="bg-card/40 border border-border p-6 rounded-3xl backdrop-blur-xl">
             <div className="text-amber-500/50 text-xs font-bold uppercase tracking-widest mb-1">Қарзи умумӣ</div>
             <div className="text-3xl font-space font-bold text-amber-500">
               {customers.reduce((sum, c) => sum + Number(c.totalDebt || 0), 0).toLocaleString()} <span className="text-sm font-sans">сомонӣ</span>
@@ -92,36 +92,36 @@ export default function CustomersPage() {
           </div>
         </div>
 
-        <div className="bg-slate-900/40 border border-slate-800 rounded-3xl overflow-hidden backdrop-blur-xl">
+        <div className="bg-card/40 border border-border rounded-3xl overflow-hidden backdrop-blur-xl">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-900/50">
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Ном</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Телефон</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Қарз</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Амалҳо</th>
+              <tr className="border-b border-border bg-card/50">
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Ном</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Телефон</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest text-right">Қарз</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest text-right">Амалҳо</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
               {isLoading ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-slate-600">
+                  <td colSpan={4} className="px-6 py-12 text-center text-muted-foreground">
                     <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 opacity-20" />
                     Боргирӣ...
                   </td>
                 </tr>
               ) : customers.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-slate-600 font-medium">Мизоҷон ёфт нашуданд</td>
+                  <td colSpan={4} className="px-6 py-12 text-center text-muted-foreground font-medium">Мизоҷон ёфт нашуданд</td>
                 </tr>
               ) : customers.map((customer) => (
-                <tr key={customer.id} className="hover:bg-slate-800/30 transition-colors group">
+                <tr key={customer.id} className="hover:bg-muted/30 transition-colors group">
                   <td className="px-6 py-4">
-                    <div className="font-bold text-white group-hover:text-amber-500 transition-colors">{customer.name}</div>
+                    <div className="font-bold text-foreground group-hover:text-amber-500 transition-colors">{customer.name}</div>
                   </td>
                   <td className="px-6 py-4">
-                    <div className="flex items-center gap-2 text-slate-400 text-sm">
-                      <Phone className="w-3.5 h-3.5 text-slate-600" />
+                    <div className="flex items-center gap-2 text-muted-foreground text-sm">
+                      <Phone className="w-3.5 h-3.5 text-muted-foreground" />
                       {customer.phone || '—'}
                     </div>
                   </td>

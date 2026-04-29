@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "dashboard": "Дастгоҳ",
+    "pos": "POS (Фурӯш)",
+    "customers": "Мизоҷон",
+    "inventory": "Анбор",
+    "promo": "Промокодҳо",
+    "procurement": "Таъминот",
+    "aiChat": "AI Чат",
+    "analytics": "Аналитика",
+    "reports": "Ҳисоботҳо",
+    "users": "Гурӯҳ",
+    "settings": "Танзимот",
+    "logout": "Хуруҷ",
+    "platformAdmin": "Администратори Платформа",
+    "adminOverview": "Назорати Умумӣ",
+    "stores": "Идоракунии Мағозаҳо",
+    "subscriptions": "Обунаҳо ва Тарифҳо",
+    "audit": "Таърихи Амалҳо",
+    "requests": "Дархостҳои Обуна",
+    "permissions": "Ҳуқуқҳои дастрасӣ",
+    "operator": "Оператор"
+  },
+  "theme": {
+    "light": "Рӯшноӣ",
+    "dark": "Торикӣ"
+  },
+  "language": {
+    "tj": "Тоҷикӣ",
+    "ru": "Русский",
+    "en": "English"
+  }
+}

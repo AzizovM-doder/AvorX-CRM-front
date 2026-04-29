@@ -59,34 +59,34 @@ export function ConfirmModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
           />
           
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-[32px] shadow-2xl overflow-hidden p-8 text-center"
+            className="relative w-full max-w-md bg-card border border-border rounded-[32px] shadow-2xl overflow-hidden p-8 text-center"
           >
             <div className={`w-20 h-20 ${style.bg} ${style.border} border rounded-[32px] flex items-center justify-center mx-auto mb-6`}>
               <AlertTriangle className={`w-10 h-10 ${style.icon}`} />
             </div>
 
-            <h3 className="text-2xl font-space font-bold text-white mb-2">{title}</h3>
-            <p className="text-slate-400 text-sm leading-relaxed mb-8">{message}</p>
+            <h3 className="text-2xl font-space font-bold text-foreground mb-2">{title}</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-8">{message}</p>
 
             <div className="flex gap-4">
               <button 
                 onClick={onClose}
                 disabled={isLoading}
-                className="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-4 rounded-2xl transition-all active:scale-[0.98] disabled:opacity-50"
+                className="flex-1 bg-muted hover:bg-muted text-foreground font-bold py-4 rounded-2xl transition-all active:scale-[0.98] disabled:opacity-50"
               >
                 {cancelText}
               </button>
               <button 
                 onClick={onConfirm}
                 disabled={isLoading}
-                className={`flex-1 ${style.button} text-white font-bold py-4 rounded-2xl transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2`}
+                className={`flex-1 ${style.button} text-foreground font-bold py-4 rounded-2xl transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2`}
               >
                 {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : confirmText}
               </button>

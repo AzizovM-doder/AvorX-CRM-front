@@ -31,7 +31,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm"
+      className="p-6 bg-card rounded-2xl border border-border shadow-sm"
     >
       <div className="flex items-center justify-between mb-4">
         <div className={`p-3 rounded-xl ${colorClasses[color as keyof typeof colorClasses]}`}>
@@ -44,8 +44,8 @@ export const StatsCard: React.FC<StatsCardProps> = ({
         )}
       </div>
       <div>
-        <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{title}</h3>
-        <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-1">{value}</p>
+        <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
+        <p className="text-2xl font-bold text-foreground mt-1">{value}</p>
       </div>
     </motion.div>
   );

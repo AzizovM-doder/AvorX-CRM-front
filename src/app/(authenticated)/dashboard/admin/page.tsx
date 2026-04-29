@@ -34,7 +34,7 @@ function cn(...classes: string[]) {
 }
 
 const MetricCard = ({ title, value, icon: Icon, trend, trendValue, isLoading }: any) => (
-  <div className="group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-indigo-500/30 transition-all duration-500 hover:bg-white/[0.05]">
+  <div className="group relative p-6 rounded-2xl bg-muted/50 border border-border hover:border-indigo-500/30 transition-all duration-500 hover:bg-muted/70">
     <div className="flex items-start justify-between">
       <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/10 group-hover:scale-110 transition-transform duration-500">
         <Icon className="w-6 h-6 text-indigo-400" />
@@ -50,13 +50,13 @@ const MetricCard = ({ title, value, icon: Icon, trend, trendValue, isLoading }: 
       )}
     </div>
     <div className="mt-6">
-      <p className="text-sm font-medium text-slate-400 tracking-wide uppercase">{title}</p>
+      <p className="text-sm font-medium text-muted-foreground tracking-wide uppercase">{title}</p>
       {isLoading ? (
         <div className="h-9 mt-1 flex items-center">
           <div className="h-6 w-24 bg-white/10 rounded animate-pulse" />
         </div>
       ) : (
-        <h3 className="text-3xl font-bold text-white mt-1 tracking-tight">{value}</h3>
+        <h3 className="text-3xl font-bold text-foreground mt-1 tracking-tight">{value}</h3>
       )}
     </div>
   </div>
@@ -65,8 +65,8 @@ const MetricCard = ({ title, value, icon: Icon, trend, trendValue, isLoading }: 
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl shadow-2xl">
-        <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">{label}</p>
+      <div className="bg-card border border-border p-4 rounded-xl shadow-2xl">
+        <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-1">{label}</p>
         <p className="text-indigo-400 text-xl font-bold tracking-tight">
           {Number(payload[0].value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} сомонӣ
         </p>
@@ -97,8 +97,8 @@ export default function AdminOverviewPage() {
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700 p-8">
       <div className="flex items-center justify-between mb-2">
         <div>
-          <h1 className="text-4xl font-space font-black text-white tracking-tighter uppercase">НАЗОРАТИ УМУМИИ ПЛАТФОРМА</h1>
-          <p className="text-slate-500 font-medium uppercase tracking-[0.2em] text-[10px] mt-2">Панели Иҷроия / Администратор</p>
+          <h1 className="text-4xl font-space font-black text-foreground tracking-tighter uppercase">НАЗОРАТИ УМУМИИ ПЛАТФОРМА</h1>
+          <p className="text-muted-foreground font-medium uppercase tracking-[0.2em] text-[10px] mt-2">Панели Иҷроия / Администратор</p>
         </div>
       </div>
 
@@ -130,9 +130,9 @@ export default function AdminOverviewPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 p-8 rounded-3xl bg-white/[0.02] border border-white/5 flex flex-col">
+        <div className="lg:col-span-2 p-8 rounded-3xl bg-muted/30 border border-border flex flex-col">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-xl font-bold text-white tracking-tight">Таҳлили Даромад</h3>
+            <h3 className="text-xl font-bold text-foreground tracking-tight">Таҳлили Даромад</h3>
             <div className="flex gap-2">
               {['30 Рӯз'].map(t => (
                 <button key={t} className="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/50">
@@ -187,15 +187,15 @@ export default function AdminOverviewPage() {
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="w-full h-full flex items-center justify-center border border-dashed border-white/10 rounded-2xl bg-black/20">
-                <span className="text-slate-500 font-medium italic tracking-wide">No revenue data available</span>
+              <div className="w-full h-full flex items-center justify-center border border-dashed border-border rounded-2xl bg-black/20">
+                <span className="text-muted-foreground font-medium italic tracking-wide">No revenue data available</span>
               </div>
             )}
           </div>
         </div>
 
-        <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/5 flex flex-col">
-          <h3 className="text-xl font-bold text-white tracking-tight mb-8">Мағозаҳои Пешсаф</h3>
+        <div className="p-8 rounded-3xl bg-muted/30 border border-border flex flex-col">
+          <h3 className="text-xl font-bold text-foreground tracking-tight mb-8">Мағозаҳои Пешсаф</h3>
           <div className="space-y-6 flex-1">
             {storesLoading ? (
               <div className="flex items-center justify-center h-full">
@@ -203,13 +203,13 @@ export default function AdminOverviewPage() {
               </div>
             ) : topStores && topStores.length > 0 ? (
               topStores.map((store: any, i: number) => (
-                <div key={i} className="flex items-center gap-4 group cursor-pointer p-2 -m-2 rounded-xl hover:bg-white/5 transition-colors">
+                <div key={i} className="flex items-center gap-4 group cursor-pointer p-2 -m-2 rounded-xl hover:bg-muted/30 transition-colors">
                   <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-black text-lg group-hover:scale-110 transition-transform">
                     {i + 1}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors truncate">{store.name}</p>
-                    <p className="text-xs text-slate-500">{store.transactions} амалиёт</p>
+                    <p className="text-sm font-bold text-foreground group-hover:text-indigo-400 transition-colors truncate">{store.name}</p>
+                    <p className="text-xs text-muted-foreground">{store.transactions} амалиёт</p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-black text-emerald-400">{Number(store.revenue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} сомонӣ</p>
@@ -217,7 +217,7 @@ export default function AdminOverviewPage() {
                 </div>
               ))
             ) : (
-              <p className="text-slate-500 text-sm text-center py-10">Мағозаҳо ёфт нашуданд</p>
+              <p className="text-muted-foreground text-sm text-center py-10">Мағозаҳо ёфт нашуданд</p>
             )}
           </div>
         </div>

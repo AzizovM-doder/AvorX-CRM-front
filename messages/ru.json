@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "dashboard": "Панель",
+    "pos": "POS (Продажи)",
+    "customers": "Клиенты",
+    "inventory": "Склад",
+    "promo": "Промокоды",
+    "procurement": "Снабжение",
+    "aiChat": "AI Чат",
+    "analytics": "Аналитика",
+    "reports": "Отчёты",
+    "users": "Пользователи",
+    "settings": "Настройки",
+    "logout": "Выйти",
+    "platformAdmin": "Администратор платформы",
+    "adminOverview": "Общий контроль",
+    "stores": "Управление магазинами",
+    "subscriptions": "Подписки и тарифы",
+    "audit": "История действий",
+    "requests": "Заявки на подписку",
+    "permissions": "Права доступа",
+    "operator": "Оператор"
+  },
+  "theme": {
+    "light": "Светлая",
+    "dark": "Тёмная"
+  },
+  "language": {
+    "tj": "Тоҷикӣ",
+    "ru": "Русский",
+    "en": "English"
+  }
+}

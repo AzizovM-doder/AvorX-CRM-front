@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { Toaster } from "sonner";
+import { getLocale, getMessages } from 'next-intl/server';
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,18 +24,22 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
     <html
-      lang="tg"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased dark`}
+      lang={locale}
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-slate-950 text-slate-50 selection:bg-amber-500/30 selection:text-amber-200">
-        <Providers>
+      <body className="min-h-full bg-background text-foreground selection:bg-amber-500/30 selection:text-amber-200">
+        <Providers locale={locale} messages={messages}>
           <AuthGuard>{children}</AuthGuard>
         </Providers>
         <Toaster
@@ -45,10 +50,10 @@ export default function RootLayout({
           toastOptions={{
             duration: 3500,
             style: {
-              background: 'rgb(15 23 42)',
-              border: '1px solid rgb(30 41 59)',
+              background: 'var(--background)',
+              border: '1px solid var(--border)',
               borderRadius: '16px',
-              color: 'rgb(248 250 252)',
+              color: 'var(--foreground)',
               fontSize: '13px',
               fontWeight: '600',
               padding: '14px 16px',

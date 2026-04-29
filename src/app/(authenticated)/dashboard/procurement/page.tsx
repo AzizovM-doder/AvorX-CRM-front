@@ -49,8 +49,8 @@ export default function ProcurementPage() {
     <>
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Таъминот ва Фармоишҳо</h1>
-          <p className="text-white/60">Идоракунии таъминкунандагон ва хариди молу маҳсулот</p>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Таъминот ва Фармоишҳо</h1>
+          <p className="text-foreground/60">Идоракунии таъминкунандагон ва хариди молу маҳсулот</p>
         </div>
 
         <AISuggestedOrders />
@@ -67,17 +67,17 @@ export default function ProcurementPage() {
               onCancelEdit={() => setEditingPo(null)} 
             />
             
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2 mb-6">
+            <div className="bg-muted/30 backdrop-blur-xl border border-border rounded-2xl p-6">
+              <h2 className="text-xl font-semibold text-foreground flex items-center gap-2 mb-6">
                 <Package className="w-5 h-5 text-blue-400" />
                 Таърихи Фармоишҳо
               </h2>
 
               <div className="space-y-3">
                 {pos?.map(po => (
-                  <div key={po.id} className="bg-black/20 border border-white/5 rounded-xl p-4 flex justify-between items-center hover:bg-white/5 transition-colors">
+                  <div key={po.id} className="bg-black/20 border border-border rounded-xl p-4 flex justify-between items-center hover:bg-muted/30 transition-colors">
                     <div>
-                      <div className="text-white font-medium flex items-center gap-2">
+                      <div className="text-foreground font-medium flex items-center gap-2">
                         PO-{po.id.slice(0,6).toUpperCase()}
                         <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold ${
                           po.status === 'RECEIVED' ? 'bg-emerald-500/20 text-emerald-400' :
@@ -87,12 +87,12 @@ export default function ProcurementPage() {
                           {po.status === 'RECEIVED' ? 'ҚАБУЛ ШУД' : po.status === 'DRAFT' ? 'ЛОИҲА' : po.status}
                         </span>
                       </div>
-                      <div className="text-white/50 text-xs mt-1">
+                      <div className="text-foreground/50 text-xs mt-1">
                         {po.supplier?.name} • {po.items.length} маҳсулот
                       </div>
                     </div>
                     <div className="text-right flex flex-col items-end gap-2">
-                      <div className="font-semibold text-white">{Number(po.totalAmount).toFixed(2)} TJS</div>
+                      <div className="font-semibold text-foreground">{Number(po.totalAmount).toFixed(2)} TJS</div>
                       {po.status === 'DRAFT' && (
                         <div className="flex items-center gap-2 mt-1">
                           <button 
@@ -120,7 +120,7 @@ export default function ProcurementPage() {
                   </div>
                 ))}
                 {pos?.length === 0 && (
-                   <div className="text-white/50 text-sm text-center py-8">Фармоишҳо ёфт нашуданд.</div>
+                   <div className="text-foreground/50 text-sm text-center py-8">Фармоишҳо ёфт нашуданд.</div>
                 )}
               </div>
             </div>

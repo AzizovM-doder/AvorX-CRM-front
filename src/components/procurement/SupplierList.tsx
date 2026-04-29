@@ -61,7 +61,7 @@ export default function SupplierList() {
   };
 
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+    <div className="bg-muted/30 backdrop-blur-xl border border-border rounded-2xl p-6">
       <ConfirmModal
         isOpen={!!deleteId}
         onClose={() => setDeleteId(null)}
@@ -72,7 +72,7 @@ export default function SupplierList() {
       />
 
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+        <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
           <Users className="w-5 h-5 text-indigo-400" />
           Таъминкунандагон
         </h2>
@@ -91,14 +91,14 @@ export default function SupplierList() {
             placeholder="Ном"
             value={newSupplier.name}
             onChange={(e) => setNewSupplier({ ...newSupplier, name: e.target.value })}
-            className="bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white w-full text-sm outline-none focus:border-indigo-500/50"
+            className="bg-background/20 border border-border rounded-lg px-3 py-2 text-foreground w-full text-sm outline-none focus:border-indigo-500/50"
           />
           <input
             type="text"
             placeholder="Телефон"
             value={newSupplier.phone}
             onChange={(e) => setNewSupplier({ ...newSupplier, phone: e.target.value })}
-            className="bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white w-full text-sm outline-none focus:border-indigo-500/50"
+            className="bg-background/20 border border-border rounded-lg px-3 py-2 text-foreground w-full text-sm outline-none focus:border-indigo-500/50"
           />
           <button
             onClick={handleAdd}
@@ -110,18 +110,18 @@ export default function SupplierList() {
       )}
 
       {mounted && isLoading ? (
-        <div className="text-white/50 text-sm animate-pulse">Дар ҳоли боргирӣ...</div>
+        <div className="text-foreground/50 text-sm animate-pulse">Дар ҳоли боргирӣ...</div>
       ) : (
         <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-white/10">
           {suppliers?.map((supplier) => (
             <div
               key={supplier.id}
-              className="bg-black/20 border border-white/5 rounded-xl p-4 flex justify-between items-center hover:bg-white/5 transition-colors group"
+              className="bg-background/20 border border-border rounded-xl p-4 flex justify-between items-center hover:bg-muted/30 transition-colors group"
             >
               <div>
-                <div className="text-white font-medium">{supplier.name}</div>
+                <div className="text-foreground font-medium">{supplier.name}</div>
                 {supplier.phone && (
-                  <div className="text-white/50 text-xs flex items-center gap-1 mt-1">
+                  <div className="text-foreground/50 text-xs flex items-center gap-1 mt-1">
                     <Phone className="w-3 h-3" /> {supplier.phone}
                   </div>
                 )}
@@ -136,7 +136,7 @@ export default function SupplierList() {
                   </button>
                 </div>
                 <div>
-                  <div className="text-xs text-white/50">Қарз</div>
+                  <div className="text-xs text-foreground/50">Қарз</div>
                   <div className={`font-semibold ${supplier.totalDebt > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
                     {supplier.totalDebt} TJS
                   </div>
@@ -145,7 +145,7 @@ export default function SupplierList() {
             </div>
           ))}
           {suppliers?.length === 0 && !isAdding && (
-            <div className="text-white/50 text-sm text-center py-4">Таъминкунандагон ёфт нашуданд.</div>
+            <div className="text-foreground/50 text-sm text-center py-4">Таъминкунандагон ёфт нашуданд.</div>
           )}
         </div>
       )}

@@ -37,7 +37,7 @@ function SystemOverviewWidgets() {
     return (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="h-20 bg-slate-900/40 border border-slate-800 rounded-2xl animate-pulse" />
+          <div key={i} className="h-20 bg-card/40 border border-border rounded-2xl animate-pulse" />
         ))}
       </div>
     );
@@ -59,7 +59,7 @@ function SystemOverviewWidgets() {
             <s.icon className={`w-5 h-5 shrink-0 ${s.color}`} />
             <div>
               <div className={`text-lg font-space font-black ${s.color}`}>{s.value}</div>
-              <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{s.label}</div>
+              <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{s.label}</div>
             </div>
           </div>
         ))}
@@ -68,14 +68,14 @@ function SystemOverviewWidgets() {
       {overview && (overview.topStores.length > 0 || overview.topUsers.length > 0) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {overview.topStores.length > 0 && (
-            <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-4">
-              <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <div className="bg-card/40 border border-border rounded-2xl p-4">
+              <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mb-3 flex items-center gap-2">
                 <Crown className="w-3 h-3 text-amber-500" /> Беҳтарин мағозаҳо
               </div>
               <div className="space-y-2">
                 {overview.topStores.slice(0, 3).map((store, i) => (
                   <div key={store.id} className="flex items-center justify-between">
-                    <span className="text-xs text-slate-300 font-medium truncate">{i + 1}. {store.name}</span>
+                    <span className="text-xs text-muted-foreground font-medium truncate">{i + 1}. {store.name}</span>
                     <span className="text-xs font-black text-amber-500 shrink-0 ml-2">{store.revenue.toLocaleString()} TJS</span>
                   </div>
                 ))}
@@ -83,17 +83,17 @@ function SystemOverviewWidgets() {
             </div>
           )}
           {overview.topUsers.length > 0 && (
-            <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-4">
-              <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <div className="bg-card/40 border border-border rounded-2xl p-4">
+              <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mb-3 flex items-center gap-2">
                 <Activity className="w-3 h-3 text-emerald-500" /> Фаъолтарин корбарон
               </div>
               <div className="space-y-2">
                 {overview.topUsers.slice(0, 3).map((u, i) => (
                   <div key={i} className="flex items-center justify-between">
-                    <span className="text-xs text-slate-300 font-medium truncate">{i + 1}. {u.name}</span>
+                    <span className="text-xs text-muted-foreground font-medium truncate">{i + 1}. {u.name}</span>
                     <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
                       u.role === 'SUPERADMIN' ? 'bg-amber-500/20 text-amber-400' :
-                      u.role === 'MANAGER' ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-700 text-slate-400'
+                      u.role === 'MANAGER' ? 'bg-blue-500/20 text-blue-400' : 'bg-muted text-muted-foreground'
                     }`}>{u.role}</span>
                   </div>
                 ))}
@@ -206,7 +206,7 @@ export default function AIChatPage() {
         {/* Header */}
         <div className="flex items-center justify-between shrink-0">
           <div>
-            <h1 className="text-3xl font-space font-bold text-white tracking-tight flex items-center gap-3">
+            <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
               {isSuperAdmin ? (
                 <Crown className="text-amber-500 w-8 h-8" />
               ) : (
@@ -214,7 +214,7 @@ export default function AIChatPage() {
               )}
               {mounted && isSuperAdmin ? 'Enterprise AI' : 'AI Чат'}
             </h1>
-            <p className="text-slate-500 text-sm mt-1 font-medium uppercase tracking-widest">
+            <p className="text-muted-foreground text-sm mt-1 font-medium uppercase tracking-widest">
               {mounted && isSuperAdmin
                 ? 'AvorX Strategic Command Intelligence'
                 : 'AvorX Business Intelligence Assistant'}
@@ -229,7 +229,7 @@ export default function AIChatPage() {
             )}
             <button
               onClick={clearChat}
-              className="p-3 text-slate-500 hover:text-red-400 hover:bg-red-400/5 rounded-2xl transition-all border border-slate-800"
+              className="p-3 text-muted-foreground hover:text-red-400 hover:bg-red-400/5 rounded-2xl transition-all border border-border"
               title="Тоза кардани чат"
             >
               <Trash2 size={20} />
@@ -241,7 +241,7 @@ export default function AIChatPage() {
         {mounted && isSuperAdmin && <SystemOverviewWidgets />}
 
         {/* Chat Container */}
-        <div className="flex-1 bg-slate-900/40 border border-slate-800 rounded-3xl backdrop-blur-sm overflow-hidden flex flex-col min-h-0">
+        <div className="flex-1 bg-card/40 border border-border rounded-3xl backdrop-blur-sm overflow-hidden flex flex-col min-h-0">
           {/* Messages Area */}
           <div
             ref={scrollRef}
@@ -261,11 +261,11 @@ export default function AIChatPage() {
                   <div className={cn(
                     "w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border",
                     msg.role === 'user'
-                      ? "bg-slate-800 border-slate-700"
+                      ? "bg-muted border-border"
                       : isSuperAdmin ? "bg-amber-500/20 border-amber-500/30" : "bg-amber-500/10 border-amber-500/20"
                   )}>
                     {msg.role === 'user' ? (
-                      <User size={20} className="text-slate-400" />
+                      <User size={20} className="text-muted-foreground" />
                     ) : (
                       isSuperAdmin ? <Crown size={20} className="text-amber-400" /> : <Bot size={20} className="text-amber-500" />
                     )}
@@ -274,13 +274,13 @@ export default function AIChatPage() {
                   <div className={cn(
                     "p-4 rounded-2xl text-sm leading-relaxed",
                     msg.role === 'user'
-                      ? "bg-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/10 rounded-tr-none"
-                      : "bg-slate-950/50 border border-slate-800 text-slate-200 rounded-tl-none"
+                      ? "bg-amber-500 text-white font-bold shadow-lg shadow-amber-500/10 rounded-tr-none"
+                      : "bg-background/50 border border-border text-foreground rounded-tl-none"
                   )}>
                     {msg.content}
                     <div className={cn(
                       "text-[9px] mt-2 font-bold uppercase tracking-tighter opacity-50",
-                      msg.role === 'user' ? "text-slate-950" : "text-slate-500"
+                      msg.role === 'user' ? "text-white" : "text-muted-foreground"
                     )}>
                       {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
@@ -292,7 +292,7 @@ export default function AIChatPage() {
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
                     <Loader2 size={20} className="text-amber-500 animate-spin" />
                   </div>
-                  <div className="bg-slate-950/50 border border-slate-800 p-4 rounded-2xl rounded-tl-none">
+                  <div className="bg-background/50 border border-border p-4 rounded-2xl rounded-tl-none">
                     <div className="flex gap-1">
                       <span className="w-1.5 h-1.5 bg-amber-500/50 rounded-full animate-bounce" />
                       <span className="w-1.5 h-1.5 bg-amber-500/50 rounded-full animate-bounce [animation-delay:0.2s]" />
@@ -305,7 +305,7 @@ export default function AIChatPage() {
           </div>
 
           {/* Input Area */}
-          <div className="p-6 border-t border-slate-800 bg-slate-950/50 shrink-0">
+          <div className="p-6 border-t border-border bg-background/50 shrink-0">
             <form onSubmit={handleSend} className="relative group">
               <input
                 type="text"
@@ -319,17 +319,17 @@ export default function AIChatPage() {
                     : "Саволи худро нависед (м: Фурӯши имрӯза чанд шуд?)"
                 }
                 disabled={isInputDisabled}
-                className="w-full bg-slate-900 border border-slate-800 rounded-2xl py-4 pl-6 pr-14 text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500/50 transition-all disabled:opacity-50"
+                className="w-full bg-card border border-border rounded-2xl py-4 pl-6 pr-14 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500/50 transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isInputDisabled}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl transition-all shadow-lg shadow-amber-500/20 disabled:opacity-0 disabled:scale-90"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl transition-all shadow-lg shadow-amber-500/20 disabled:opacity-0 disabled:scale-90"
               >
                 <Send size={18} />
               </button>
             </form>
-            <div className="mt-3 flex items-center justify-center gap-4 text-[10px] text-slate-600 font-bold uppercase tracking-widest">
+            <div className="mt-3 flex items-center justify-center gap-4 text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
               <span className="flex items-center gap-1">
                 <Sparkles size={10} className="text-amber-500" />
                 {mounted && isSuperAdmin ? 'Enterprise Context · System-Wide' : 'Powered by Gemini · Store Context Aware'}

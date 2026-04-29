@@ -53,28 +53,28 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
+            className="absolute inset-0 bg-background/80 backdrop-blur-md"
           />
           
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-[32px] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-md bg-card border border-border rounded-[32px] shadow-2xl overflow-hidden"
           >
-            <div className="p-8 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+            <div className="p-8 border-b border-border flex justify-between items-center bg-card/50">
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-purple-500/10 rounded-2xl border border-purple-500/20">
                   <UserPlus className="w-6 h-6 text-purple-500" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white uppercase tracking-tight">Корманди Нав</h3>
-                  <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-0.5">Staff & Access Control</p>
+                  <h3 className="text-xl font-bold text-foreground uppercase tracking-tight">Корманди Нав</h3>
+                  <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mt-0.5">Staff & Access Control</p>
                 </div>
               </div>
               <button 
                 onClick={onClose}
-                className="p-2 hover:bg-slate-800 rounded-xl transition-colors text-slate-500 hover:text-white"
+                className="p-2 hover:bg-muted rounded-xl transition-colors text-muted-foreground hover:text-foreground"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -83,12 +83,12 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
             <form onSubmit={handleSubmit(onSubmit)} className="p-8 space-y-6">
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Номи пурра</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Номи пурра</label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       {...register('name')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="Номи корманд"
                     />
                   </div>
@@ -96,12 +96,12 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Рақами телефон (Логин)</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Рақами телефон (Логин)</label>
                   <div className="relative">
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       {...register('phone')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold placeholder:text-slate-700 font-mono"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold placeholder:text-muted-foreground font-mono"
                       placeholder="992000000000"
                     />
                   </div>
@@ -109,13 +109,13 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Парол</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Парол</label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <input 
                       type="password"
                       {...register('password')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold placeholder:text-slate-700"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold placeholder:text-muted-foreground"
                       placeholder="••••••••"
                     />
                   </div>
@@ -123,12 +123,12 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Вазифа (Рол)</label>
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Вазифа (Рол)</label>
                   <div className="relative">
-                    <Shield className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
+                    <Shield className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                     <select 
                       {...register('role')}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold appearance-none cursor-pointer"
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold appearance-none cursor-pointer"
                     >
                       <option value="MANAGER">Manager (Мудир)</option>
                       <option value="SELLER">Seller (Фурӯшанда)</option>
@@ -141,7 +141,7 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
                 <button 
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-purple-500/20 active:scale-[0.98] disabled:opacity-50"
+                  className="w-full bg-purple-600 hover:bg-purple-500 text-foreground font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-purple-500/20 active:scale-[0.98] disabled:opacity-50"
                 >
                   {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6" />}
                   ИЛОВА КАРДАНИ КОРМАНД

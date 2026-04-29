@@ -75,20 +75,20 @@ export default function ReportsPage() {
     <>
       <div className="p-4 md:p-8 max-w-4xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Business Reports</h1>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-1">Export your data for accounting and auditing</p>
+          <h1 className="text-3xl font-bold text-foreground">Business Reports</h1>
+          <p className="text-muted-foreground mt-1">Export your data for accounting and auditing</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* CSV Report Card */}
           <motion.div 
             whileHover={{ y: -5 }}
-            className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm"
+            className="p-6 bg-card rounded-2xl border border-border shadow-sm"
           >
             <div className="w-12 h-12 bg-green-500/10 text-green-500 rounded-xl flex items-center justify-center mb-6">
               <Download size={24} />
             </div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">Transactions History</h3>
+            <h3 className="text-xl font-bold text-foreground mb-2">Transactions History</h3>
             <p className="text-zinc-500 text-sm mb-6">Detailed export of all sales and returns in CSV format. Ideal for Excel or external analysis.</p>
             
             <div className="space-y-4 mb-8">
@@ -99,13 +99,13 @@ export default function ReportsPage() {
                     type="date" 
                     value={dateRange.startDate}
                     onChange={(e) => setDateRange({...dateRange, startDate: e.target.value})}
-                    className="flex-1 px-3 py-2 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm"
+                    className="flex-1 px-3 py-2 bg-input border border-border rounded-lg text-sm"
                   />
                   <input 
                     type="date" 
                     value={dateRange.endDate}
                     onChange={(e) => setDateRange({...dateRange, endDate: e.target.value})}
-                    className="flex-1 px-3 py-2 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm"
+                    className="flex-1 px-3 py-2 bg-input border border-border rounded-lg text-sm"
                   />
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function ReportsPage() {
 
             <button 
               onClick={handleDownloadCsv}
-              className="w-full py-3 bg-zinc-900 dark:bg-white dark:text-zinc-900 text-white font-bold rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+              className="w-full py-3 bg-foreground text-background font-bold rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
             >
               <Download size={18} />
               Download CSV
@@ -123,18 +123,18 @@ export default function ReportsPage() {
           {/* PDF Report Card */}
           <motion.div 
             whileHover={{ y: -5 }}
-            className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm"
+            className="p-6 bg-card rounded-2xl border border-border shadow-sm"
           >
             <div className="w-12 h-12 bg-red-500/10 text-red-500 rounded-xl flex items-center justify-center mb-6">
               <FileText size={24} />
             </div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">Daily Summary Report</h3>
+            <h3 className="text-xl font-bold text-foreground mb-2">Daily Summary Report</h3>
             <p className="text-zinc-500 text-sm mb-6">A formatted PDF summary of today&apos;s performance, including revenue totals and top categories.</p>
             
-            <div className="bg-zinc-50 dark:bg-zinc-800 p-4 rounded-xl mb-8 border border-zinc-100 dark:border-zinc-700/50">
+            <div className="bg-muted/30 p-4 rounded-xl mb-8 border border-border">
               <div className="flex items-center gap-3">
                 <Calendar className="text-zinc-400" size={18} />
-                <span className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                <span className="text-sm font-medium text-muted-foreground">
                   Generate for: {new Date().toLocaleDateString()}
                 </span>
               </div>

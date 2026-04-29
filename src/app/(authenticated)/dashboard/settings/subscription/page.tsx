@@ -45,10 +45,10 @@ export default function SubscriptionPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="text-center mb-16">
-        <h1 className="text-4xl font-extrabold font-space-grotesk tracking-tight text-white sm:text-5xl">
+        <h1 className="text-4xl font-extrabold font-space-grotesk tracking-tight text-foreground sm:text-5xl">
           Тарофаҳои Хидматрасонӣ
         </h1>
-        <p className="mt-4 text-xl text-slate-400">
+        <p className="mt-4 text-xl text-muted-foreground">
           Нақшаеро интихоб кунед, ки ба тиҷорати шумо мувофиқ бошад
         </p>
       </div>
@@ -68,24 +68,24 @@ export default function SubscriptionPage() {
       </div>
 
       {subscription && (
-        <div className="mt-16 p-8 rounded-2xl border border-slate-800 bg-slate-900/30">
-          <h2 className="text-2xl font-bold font-space-grotesk text-white mb-4">Маълумоти обуна</h2>
+        <div className="mt-16 p-8 rounded-2xl border border-border bg-card/30">
+          <h2 className="text-2xl font-bold font-space-grotesk text-foreground mb-4">Маълумоти обуна</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <p className="text-sm text-slate-500 uppercase tracking-wider mb-1">Ҳолат</p>
+              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Ҳолат</p>
               <p className="text-lg font-medium text-amber-500">
                 {subscription.isActive ? 'Фаъол' : 'Ғайрифаъол'}
               </p>
             </div>
             <div>
-              <p className="text-sm text-slate-500 uppercase tracking-wider mb-1">Оғоз</p>
-              <p className="text-lg font-medium text-slate-200">
+              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Оғоз</p>
+              <p className="text-lg font-medium text-foreground">
                 {new Date(subscription.startsAt).toLocaleDateString('tg-TJ')}
               </p>
             </div>
             <div>
-              <p className="text-sm text-slate-500 uppercase tracking-wider mb-1">Анҷом</p>
-              <p className="text-lg font-medium text-slate-200">
+              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Анҷом</p>
+              <p className="text-lg font-medium text-foreground">
                 {new Date(subscription.endsAt).toLocaleDateString('tg-TJ')}
               </p>
             </div>

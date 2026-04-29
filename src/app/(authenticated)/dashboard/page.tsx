@@ -40,15 +40,15 @@ export default function Home() {
         {/* Welcome Section */}
         <div className="flex justify-between items-end">
           <div>
-            <h1 className="text-4xl font-space font-bold text-white tracking-tight">
+            <h1 className="text-4xl font-space font-bold text-foreground tracking-tight">
               Хуш омадед, <span className="text-amber-500 underline decoration-amber-500/30 underline-offset-8">{user?.name || 'Админ'}</span>
             </h1>
-            <p className="text-slate-500 mt-2 text-lg">Ҳолати кунунии AvorX Industrial CRM дар маркази назорат.</p>
+            <p className="text-muted-foreground mt-2 text-lg">Ҳолати кунунии AvorX Industrial CRM дар маркази назорат.</p>
           </div>
-          <div className="flex gap-2 bg-slate-900/50 p-1 rounded-xl border border-slate-800">
-            <button className="px-4 py-2 bg-amber-500 text-slate-950 rounded-lg text-sm font-bold shadow-lg shadow-amber-500/20">ИМРӮЗ</button>
-            <button className="px-4 py-2 text-slate-400 hover:text-white rounded-lg text-sm font-medium transition-colors">ҲАФТА</button>
-            <button className="px-4 py-2 text-slate-400 hover:text-white rounded-lg text-sm font-medium transition-colors">МОҲ</button>
+          <div className="flex gap-2 bg-card/50 p-1 rounded-xl border border-border">
+            <button className="px-4 py-2 bg-amber-500 text-white rounded-lg text-sm font-bold shadow-lg shadow-amber-500/20">ИМРӮЗ</button>
+            <button className="px-4 py-2 text-muted-foreground hover:text-foreground rounded-lg text-sm font-medium transition-colors">ҲАФТА</button>
+            <button className="px-4 py-2 text-muted-foreground hover:text-foreground rounded-lg text-sm font-medium transition-colors">МОҲ</button>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function Home() {
 
         <div className="grid grid-cols-12 gap-8">
           {/* Main Chart Area */}
-          <div className="col-span-8 bg-slate-900/40 border border-slate-800 rounded-3xl p-8 backdrop-blur-sm relative overflow-hidden group">
+          <div className="col-span-8 bg-card/40 border border-border rounded-3xl p-8 backdrop-blur-sm relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <TrendingUp size={120} />
             </div>
@@ -141,14 +141,14 @@ export default function Home() {
                 {[40, 65, 45, 90, 55, 75, 85, 60, 40, 95, 70, 80].map((h, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center gap-2 group/bar">
                     <div 
-                      className="w-full bg-slate-800 group-hover/bar:bg-amber-500/50 transition-all duration-500 rounded-t-lg relative"
+                      className="w-full bg-muted group-hover/bar:bg-amber-500/50 transition-all duration-500 rounded-t-lg relative"
                       style={{ height: `${h}%` }}
                     >
-                      <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity">
+                      <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity">
                         {h * 100}
                       </div>
                     </div>
-                    <span className="text-[10px] text-slate-600 font-bold uppercase">{['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'][i]}</span>
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase">{['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'][i]}</span>
                   </div>
                 ))}
               </div>
@@ -159,18 +159,18 @@ export default function Home() {
           <div className="col-span-4 space-y-6">
             <UsageOverview />
 
-            <div className="bg-slate-900/40 border border-slate-800 rounded-3xl p-6 backdrop-blur-sm">
+            <div className="bg-card/40 border border-border rounded-3xl p-6 backdrop-blur-sm">
               <h3 className="font-space font-bold mb-4 flex items-center gap-2">
                 <Wallet className="text-emerald-500" />
                 Ҳолати Касса
               </h3>
               <div className="space-y-4">
-                <div className="p-4 bg-slate-950/50 border border-slate-800 rounded-2xl">
-                  <div className="text-slate-500 text-xs uppercase font-bold tracking-widest">Баланси Нақдӣ</div>
+                <div className="p-4 bg-background/50 border border-border rounded-2xl">
+                  <div className="text-muted-foreground text-xs uppercase font-bold tracking-widest">Баланси Нақдӣ</div>
                   <div className="text-2xl font-space font-bold text-emerald-400 mt-1">45,200 сомонӣ</div>
                 </div>
-                <div className="p-4 bg-slate-950/50 border border-slate-800 rounded-2xl">
-                  <div className="text-slate-500 text-xs uppercase font-bold tracking-widest">Баланси Кортӣ</div>
+                <div className="p-4 bg-background/50 border border-border rounded-2xl">
+                  <div className="text-muted-foreground text-xs uppercase font-bold tracking-widest">Баланси Кортӣ</div>
                   <div className="text-2xl font-space font-bold text-blue-400 mt-1">128,450 сомонӣ</div>
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function Home() {
                 <Activity className="w-4 h-4" />
                 Огоҳии Анбор
               </h3>
-              <p className="text-slate-400 text-sm leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 5 маҳсулот аз миқдори минималӣ камтар шудаанд. Лутфан анборро тафтиш кунед.
               </p>
               <button className="mt-4 w-full py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/20 rounded-xl text-xs font-bold transition-all">
@@ -203,7 +203,7 @@ function StatCard({ title, value, trend, trendUp, icon: Icon, color }: any) {
   };
 
   return (
-    <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-sm hover:border-slate-700 transition-all group">
+    <div className="bg-card/40 border border-border p-6 rounded-3xl backdrop-blur-sm hover:border-border transition-all group">
       <div className="flex justify-between items-start mb-4">
         <div className={`p-3 rounded-2xl ${colorMap[color]} group-hover:scale-110 transition-transform`}>
           <Icon size={24} />
@@ -213,8 +213,8 @@ function StatCard({ title, value, trend, trendUp, icon: Icon, color }: any) {
           {trend}
         </div>
       </div>
-      <div className="text-slate-500 text-xs uppercase font-bold tracking-widest">{title}</div>
-      <div className="text-3xl font-space font-bold text-white mt-1">{value}</div>
+      <div className="text-muted-foreground text-xs uppercase font-bold tracking-widest">{title}</div>
+      <div className="text-3xl font-space font-bold text-foreground mt-1">{value}</div>
     </div>
   );
 }

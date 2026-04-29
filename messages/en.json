@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "pos": "POS (Sales)",
+    "customers": "Customers",
+    "inventory": "Inventory",
+    "promo": "Promo Codes",
+    "procurement": "Procurement",
+    "aiChat": "AI Chat",
+    "analytics": "Analytics",
+    "reports": "Reports",
+    "users": "Users",
+    "settings": "Settings",
+    "logout": "Logout",
+    "platformAdmin": "Platform Admin",
+    "adminOverview": "Overview",
+    "stores": "Manage Stores",
+    "subscriptions": "Subscriptions & Plans",
+    "audit": "Audit Log",
+    "requests": "Subscription Requests",
+    "permissions": "Access Permissions",
+    "operator": "Operator"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "tj": "Тоҷикӣ",
+    "ru": "Русский",
+    "en": "English"
+  }
+}

@@ -16,7 +16,7 @@ export const InventoryHealthList: React.FC<InventoryHealthListProps> = ({ storeI
     return (
       <div className="space-y-4">
         {[1, 2].map(i => (
-          <div key={i} className="h-20 bg-slate-900/40 border border-slate-800 rounded-2xl animate-pulse" />
+          <div key={i} className="h-20 bg-card/40 border border-border rounded-2xl animate-pulse" />
         ))}
       </div>
     );
@@ -24,17 +24,17 @@ export const InventoryHealthList: React.FC<InventoryHealthListProps> = ({ storeI
 
   if (!insights || insights.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center p-8 text-slate-500 bg-slate-950/50 rounded-3xl border border-dashed border-slate-800">
+      <div className="flex flex-col items-center justify-center p-8 text-muted-foreground bg-background/50 rounded-3xl border border-dashed border-border">
         <CheckCircle size={32} className="mb-3 text-emerald-500 opacity-50" />
-        <p className="text-sm font-space font-bold uppercase tracking-widest text-white">Анбор дар ҳолати хуб</p>
-        <p className="text-[10px] uppercase font-black text-slate-600 mt-1">Ягон хатари тамомшавӣ ёфт нашуд</p>
+        <p className="text-sm font-space font-bold uppercase tracking-widest text-foreground">Анбор дар ҳолати хуб</p>
+        <p className="text-[10px] uppercase font-black text-muted-foreground mt-1">Ягон хатари тамомшавӣ ёфт нашуд</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <h3 className="text-xs font-black text-slate-500 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+      <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
         <AlertTriangle size={14} className="text-amber-500" />
         Пешгӯии тамомшавии мол
       </h3>
@@ -57,10 +57,10 @@ export const InventoryHealthList: React.FC<InventoryHealthListProps> = ({ storeI
               <Package size={20} />
             </div>
             <div>
-              <h4 className="font-bold text-slate-200 text-sm">{item.name}</h4>
-              <p className="text-[10px] font-black uppercase text-slate-500 mt-0.5 tracking-wider">
-                Бақия: <span className="text-white">{item.currentStock}</span> | 
-                Суръат: <span className="text-white">{item.dailyVelocity}/рӯз</span>
+              <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
+              <p className="text-[10px] font-black uppercase text-muted-foreground mt-0.5 tracking-wider">
+                Бақия: <span className="text-foreground">{item.currentStock}</span> | 
+                Суръат: <span className="text-foreground">{item.dailyVelocity}/рӯз</span>
               </p>
             </div>
           </div>
@@ -71,7 +71,7 @@ export const InventoryHealthList: React.FC<InventoryHealthListProps> = ({ storeI
             }`}>
               {item.daysRemaining} <span className="text-[10px] font-bold uppercase">рӯз</span>
             </div>
-            <p className="text-[9px] uppercase font-black text-slate-600 tracking-tighter">Вақти эҳтимолӣ</p>
+            <p className="text-[9px] uppercase font-black text-muted-foreground tracking-tighter">Вақти эҳтимолӣ</p>
           </div>
         </motion.div>
       ))}

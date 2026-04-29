@@ -50,15 +50,15 @@ export default function InventoryPage() {
       <div className="space-y-8">
         <header className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-space font-bold text-white tracking-tight flex items-center gap-3">
+            <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
               <Package className="text-amber-500 w-8 h-8" />
               Анбори маҳсулот
             </h1>
-            <p className="text-slate-500 text-sm mt-1">Идоракунии миқдор ва нархҳои маҳсулот</p>
+            <p className="text-muted-foreground text-sm mt-1">Идоракунии миқдор ва нархҳои маҳсулот</p>
           </div>
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
+            className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
           >
             <Plus className="w-5 h-5" />
             МАҲСУЛОТИ НАВ
@@ -81,17 +81,17 @@ export default function InventoryPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
-            <div className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Намуди маҳсулот</div>
-            <div className="text-3xl font-space font-bold text-white">{products.length}</div>
+          <div className="bg-card/40 border border-border p-6 rounded-3xl backdrop-blur-xl">
+            <div className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-1">Намуди маҳсулот</div>
+            <div className="text-3xl font-space font-bold text-foreground">{products.length}</div>
           </div>
-          <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
+          <div className="bg-card/40 border border-border p-6 rounded-3xl backdrop-blur-xl">
             <div className="text-amber-500/50 text-xs font-bold uppercase tracking-widest mb-1">Миқдори умумӣ</div>
-            <div className="text-3xl font-space font-bold text-white">
+            <div className="text-3xl font-space font-bold text-foreground">
               {products.reduce((sum, p) => sum + Number(p.quantity), 0)}
             </div>
           </div>
-          <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
+          <div className="bg-card/40 border border-border p-6 rounded-3xl backdrop-blur-xl">
             <div className="text-red-500/50 text-xs font-bold uppercase tracking-widest mb-1">Камбуд дар анбор</div>
             <div className="text-3xl font-space font-bold text-red-400">
               {products.filter(p => Number(p.quantity) <= (p.minStock || 5)).length}
@@ -99,35 +99,35 @@ export default function InventoryPage() {
           </div>
         </div>
 
-        <div className="bg-slate-900/40 border border-slate-800 rounded-3xl overflow-hidden backdrop-blur-xl overflow-x-auto">
+        <div className="bg-card/40 border border-border rounded-3xl overflow-hidden backdrop-blur-xl overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-900/50">
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Маҳсулот</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Штрих-код</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Миқдор</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Нарх (Max)</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Амалҳо</th>
+              <tr className="border-b border-border bg-card/50">
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Маҳсулот</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Штрих-код</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Миқдор</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Нарх (Max)</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest text-right">Амалҳо</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
               {isLoading ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-12 text-center text-slate-600">
+                  <td colSpan={5} className="px-6 py-12 text-center text-muted-foreground">
                     <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 opacity-20" />
                     Боргирӣ...
                   </td>
                 </tr>
               ) : products.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-12 text-center text-slate-600 font-medium">Маҳсулот ёфт нашуд</td>
+                  <td colSpan={5} className="px-6 py-12 text-center text-muted-foreground font-medium">Маҳсулот ёфт нашуд</td>
                 </tr>
               ) : products.map((product) => (
-                <tr key={product.id} className="hover:bg-slate-800/30 transition-colors group">
+                <tr key={product.id} className="hover:bg-muted/30 transition-colors group">
                   <td className="px-6 py-4">
-                    <div className="font-bold text-white group-hover:text-amber-500 transition-colors">{product.name}</div>
+                    <div className="font-bold text-foreground group-hover:text-amber-500 transition-colors">{product.name}</div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-slate-500 font-mono">
+                  <td className="px-6 py-4 text-sm text-muted-foreground font-mono">
                     {product.barcode || '—'}
                   </td>
                   <td className="px-6 py-4">
@@ -139,7 +139,7 @@ export default function InventoryPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <div className="font-space font-bold text-white">
+                    <div className="font-space font-bold text-foreground">
                       {Number(product.maxPrice).toLocaleString()} сомонӣ
                     </div>
                   </td>

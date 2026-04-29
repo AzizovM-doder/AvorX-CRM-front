@@ -86,19 +86,19 @@ export default function PermissionsPage() {
             <ShieldAlert className="w-8 h-8 text-indigo-500" />
           </div>
           <div>
-            <h1 className="text-3xl font-space font-bold text-white tracking-tight">Идоракунии Дастрасӣ</h1>
-            <p className="text-slate-500 text-sm font-medium">Танзими саҳифаҳо барои ҳар як нақши корбар (Role-Based Access)</p>
+            <h1 className="text-3xl font-space font-bold text-foreground tracking-tight">Идоракунии Дастрасӣ</h1>
+            <p className="text-muted-foreground text-sm font-medium">Танзими саҳифаҳо барои ҳар як нақши корбар (Role-Based Access)</p>
           </div>
         </div>
       </header>
 
       <div className="grid grid-cols-1 gap-8">
         {localPermissions.map((rp) => (
-          <div key={rp.role} className="bg-slate-900/40 border border-slate-800 rounded-[32px] overflow-hidden backdrop-blur-xl">
-            <div className="p-8 border-b border-slate-800 flex items-center justify-between bg-slate-950/30">
+          <div key={rp.role} className="bg-card/40 border border-border rounded-[32px] overflow-hidden backdrop-blur-xl">
+            <div className="p-8 border-b border-border flex items-center justify-between bg-background/30">
               <div>
-                <h3 className="text-2xl font-space font-bold text-white uppercase tracking-wider">{rp.role}</h3>
-                <p className="text-slate-500 text-sm mt-1">Интихоби саҳифаҳои дастрас барои ин нақш</p>
+                <h3 className="text-2xl font-space font-bold text-foreground uppercase tracking-wider">{rp.role}</h3>
+                <p className="text-muted-foreground text-sm mt-1">Интихоби саҳифаҳои дастрас барои ин нақш</p>
               </div>
               <button
                 onClick={() => handleSave(rp.role)}
@@ -114,7 +114,7 @@ export default function PermissionsPage() {
               <div className="space-y-8">
                 {categories.map(category => (
                   <div key={category}>
-                    <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4 ml-1">{category}</h4>
+                    <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4 ml-1">{category}</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {AVAILABLE_PAGES.filter(p => p.category === category).map(page => {
                         const isSelected = rp.pages.includes(page.path);
@@ -125,15 +125,15 @@ export default function PermissionsPage() {
                             className={cn(
                               "flex items-center justify-between p-4 rounded-2xl border transition-all text-left group",
                               isSelected 
-                                ? "bg-indigo-500/10 border-indigo-500/50 text-white" 
-                                : "bg-slate-950/50 border-slate-800 text-slate-500 hover:border-slate-700"
+                                ? "bg-indigo-500/10 border-indigo-500/50 text-foreground" 
+                                : "bg-background/50 border-border text-muted-foreground hover:border-border"
                             )}
                           >
                             <span className="font-medium text-sm">{page.name}</span>
                             {isSelected ? (
                               <CheckCircle2 className="w-5 h-5 text-indigo-500" />
                             ) : (
-                              <XCircle className="w-5 h-5 text-slate-800 group-hover:text-slate-700" />
+                              <XCircle className="w-5 h-5 text-muted-foreground group-hover:text-slate-700" />
                             )}
                           </button>
                         );
