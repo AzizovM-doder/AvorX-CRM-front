@@ -94,6 +94,13 @@ export const procurementApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Procurement', 'Inventory'],
     }),
+    generateAISuggestions: builder.mutation<PurchaseOrder[], string>({
+      query: (storeId) => ({
+        url: `/purchase-orders/ai-suggest?storeId=${storeId}`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['Procurement'],
+    }),
   }),
 });
 
@@ -107,4 +114,5 @@ export const {
   useUpdatePurchaseOrderMutation,
   useDeletePurchaseOrderMutation,
   useUpdatePOStatusMutation,
+  useGenerateAISuggestionsMutation,
 } = procurementApi;

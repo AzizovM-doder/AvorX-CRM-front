@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 import SupplierList from '@/components/procurement/SupplierList';
 import PurchaseOrderForm from '@/components/procurement/PurchaseOrderForm';
+import { AISuggestedOrders } from '@/components/procurement/AISuggestedOrders';
 import { useGetPurchaseOrdersQuery, useUpdatePOStatusMutation, useDeletePurchaseOrderMutation } from '@/store/api/procurementApi';
 import { useAppSelector } from '@/store/hooks';
 import { Package, CheckCircle, Edit2, Trash2 } from 'lucide-react';
@@ -51,6 +52,8 @@ export default function ProcurementPage() {
           <h1 className="text-3xl font-bold text-white mb-2">Таъминот ва Фармоишҳо</h1>
           <p className="text-white/60">Идоракунии таъминкунандагон ва хариди молу маҳсулот</p>
         </div>
+
+        <AISuggestedOrders />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1 space-y-6">

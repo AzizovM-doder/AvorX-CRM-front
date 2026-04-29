@@ -37,8 +37,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     if (profile && !subLoading && !subFetching) {
       const isSuperAdmin = profile.role === 'SUPERADMIN';
       
-      // console.log('[RedirectCheck]', { pathname, role: profile.role, isSuperAdmin });
-
       if (isSuperAdmin) {
         if (pathname === '/subscription-request') {
           router.push('/dashboard');
@@ -69,6 +67,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               src="/AvorX-icon.png" 
               alt="AvorX Icon" 
               fill 
+              sizes="40px"
               className="object-contain"
             />
           </div>

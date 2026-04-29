@@ -10,10 +10,12 @@ export interface CreateTransactionDto {
   storeId?: string;
   sellerId: string;
   customerId?: string;
-  type: 'SALE' | 'RETURN';
+  type: 'SALE' | 'RETURN' | 'DEBT_PAYMENT';
   paymentMethod: 'CASH' | 'CARD' | 'DEBT';
+  amount?: number;
+  note?: string;
   promoCode?: string;
-  items: TransactionItem[];
+  items?: TransactionItem[];
 }
 
 export const transactionsApi = apiSlice.injectEndpoints({

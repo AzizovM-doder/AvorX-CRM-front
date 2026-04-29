@@ -92,6 +92,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
               src="/AvorX-icon.png"
               alt="AvorX Icon"
               fill
+              sizes="40px"
               className="object-contain"
             />
           </div>
