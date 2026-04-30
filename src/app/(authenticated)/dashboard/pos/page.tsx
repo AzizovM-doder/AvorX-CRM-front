@@ -18,18 +18,21 @@ import {
 } from 'lucide-react';
 import { useGetProductsQuery } from '@/store/api/productsApi';
 import { useCreateTransactionMutation } from '@/store/api/transactionsApi';
-import { useGetCustomersQuery } from '@/store/api/customersApi';
+import { useGetCustomersQuery, useCreateCustomerMutation } from '@/store/api/customersApi';
 import { cn } from '@/lib/utils';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { PromoInput } from '@/components/pos/PromoInput';
 import { PromoCode } from '@/store/api/promoApi';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 interface CartItem {
   id: string;
   name: string;
   price: number;
+  minPrice: number;
+  maxPrice: number;
   quantity: number;
   stock: number;
 }
@@ -43,12 +46,20 @@ export default function POSPage() {
   const [note, setNote] = useState('');
   const [appliedPromo, setAppliedPromo] = useState<PromoCode | null>(null);
   const [showCart, setShowCart] = useState(false);
-  const [isReturn, setIsReturn] = useState(false);
+  
+  // Customer modal state for debt
+  const [customerModalOpen, setCustomerModalOpen] = useState(false);
+  const [customerTab, setCustomerTab] = useState<'existing' | 'new'>('existing');
+  const [newCustomerName, setNewCustomerName] = useState('');
+  const [newCustomerPhone, setNewCustomerPhone] = useState('');
+  const [newCustomers, setNewCustomers] = useState<{name: string, phone: string}[]>([]);
   
   const { user } = useSelector((state: RootState) => state.auth);
+  const t = useTranslations('pos');
   const { data: products = [], isLoading: isLoadingProducts } = useGetProductsQuery();
   const { data: customers = [] } = useGetCustomersQuery();
   const [createTransaction, { isLoading: isSubmitting }] = useCreateTransactionMutation();
+  const [createCustomer, { isLoading: isCreatingCustomer }] = useCreateCustomerMutation();
 
   const filteredProducts = useMemo(() => {
     return products.filter(p => 
@@ -61,7 +72,7 @@ export default function POSPage() {
     setCart(prev => {
       const existing = prev.find(item => item.id === product.id);
       if (existing) {
-        if (!isReturn && existing.quantity >= product.quantity) return prev;
+        if (existing.quantity >= product.quantity) return prev;
         return prev.map(item => 
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
@@ -70,6 +81,8 @@ export default function POSPage() {
         id: product.id, 
         name: product.name, 
         price: Number(product.maxPrice), 
+        minPrice: Number(product.minPrice), 
+        maxPrice: Number(product.maxPrice), 
         quantity: 1,
         stock: product.quantity
       }];
@@ -80,7 +93,7 @@ export default function POSPage() {
     setCart(prev => prev.map(item => {
       if (item.id !== id) return item;
       const newQty = item.quantity + delta;
-      if (newQty < 1 || (!isReturn && newQty > item.stock)) return item;
+      if (newQty < 1 || newQty > item.stock) return item;
       return { ...item, quantity: newQty };
     }));
   };
@@ -93,24 +106,52 @@ export default function POSPage() {
   const discount = appliedPromo?.type === 'PERCENT' ? (subtotal * appliedPromo.value) / 100 : 0;
   const total = subtotal - discount;
 
+  const openCustomerModal = () => {
+    if (cart.length === 0) {
+      toast.warning('Аввал маҳсулотро интихоб кунед! 🛒');
+      return;
+    }
+    setCustomerModalOpen(true);
+    setCustomerTab('existing');
+    setNewCustomerName('');
+    setNewCustomerPhone('');
+    setNewCustomers([]);
+  };
+
+  const addNewCustomerToList = () => {
+    if (!newCustomerName.trim()) {
+      toast.error('Номро ворид кунед');
+      return;
+    }
+    setNewCustomers([...newCustomers, { name: newCustomerName.trim(), phone: newCustomerPhone.trim() }]);
+    setNewCustomerName('');
+    setNewCustomerPhone('');
+  };
+
+  const removeNewCustomer = (index: number) => {
+    setNewCustomers(newCustomers.filter((_, i) => i !== index));
+  };
+
   const handleCheckout = async () => {
-    if (debtDirection === 'GIVEN' && cart.length === 0) return;
+    if (cart.length === 0) return;
     if (!user) return;
     
-    const type = isReturn ? 'RETURN' : (debtDirection === 'TAKEN' ? 'DEBT_PAYMENT' : 'SALE');
+    // POS is only for SALE (CASH/CARD) or DEBT (GIVEN)
+    const type = 'SALE';
 
-    if (type === 'RETURN' && (!note || note.trim().length < 3)) {
-      toast.warning('Барои бозгашт лутфан эзоҳ нависед! 📝');
+    if (!note || note.trim().length < 1) {
+      toast.warning('Барои фурӯш қайд ҳатмист! 📝');
+      return;
+    }
+
+    const hasPriceError = cart.some(item => item.price < item.minPrice || item.price > item.maxPrice);
+    if (hasPriceError) {
+      toast.warning('Нарх аз ҳуд берун аст! ⚠️');
       return;
     }
 
     if (paymentMethod === 'DEBT' && !customerId) {
       toast.warning('Барои қарз лутфан мизоҷро интихоб кунед! ⚠️');
-      return;
-    }
-
-    if (type === 'DEBT_PAYMENT' && !customerId) {
-      toast.warning('Барои гирифтани қарз мизоҷро интихоб кунед! ⚠️');
       return;
     }
     
@@ -121,21 +162,15 @@ export default function POSPage() {
         sellerId: user.id,
         customerId: customerId || undefined,
         type,
-        paymentMethod: type === 'DEBT_PAYMENT' ? 'CASH' : paymentMethod,
+        paymentMethod,
         note,
         promoCode: appliedPromo?.code,
-      };
-
-      if (type === 'DEBT_PAYMENT') {
-        const amount = prompt('Маблағи пардохтшавандаро ворид кунед:', total.toString());
-        if (!amount || isNaN(Number(amount))) return;
-        payload.amount = Number(amount);
-      } else {
-        payload.items = cart.map(item => ({
+        items: cart.map(item => ({
           productId: item.id,
-          quantity: item.quantity
-        }));
-      }
+          quantity: item.quantity,
+          price: item.price
+        })),
+      };
 
       await createTransaction(payload).unwrap();
       
@@ -152,115 +187,125 @@ export default function POSPage() {
   };
 
   return (
-    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 h-[calc(100vh-6rem)] relative overflow-hidden">
+    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-4 h-[calc(100dvh-4rem)] lg:h-[calc(100vh-6rem)] relative overflow-hidden safe-area-bottom">
       
       {/* Products Column */}
-      <div className="lg:col-span-8 flex flex-col space-y-4 overflow-hidden">
-        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground tracking-tight">Фурӯш</h1>
-            <p className="text-muted-foreground text-xs mt-1">Интихоби маҳсулот ва таҳияи чек</p>
+      <div className="lg:col-span-8 flex flex-col space-y-2 lg:space-y-3 overflow-hidden">
+        {/* Mobile-First Minimal Header */}
+        <header className="flex items-center gap-2 lg:gap-3 pb-1 lg:pb-2 px-1">
+          <div className="relative flex-1 max-w-xs">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input 
+              type="text" 
+              placeholder={t('search')}
+              className="w-full bg-card border border-border rounded-xl py-2.5 lg:py-2 pl-10 pr-4 text-base lg:text-sm text-foreground focus:outline-none focus:border-amber-500 transition-colors"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
-          
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <div className="relative group flex-1 sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input 
-                type="text" 
-                placeholder="Ҷустуҷӯ..."
-                className="w-full bg-card border-none rounded-xl py-2.5 pl-10 pr-4 text-sm text-foreground focus:ring-1 focus:ring-amber-500 transition-all"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
-            <button 
-              onClick={() => setIsReturn(!isReturn)}
-              className={cn(
-                "px-4 py-2.5 rounded-xl text-xs font-bold transition-all border",
-                isReturn 
-                  ? "bg-red-500/10 border-red-500/50 text-red-500" 
-                  : "bg-card border-border text-muted-foreground hover:border-border"
-              )}
-            >
-              {isReturn ? 'БОЗГАШТ' : 'ФУРӮШ'}
-            </button>
+          <div className="text-xs lg:text-sm font-medium text-muted-foreground whitespace-nowrap">
+            {filteredProducts.length}
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar scrollbar-mobile-hide">
           {isLoadingProducts ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-3">
               {[1, 2, 3, 4, 5, 6].map(i => (
-                <div key={i} className="h-40 bg-card/50 rounded-2xl animate-pulse" />
+                <div key={i} className="h-24 lg:h-28 bg-muted rounded-xl animate-pulse" />
               ))}
             </div>
           ) : filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-3 pb-20 lg:pb-0">
               {filteredProducts.map((product) => (
                 <button 
                   key={product.id}
                   onClick={() => addToCart(product)}
-                  className="group bg-card/40 border border-border p-4 rounded-2xl text-left hover:border-amber-500/30 transition-all flex flex-col min-h-[140px]"
+                  className="group bg-card border border-border p-2 lg:p-3 rounded-xl text-left hover:border-amber-500/50 hover:shadow-sm transition-all flex flex-col min-h-[80px] lg:min-h-0 active:scale-95 touch-manipulation"
                 >
-                  <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider mb-1">{product.barcode || 'NO SKU'}</div>
-                  <h3 className="font-semibold text-foreground text-sm leading-tight line-clamp-2">{product.name}</h3>
-                  <div className="mt-auto pt-3 flex justify-between items-end">
-                    <span className="text-lg font-bold text-foreground">
+                  <div className="text-[9px] lg:text-[10px] text-muted-foreground uppercase mb-0.5 truncate">{product.barcode || '—'}</div>
+                  <h3 className="font-medium text-xs lg:text-sm text-foreground leading-tight line-clamp-2 flex-1">{product.name}</h3>
+                  <div className="mt-1.5 lg:mt-2 flex items-center justify-between">
+                    <span className="font-bold text-sm lg:text-base text-foreground">
                       {Number(product.maxPrice).toLocaleString()}
                     </span>
                     <span className={cn(
-                      "text-[9px] font-bold px-2 py-0.5 rounded-md uppercase",
-                      product.quantity <= 5 ? "text-red-400 bg-red-400/10" : "text-muted-foreground bg-muted/50"
+                      "text-[9px] lg:text-[10px] font-medium px-1.5 py-0.5 rounded",
+                      product.quantity <= 5 ? "text-red-500 bg-red-500/10" : "text-muted-foreground bg-muted"
                     )}>
-                      {product.quantity} шт
+                      {product.quantity}
                     </span>
                   </div>
                 </button>
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-full text-slate-700">
-              <PackageSearch className="w-12 h-12 mb-2 opacity-20" />
-              <p className="text-sm">Маҳсулот ёфт нашуд</p>
+            <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
+              <PackageSearch className="w-8 h-8 lg:w-10 lg:h-10 mb-2 opacity-20" />
+              <p className="text-xs lg:text-sm">{t('noProducts')}</p>
             </div>
           )}
         </div>
       </div>
 
-      {/* Cart Column (Desktop & Tablet) */}
+      {/* Cart Column - Mobile: Bottom Sheet, Desktop: Side Panel */}
       <div className={cn(
-        "lg:col-span-4 bg-card/50 border border-border lg:rounded-3xl flex flex-col overflow-hidden backdrop-blur-xl",
-        "fixed inset-0 z-50 lg:relative lg:inset-auto transition-transform duration-300 transform",
-        showCart ? "translate-x-0" : "translate-x-full lg:translate-x-0"
-      )}>
-        <div className="p-5 border-b border-border flex items-center justify-between">
+        "lg:col-span-4 lg:bg-card/50 lg:border lg:border-border lg:rounded-3xl flex flex-col overflow-hidden lg:backdrop-blur-xl",
+        "fixed inset-x-0 bottom-0 z-50 lg:relative lg:inset-auto transition-transform duration-300 transform bg-background",
+        "rounded-t-3xl lg:rounded-3xl shadow-2xl lg:shadow-none",
+        showCart ? "translate-y-0 lg:translate-x-0" : "translate-y-[calc(100%-4rem)] lg:translate-y-0 lg:translate-x-full"
+      )} style={{ maxHeight: '85vh' }}>
+        {/* Mobile Cart Handle / Header */}
+        <div className="p-3 lg:p-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShoppingCart className="w-4 h-4 text-amber-500" />
-            <h3 className="font-bold text-base">Сабад</h3>
+            <div className="lg:hidden w-12 h-1 bg-muted rounded-full mx-auto absolute top-2 left-1/2 -translate-x-1/2" />
+            <ShoppingCart className="w-4 h-4 text-amber-500 mt-2 lg:mt-0" />
+            <h3 className="font-bold text-sm mt-2 lg:mt-0">{t('cart')}</h3>
+            {cart.length > 0 && <span className="text-xs text-muted-foreground mt-2 lg:mt-0">({cart.length})</span>}
           </div>
-          <button onClick={() => setShowCart(false)} className="lg:hidden p-2 text-muted-foreground">
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2 mt-2 lg:mt-0">
+            <span className="lg:hidden font-bold text-amber-500">{total.toLocaleString()}</span>
+            <button onClick={() => setShowCart(false)} className="lg:hidden p-1.5 text-muted-foreground hover:text-foreground">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar">
           {cart.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-muted-foreground opacity-30">
-              <ShoppingCart className="w-10 h-10 mb-2" />
-              <p className="text-xs uppercase font-bold tracking-widest">Холӣ аст</p>
+            <div className="h-full flex flex-col items-center justify-center text-muted-foreground/50">
+              <ShoppingCart className="w-8 h-8 mb-2" />
+              <p className="text-xs font-medium">{t('empty')}</p>
             </div>
           ) : (
             cart.map((item) => (
-              <div key={item.id} className="bg-background/40 p-3 rounded-xl flex items-center gap-3 border border-border/30">
+              <div key={item.id} className="bg-muted/30 p-3 rounded-lg flex items-center gap-2">
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-bold text-xs text-muted-foreground truncate">{item.name}</h4>
-                  <div className="text-[10px] text-amber-500/80 font-bold mt-0.5">
-                    {item.price.toLocaleString()} x {item.quantity}
+                  <h4 className="text-xs text-foreground truncate">{item.name}</h4>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <input
+                      type="number"
+                      step="0.1"
+                      min={item.minPrice}
+                      max={item.maxPrice}
+                      value={item.price}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        setCart(prev => prev.map(ci => ci.id === item.id ? { ...ci, price: val } : ci));
+                      }}
+                      className={cn(
+                        "bg-card rounded px-2 py-0.5 text-xs font-medium text-foreground w-16 text-right border",
+                        item.price < item.minPrice || item.price > item.maxPrice ? "border-red-500" : "border-border"
+                      )}
+                    />
+                    <span className="text-[10px] text-muted-foreground">
+                      {item.minPrice}-{item.maxPrice}
+                    </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 bg-card rounded-lg p-0.5">
+                <div className="flex items-center gap-1 bg-card rounded p-0.5">
                   <button onClick={() => updateQuantity(item.id, -1)} className="p-1 hover:text-amber-500"><Minus className="w-3 h-3" /></button>
-                  <span className="text-[10px] font-bold w-4 text-center">{item.quantity}</span>
+                  <span className="text-xs font-medium w-4 text-center">{item.quantity}</span>
                   <button onClick={() => updateQuantity(item.id, 1)} className="p-1 hover:text-amber-500"><Plus className="w-3 h-3" /></button>
                 </div>
                 <button onClick={() => removeFromCart(item.id)} className="p-1 text-muted-foreground hover:text-red-400"><Trash2 className="w-3.5 h-3.5" /></button>
@@ -269,55 +314,23 @@ export default function POSPage() {
           )}
         </div>
 
-        <div className="p-5 bg-background/50 border-t border-border space-y-4">
-          <div className="grid grid-cols-2 gap-2">
-            <button 
-              onClick={() => setDebtDirection('GIVEN')}
-              className={cn(
-                "py-2 rounded-lg text-[10px] font-bold border transition-all",
-                debtDirection === 'GIVEN' ? "bg-amber-500/10 border-amber-500/30 text-amber-500" : "bg-card border-border text-muted-foreground"
-              )}
-            >
-              ДОДА ШУД
-            </button>
-            <button 
-              onClick={() => setDebtDirection('TAKEN')}
-              className={cn(
-                "py-2 rounded-lg text-[10px] font-bold border transition-all",
-                debtDirection === 'TAKEN' ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500" : "bg-card border-border text-muted-foreground"
-              )}
-            >
-              ГИРИФТА ШУД
-            </button>
-          </div>
-
-          <div className="space-y-1">
-            <select 
-              className="w-full bg-card border-none rounded-lg py-2 px-3 text-xs text-muted-foreground focus:ring-1 focus:ring-amber-500"
-              value={customerId}
-              onChange={(e) => setCustomerId(e.target.value)}
-            >
-              <option value="">Мизоҷи номаълум</option>
-              {customers.map(c => (
-                <option key={c.id} value={c.id}>{c.name} ({Number(c.totalDebt)} TJS)</option>
-              ))}
-            </select>
-          </div>
+        <div className="p-4 bg-background/50 border-t border-border space-y-3">
+          <input type="hidden" value="GIVEN" />
 
           <div className="relative">
-            <MessageSquare className="absolute left-3 top-3 w-3.5 h-3.5 text-muted-foreground" />
+            <MessageSquare className="absolute left-3 top-2.5 w-4 h-4 text-muted-foreground" />
             <textarea 
-              placeholder="Эзоҳ (барои бозгашт ҳатмист)..."
-              className="w-full bg-card border-none rounded-lg py-2.5 pl-9 pr-3 text-xs text-muted-foreground placeholder:text-muted-foreground min-h-[60px] focus:ring-1 focus:ring-amber-500 resize-none"
+              placeholder={t('notePlaceholder')}
+              className="w-full bg-card border border-border rounded-lg py-2 pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground min-h-[50px] focus:outline-none focus:border-amber-500 resize-none"
               value={note}
               onChange={(e) => setNote(e.target.value)}
             />
           </div>
 
-          <div className="space-y-1 pt-1 border-t border-border">
-            <div className="flex justify-between text-lg font-bold">
-              <span className="text-muted-foreground">Ҷамъ:</span>
-              <span className="text-foreground">{total.toLocaleString()} <small className="text-[10px] text-amber-500">TJS</small></span>
+          <div className="pt-1 border-t border-border">
+            <div className="flex justify-between items-baseline">
+              <span className="text-sm text-muted-foreground">{t('total')}:</span>
+              <span className="text-xl font-bold text-foreground">{total.toLocaleString()} <span className="text-sm font-normal text-muted-foreground">TJS</span></span>
             </div>
           </div>
 
@@ -325,47 +338,256 @@ export default function POSPage() {
             {(['CASH', 'CARD', 'DEBT'] as const).map((method) => (
               <button 
                 key={method}
-                onClick={() => setPaymentMethod(method)}
-                disabled={debtDirection === 'TAKEN'}
+                onClick={() => {
+                  setPaymentMethod(method);
+                  if (method === 'DEBT') {
+                    openCustomerModal();
+                  }
+                }}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 rounded-lg text-[9px] font-bold border transition-all",
-                  paymentMethod === method ? "bg-amber-500/10 border-amber-500/30 text-amber-500" : "bg-card border-border text-muted-foreground",
-                  debtDirection === 'TAKEN' && "opacity-20"
+                  "flex flex-col items-center gap-1 py-2 rounded-lg text-[10px] font-bold border transition-all",
+                  paymentMethod === method ? "bg-amber-500/10 border-amber-500 text-amber-500" : "bg-card border-border text-muted-foreground hover:border-amber-500/50"
                 )}
               >
-                {method === 'CASH' && <Banknote className="w-3.5 h-3.5" />}
-                {method === 'CARD' && <CreditCard className="w-3.5 h-3.5" />}
-                {method === 'DEBT' && <Users className="w-3.5 h-3.5" />}
-                {method === 'CASH' ? 'НАҚД' : method === 'CARD' ? 'КОРТ' : 'ҚАРЗ'}
+                {method === 'CASH' && <Banknote className="w-4 h-4" />}
+                {method === 'CARD' && <CreditCard className="w-4 h-4" />}
+                {method === 'DEBT' && <Users className="w-4 h-4" />}
+                {method === 'CASH' ? t('cash') : method === 'CARD' ? t('card') : t('debt')}
               </button>
             ))}
           </div>
+          
+          {/* Selected customer display */}
+          {paymentMethod === 'DEBT' && customerId && (
+            <div className="flex items-center justify-between p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+              <div className="flex items-center gap-2">
+                <Users className="w-4 h-4 text-amber-500" />
+                <span className="text-sm font-medium text-amber-500">
+                  {customers.find(c => c.id === customerId)?.name || 'Мизоҷ'}
+                </span>
+              </div>
+              <button 
+                onClick={() => openCustomerModal()}
+                className="text-xs text-amber-500 hover:text-amber-400 underline"
+              >
+                Иваз кардан
+              </button>
+            </div>
+          )}
 
           <button 
             onClick={handleCheckout}
-            disabled={(!isReturn && debtDirection === 'GIVEN' && cart.length === 0) || isSubmitting}
-            className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-95"
+            disabled={cart.length === 0 || isSubmitting}
+            className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95"
           >
-            {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'АНҶОМИ АМАЛИЁТ'}
+            {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : t('checkout')}
           </button>
         </div>
       </div>
 
-      {/* Mobile Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-background border-t border-border flex items-center justify-between z-40">
+      {/* Mobile Bottom Bar - Sticky with Safe Area */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-sm border-t border-border flex items-center justify-between z-40">
         <div className="flex flex-col">
-          <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Ҷамъи чек</span>
-          <span className="text-xl font-bold text-amber-500">{total.toLocaleString()} TJS</span>
+          <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{t('total')}</span>
+          <span className="text-lg font-bold text-amber-500">{total.toLocaleString()} TJS</span>
         </div>
         <button 
           onClick={() => setShowCart(true)}
-          className="bg-card text-foreground px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 border border-border"
+          className="bg-card text-foreground px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 border border-border active:scale-95 transition-transform"
         >
           <ShoppingCart className="w-4 h-4" />
-          САБАД ({cart.length})
+          {t('cart')} ({cart.length})
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
+
+      {/* Customer Selection Modal - Mobile: Bottom Sheet */}
+      {customerModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-end lg:items-center justify-center lg:p-4">
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setCustomerModalOpen(false)} />
+          
+          <div className="relative w-full lg:max-w-md bg-card border border-border rounded-t-3xl lg:rounded-[32px] shadow-2xl overflow-hidden max-h-[85vh] lg:max-h-[90vh] flex flex-col animate-slide-up">
+            <div className="p-4 border-b border-border flex items-center justify-between bg-card/50">
+              <div className="flex items-center gap-2">
+                <div className="p-2 bg-amber-500/10 rounded-xl border border-amber-500/20">
+                  <Users className="w-5 h-5 text-amber-500" />
+                </div>
+                <h3 className="font-bold text-foreground">{t('selectCustomer')}</h3>
+              </div>
+              <button 
+                onClick={() => setCustomerModalOpen(false)}
+                className="p-1.5 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            {/* Tabs */}
+            <div className="flex border-b border-border">
+              <button
+                onClick={() => setCustomerTab('existing')}
+                className={cn(
+                  "flex-1 py-2.5 text-sm font-bold transition-all",
+                  customerTab === 'existing' 
+                    ? "text-amber-500 border-b-2 border-amber-500 bg-amber-500/5" 
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {t('existingCustomer')}
+              </button>
+              <button
+                onClick={() => setCustomerTab('new')}
+                className={cn(
+                  "flex-1 py-2.5 text-sm font-bold transition-all",
+                  customerTab === 'new' 
+                    ? "text-amber-500 border-b-2 border-amber-500 bg-amber-500/5" 
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {t('newCustomer')}
+              </button>
+            </div>
+            
+            <div className="p-6 overflow-y-auto">
+              {customerTab === 'existing' ? (
+                <div className="space-y-2">
+                  {customers.length === 0 ? (
+                    <div className="text-center py-8 text-muted-foreground">
+                      <Users className="w-10 h-10 mx-auto mb-2 opacity-20" />
+                      <p className="text-sm">{t('noProducts')}</p>
+                      <button 
+                        onClick={() => setCustomerTab('new')}
+                        className="mt-3 text-amber-500 hover:text-amber-400 text-sm font-bold"
+                      >
+                        + {t('newCustomer')}
+                      </button>
+                    </div>
+                  ) : (
+                    customers.map((customer) => (
+                      <button
+                        key={customer.id}
+                        onClick={() => {
+                          setCustomerId(customer.id);
+                          setCustomerModalOpen(false);
+                          toast.success(`${customer.name}`);
+                        }}
+                        className={cn(
+                          "w-full flex items-center justify-between p-3 rounded-lg border transition-all text-left",
+                          customerId === customer.id
+                            ? "bg-amber-500/10 border-amber-500/50"
+                            : "bg-muted/30 border-border hover:border-amber-500/30"
+                        )}
+                      >
+                        <div>
+                          <div className="font-medium text-sm text-foreground">{customer.name}</div>
+                          {customer.phone && (
+                            <div className="text-xs text-muted-foreground">{customer.phone}</div>
+                          )}
+                        </div>
+                        <div className={cn(
+                          "text-sm font-bold",
+                          Number(customer.totalDebt) > 0 ? "text-red-500" : "text-emerald-500"
+                        )}>
+                          {Number(customer.totalDebt).toLocaleString()}
+                        </div>
+                      </button>
+                    ))
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {/* New customer form */}
+                  <div className="space-y-3">
+                    <div>
+                      <label className="text-xs font-bold text-muted-foreground uppercase mb-1 block">{t('customerName')}</label>
+                      <input
+                        type="text"
+                        value={newCustomerName}
+                        onChange={(e) => setNewCustomerName(e.target.value)}
+                        placeholder={t('customerName')}
+                        className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-amber-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-muted-foreground uppercase mb-1 block">{t('customerPhone')}</label>
+                      <input
+                        type="tel"
+                        value={newCustomerPhone}
+                        onChange={(e) => setNewCustomerPhone(e.target.value)}
+                        placeholder="992XXXXXXXXX"
+                        className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-amber-500"
+                      />
+                    </div>
+                    <button
+                      onClick={addNewCustomerToList}
+                      disabled={!newCustomerName.trim()}
+                      className="w-full py-2 bg-muted hover:bg-muted/80 disabled:opacity-50 text-foreground font-medium text-sm rounded-lg transition-colors border border-border"
+                    >
+                      + {t('addCustomer')}
+                    </button>
+                  </div>
+                  
+                  {/* Added customers list */}
+                  {newCustomers.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-xs font-bold text-muted-foreground uppercase">
+                        {newCustomers.length}:
+                      </div>
+                      {newCustomers.map((cust, idx) => (
+                        <div key={idx} className="flex items-center justify-between p-2 bg-amber-500/10 border border-amber-500/20 rounded-lg">
+                          <div>
+                            <div className="font-medium text-sm text-foreground">{cust.name}</div>
+                            {cust.phone && <div className="text-xs text-muted-foreground">{cust.phone}</div>}
+                          </div>
+                          <button
+                            onClick={() => removeNewCustomer(idx)}
+                            className="p-1 text-red-500 hover:bg-red-500/10 rounded transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+            
+            <div className="p-4 border-t border-border bg-card/50 flex gap-2">
+              <button
+                onClick={() => setCustomerModalOpen(false)}
+                className="flex-1 py-2.5 rounded-lg border border-border text-muted-foreground font-medium text-sm hover:bg-muted transition-colors"
+              >
+                {t('empty') === 'Empty' ? 'Cancel' : t('empty') === 'Холӣ' ? 'Бекор' : 'Отмена'}
+              </button>
+              {customerTab === 'new' && newCustomers.length > 0 && (
+                <button
+                  onClick={async () => {
+                    const firstCustomer = newCustomers[0];
+                    try {
+                      const result = await createCustomer({
+                        name: firstCustomer.name,
+                        phone: firstCustomer.phone || null,
+                        storeId: user?.storeId!,
+                      }).unwrap();
+                      setCustomerId(result.id);
+                      setCustomerModalOpen(false);
+                      toast.success(result.name);
+                    } catch (err: any) {
+                      toast.error(err.data?.message || 'Error');
+                    }
+                  }}
+                  disabled={isCreatingCustomer}
+                  className="flex-1 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-medium text-sm transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  {isCreatingCustomer ? <Loader2 className="w-4 h-4 animate-spin" /> : <Users className="w-4 h-4" />}
+                  {t('saveCustomer')}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

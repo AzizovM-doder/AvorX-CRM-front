@@ -20,7 +20,9 @@ import {
   Truck,
   Store,
   CreditCard,
-  ShieldCheck
+  ShieldCheck,
+  RotateCcw,
+  AlertTriangle
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSelector, useDispatch } from 'react-redux';
@@ -31,7 +33,6 @@ import { useGetMyPermissionsQuery } from '@/store/api/usersApi';
 // Navigation logic is explicitly rendered below with role-based access control
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 
 import { apiSlice } from '@/store/api/apiSlice';
@@ -123,10 +124,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 
             {!isLoading && (
               <>
-                {/* Common Items */}
-                <NavLink item={{ name: t('dashboard'), href: '/dashboard', icon: LayoutDashboard }} isActive={pathname === '/dashboard'} colorClass="bg-amber-500" />
-                
-                {/* Dynamic Items based on Permissions */}
+                {/* All items driven by backend permissions */}
                 {permissions?.pages.includes('/dashboard/pos') && (
                   <NavLink item={{ name: t('pos'), href: '/dashboard/pos', icon: ShoppingCart }} isActive={pathname === '/dashboard/pos'} colorClass="bg-amber-500" />
                 )}
@@ -135,6 +133,15 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                 )}
                 {permissions?.pages.includes('/dashboard/inventory') && (
                   <NavLink item={{ name: t('inventory'), href: '/dashboard/inventory', icon: Package }} isActive={pathname === '/dashboard/inventory'} colorClass="bg-amber-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/history') && (
+                  <NavLink item={{ name: t('history'), href: '/dashboard/history', icon: History }} isActive={pathname === '/dashboard/history'} colorClass="bg-amber-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/returns') && (
+                  <NavLink item={{ name: t('returns'), href: '/dashboard/returns', icon: RotateCcw }} isActive={pathname === '/dashboard/returns'} colorClass="bg-red-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/defective') && (
+                  <NavLink item={{ name: t('defective'), href: '/dashboard/defective', icon: AlertTriangle }} isActive={pathname === '/dashboard/defective'} colorClass="bg-amber-500" />
                 )}
                 {permissions?.pages.includes('/dashboard/promo') && (
                   <NavLink item={{ name: t('promo'), href: '/dashboard/promo', icon: Ticket }} isActive={pathname === '/dashboard/promo'} colorClass="bg-emerald-500" />
@@ -154,9 +161,12 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                 {permissions?.pages.includes('/dashboard/users') && (
                   <NavLink item={{ name: t('users'), href: '/dashboard/users', icon: Users }} isActive={pathname === '/dashboard/users'} colorClass="bg-purple-500" />
                 )}
+                {permissions?.pages.includes('/dashboard/subscriptions') && !permissions?.pages.includes('/dashboard/admin') && (
+                  <NavLink item={{ name: t('subscriptions'), href: '/dashboard/subscriptions', icon: CreditCard }} isActive={pathname === '/dashboard/subscriptions'} colorClass="bg-amber-500" />
+                )}
 
-                {/* Platform Admin Section */}
-                {user?.role === 'SUPERADMIN' && (
+                {/* Platform Admin Section — shown only if user has platform pages */}
+                {permissions?.pages.some((p: string) => ['/dashboard/admin', '/dashboard/stores', '/dashboard/audit', '/dashboard/requests', '/dashboard/permissions'].includes(p)) && (
                   <div className="pt-4 mt-4 border-t border-border space-y-1">
                     <p className="px-3 text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] mb-2 ml-1">{t('platformAdmin')}</p>
                     {permissions?.pages.includes('/dashboard/admin') && (
@@ -165,7 +175,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                     {permissions?.pages.includes('/dashboard/stores') && (
                       <NavLink item={{ name: t('stores'), href: '/dashboard/stores', icon: Store }} isActive={pathname === '/dashboard/stores'} colorClass="bg-indigo-500" />
                     )}
-                    {permissions?.pages.includes('/dashboard/subscriptions') && (
+                    {permissions?.pages.includes('/dashboard/subscriptions') && permissions?.pages.includes('/dashboard/admin') && (
                       <NavLink item={{ name: t('subscriptions'), href: '/dashboard/subscriptions', icon: CreditCard }} isActive={pathname === '/dashboard/subscriptions'} colorClass="bg-indigo-500" />
                     )}
                     {permissions?.pages.includes('/dashboard/audit') && (
@@ -174,12 +184,16 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                     {permissions?.pages.includes('/dashboard/requests') && (
                       <NavLink item={{ name: t('requests'), href: '/dashboard/requests', icon: FileText }} isActive={pathname === '/dashboard/requests'} colorClass="bg-indigo-500" />
                     )}
-                    <NavLink item={{ name: t('permissions'), href: '/dashboard/permissions', icon: ShieldAlert }} isActive={pathname === '/dashboard/permissions'} colorClass="bg-indigo-500" />
+                    {permissions?.pages.includes('/dashboard/permissions') && (
+                      <NavLink item={{ name: t('permissions'), href: '/dashboard/permissions', icon: ShieldAlert }} isActive={pathname === '/dashboard/permissions'} colorClass="bg-indigo-500" />
+                    )}
                   </div>
                 )}
 
-                {/* Settings is always visible for authenticated users */}
-                <NavLink item={{ name: t('settings'), href: '/dashboard/settings', icon: Settings }} isActive={pathname === '/dashboard/settings'} colorClass="bg-slate-400" />
+                {/* Settings — only if permitted */}
+                {permissions?.pages.includes('/dashboard/settings') && (
+                  <NavLink item={{ name: t('settings'), href: '/dashboard/settings', icon: Settings }} isActive={pathname === '/dashboard/settings'} colorClass="bg-slate-400" />
+                )}
               </>
             )}
           </>
@@ -187,8 +201,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
       </nav>
 
       <div className="p-4 mt-auto border-t border-border">
-        <div className="space-y-1 mb-3">
-          <LanguageSwitcher />
+        <div className="mb-3">
           <ThemeToggle />
         </div>
         <div className="flex items-center gap-3 px-3 py-3 bg-card/50 rounded-2xl border border-border mb-3">

@@ -81,7 +81,7 @@ export const UsageOverview: React.FC = () => {
       )}
 
       <Link 
-        href="/settings/subscription" 
+        href="/dashboard/subscriptions" 
         className="mt-6 block w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-center text-sm font-medium rounded-xl transition-all shadow-lg shadow-indigo-600/20"
       >
         Навсозии тариф

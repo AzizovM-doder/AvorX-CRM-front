@@ -132,20 +132,25 @@ export default function CustomersPage() {
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button 
-                        onClick={() => handleEdit(customer)}
-                        className="p-2 text-blue-400 hover:bg-blue-400/10 rounded-lg transition-all"
-                        title="Таҳрир"
-                      >
-                        <Edit2 size={16} />
-                      </button>
-                      <button 
-                        onClick={() => handleDelete(customer.id)}
-                        className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-all"
-                        title="Нест кардан"
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                      {/* Only MANAGER can edit/delete - SELLER can only add new */}
+                      {user?.role === 'MANAGER' && (
+                        <>
+                          <button 
+                            onClick={() => handleEdit(customer)}
+                            className="p-2 text-blue-400 hover:bg-blue-400/10 rounded-lg transition-all"
+                            title="Таҳрир"
+                          >
+                            <Edit2 size={16} />
+                          </button>
+                          <button 
+                            onClick={() => handleDelete(customer.id)}
+                            className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-all"
+                            title="Нест кардан"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>

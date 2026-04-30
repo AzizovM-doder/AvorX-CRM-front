@@ -46,10 +46,11 @@ export const superadminApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Subscription'],
     }),
-    rejectSubscriptionRequest: builder.mutation<any, string>({
-      query: (id) => ({
+    rejectSubscriptionRequest: builder.mutation<any, { id: string; rejectionReason?: string }>({
+      query: ({ id, rejectionReason }) => ({
         url: `/superadmin/subscription-requests/${id}/reject`,
         method: 'PATCH',
+        body: { rejectionReason },
       }),
       invalidatesTags: ['Subscription'],
     }),
@@ -70,6 +71,18 @@ export const superadminApi = apiSlice.injectEndpoints({
         url: '/superadmin/audit-logs',
         params,
       }),
+    }),
+    getAllSubscriptions: builder.query<any[], void>({
+      query: () => '/superadmin/subscriptions',
+      providesTags: ['Subscription'],
+    }),
+    changeSubscriptionTier: builder.mutation<any, { id: string; tier: string; durationDays?: number }>({
+      query: ({ id, ...body }) => ({
+        url: `/superadmin/subscriptions/${id}`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['Subscription'],
     }),
     getPlatformSettings: builder.query<any, void>({
       query: () => '/superadmin/settings',
@@ -100,6 +113,8 @@ export const {
   useApproveSubscriptionRequestMutation,
   useRejectSubscriptionRequestMutation,
   useGetAuditLogsQuery,
+  useGetAllSubscriptionsQuery,
+  useChangeSubscriptionTierMutation,
   useGetPlatformSettingsQuery,
   useGetAllRolePermissionsQuery,
   useUpdateRolePermissionsMutation,

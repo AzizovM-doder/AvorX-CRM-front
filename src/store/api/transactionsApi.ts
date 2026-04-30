@@ -3,6 +3,7 @@ import { apiSlice } from './apiSlice';
 export interface TransactionItem {
   productId: string;
   quantity: number;
+  price: number;
 }
 
 export interface CreateTransactionDto {
@@ -13,7 +14,7 @@ export interface CreateTransactionDto {
   type: 'SALE' | 'RETURN' | 'DEBT_PAYMENT';
   paymentMethod: 'CASH' | 'CARD' | 'DEBT';
   amount?: number;
-  note?: string;
+  note: string;
   promoCode?: string;
   items?: TransactionItem[];
 }
@@ -23,6 +24,13 @@ export const transactionsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getTransactions: builder.query<any[], void>({
       query: () => '/transactions',
+      providesTags: ['Transaction'],
+    }),
+    getTransactionsFiltered: builder.query<any[], { sellerId?: string } | void>({
+      query: (params) => ({
+        url: '/transactions',
+        params: params?.sellerId ? { sellerId: params.sellerId } : {},
+      }),
       providesTags: ['Transaction'],
     }),
     createTransaction: builder.mutation<any, CreateTransactionDto>({
@@ -38,5 +46,6 @@ export const transactionsApi = apiSlice.injectEndpoints({
 
 export const {
   useGetTransactionsQuery,
+  useGetTransactionsFilteredQuery,
   useCreateTransactionMutation,
 } = transactionsApi;

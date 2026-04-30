@@ -35,10 +35,10 @@ export default function SubscriptionRequestsPage() {
   const [approveRequest, { isLoading: isApproving }] = useApproveSubscriptionRequestMutation();
   const [rejectRequest, { isLoading: isRejecting }] = useRejectSubscriptionRequestMutation();
 
-  const handleApprove = async (id: string) => {
+  const handleApprove = async (id: string, tier: string) => {
     try {
       await approveRequest(id).unwrap();
-      toast.success('Request approved. Lifetime Max activated.');
+      toast.success(tier !== 'N/A' ? `Request approved. ${tier} plan activated for 30 days.` : 'Request approved.');
       refetch();
     } catch (err: any) {
       toast.error(err.data?.message || 'Failed to approve request');
@@ -46,8 +46,10 @@ export default function SubscriptionRequestsPage() {
   };
 
   const handleReject = async (id: string) => {
+    const reason = prompt('Сабаби рад (ихтиёрӣ):');
+    if (reason === null) return; // User clicked Cancel
     try {
-      await rejectRequest(id).unwrap();
+      await rejectRequest({ id, rejectionReason: reason || undefined }).unwrap();
       toast.success('Request rejected.');
       refetch();
     } catch (err: any) {
@@ -74,6 +76,7 @@ export default function SubscriptionRequestsPage() {
               <tr>
                 <th className="px-10 py-6">Довталаб</th>
                 <th className="px-10 py-6">Мағоза</th>
+                <th className="px-10 py-6">Нақши Дархост</th>
                 <th className="px-10 py-6">Санаи Пешниҳод</th>
                 <th className="px-10 py-6">Ҳолат</th>
                 <th className="px-10 py-6 text-right">Қарор</th>
@@ -82,7 +85,7 @@ export default function SubscriptionRequestsPage() {
             <tbody className="divide-y divide-white/5">
               {requests?.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-10 py-20 text-center text-muted-foreground italic font-medium uppercase tracking-widest text-xs">
+                  <td colSpan={6} className="px-10 py-20 text-center text-muted-foreground italic font-medium uppercase tracking-widest text-xs">
                     Навбат айни замон холӣ аст.
                   </td>
                 </tr>
@@ -106,22 +109,39 @@ export default function SubscriptionRequestsPage() {
                     </div>
                   </td>
                   <td className="px-10 py-8">
+                    <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border ${
+                      req.requestedTier === 'MAX' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' :
+                      req.requestedTier === 'PRO' ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' :
+                      req.requestedTier === 'LITE_PLUS' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                      req.requestedTier === 'LITE' ? 'bg-slate-500/10 text-slate-400 border-slate-500/20' :
+                      'bg-muted/30 text-muted-foreground border-border'
+                    }`}>
+                      {req.requestedTier || 'N/A'}
+                    </span>
+                  </td>
+                  <td className="px-10 py-8">
                     <div className="flex items-center gap-3 text-muted-foreground">
                       <Calendar className="w-4 h-4 text-slate-700" />
                       <span className="text-xs font-bold tabular-nums">{new Date(req.createdAt).toLocaleDateString()}</span>
                     </div>
                   </td>
                   <td className="px-10 py-8">
-                    <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border
-                      ${req.status === 'PENDING' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 
-                        req.status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 
-                        'bg-rose-500/10 text-rose-400 border-rose-500/20'}`}>
+                    <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border ${
+                      req.status === 'PENDING' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' :
+                      req.status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
+                      req.status === 'CANCELLED' ? 'bg-slate-500/10 text-slate-400 border-slate-500/20' :
+                      'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                    }`}>
                       {req.status === 'PENDING' ? <Clock className="w-3 h-3" /> : 
                        req.status === 'APPROVED' ? <CheckCircle2 className="w-3 h-3" /> : 
                        <XCircle className="w-3 h-3" />}
                       {req.status === 'PENDING' ? 'ДАР ИНТИЗОР' : 
-                       req.status === 'APPROVED' ? 'ТАСДИҚ ШУД' : 'РАД ШУД'}
+                       req.status === 'APPROVED' ? 'ТАСДИҚ ШУД' : 
+                       req.status === 'CANCELLED' ? 'БЕКОР ШУД' : 'РАД ШУД'}
                     </span>
+                    {req.status === 'REJECTED' && req.rejectionReason && (
+                      <p className="text-[9px] text-rose-500/60 font-medium mt-1">Сабаб: {req.rejectionReason}</p>
+                    )}
                   </td>
                   <td className="px-10 py-8 text-right">
                     {req.status === 'PENDING' && (
@@ -134,7 +154,7 @@ export default function SubscriptionRequestsPage() {
                           РАД КАРДАН
                         </button>
                         <button 
-                          onClick={() => handleApprove(req.id)}
+                          onClick={() => handleApprove(req.id, req.requestedTier || 'N/A')}
                           disabled={isRejecting || isApproving}
                           className="px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-emerald-500 hover:text-foreground hover:bg-emerald-600 border border-emerald-500/20 hover:border-emerald-600 transition-all disabled:opacity-50"
                         >

@@ -266,7 +266,7 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                   <div className="text-xs text-rose-400">
                     <p className="font-bold uppercase tracking-widest mb-1">Лимити тарифӣ</p>
                     <p>Шумо ба ҳадди ниҳоии маҳсулот ({productLimit.limit}) расидед. Барои илова кардани маҳсулоти нав тарифро нав кунед.</p>
-                    <Link href="/settings/subscription" className="inline-block mt-2 font-black underline underline-offset-2 hover:text-rose-300">НАВСОЗИИ ТАРИФ</Link>
+                    <Link href="/dashboard/subscriptions" className="inline-block mt-2 font-black underline underline-offset-2 hover:text-rose-300">НАВСОЗИИ ТАРИФ</Link>
                   </div>
                 </div>
               )}

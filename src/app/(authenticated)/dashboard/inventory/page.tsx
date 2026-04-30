@@ -10,6 +10,7 @@ import { ProductModal } from '@/components/inventory/ProductModal';
 import { useDeleteProductMutation } from '@/store/api/productsApi';
 import { toast } from 'sonner';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
+import DefectiveModal from '@/components/inventory/DefectiveModal';
 
 export default function InventoryPage() {
   const { user } = useSelector((state: RootState) => state.auth);
@@ -19,6 +20,7 @@ export default function InventoryPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [defectiveProduct, setDefectiveProduct] = useState<{ id: string; name: string; quantity: number } | null>(null);
 
   const handleEdit = (product: any) => {
     setEditingProduct(product);
@@ -78,6 +80,12 @@ export default function InventoryPage() {
           title="Нест кардани маҳсулот"
           message="Оё шумо дар ҳақиқат мехоҳед ин маҳсулотро нест кунед? Ин амалро баргардонида намешавад."
           isLoading={isDeleting}
+        />
+
+        <DefectiveModal
+          isOpen={!!defectiveProduct}
+          onClose={() => setDefectiveProduct(null)}
+          product={defectiveProduct}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -145,6 +153,13 @@ export default function InventoryPage() {
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button 
+                        onClick={() => setDefectiveProduct({ id: product.id, name: product.name, quantity: product.quantity })}
+                        className="p-2 text-amber-400 hover:bg-amber-400/10 rounded-lg transition-all"
+                        title="Корношоям"
+                      >
+                        <AlertTriangle size={16} />
+                      </button>
                       <button 
                         onClick={() => handleEdit(product)}
                         className="p-2 text-blue-400 hover:bg-blue-400/10 rounded-lg transition-all"

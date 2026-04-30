@@ -5,23 +5,25 @@ import {
   Lock, 
   Clock, 
   CheckCircle2, 
-  XCircle,
-  AlertCircle
+  XCircle
 } from 'lucide-react';
 import { 
   useCreateSubscriptionRequestMutation, 
-  useGetMySubscriptionRequestsQuery 
+  useGetMySubscriptionRequestsQuery,
+  SubscriptionTier
 } from '@/store/api/subscriptionApi';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 export default function SubscriptionRequestPage() {
+  const t = useTranslations('subscription');
   const { data: requests, isLoading, refetch } = useGetMySubscriptionRequestsQuery();
   const [createRequest, { isLoading: isSubmitting }] = useCreateSubscriptionRequestMutation();
 
   const handleRequestAccess = async () => {
     try {
-      await createRequest().unwrap();
-      toast.success('Your subscription request has been submitted.');
+      await createRequest({ requestedTier: SubscriptionTier.LITE }).unwrap();
+      toast.success(t('requestSubmitted'));
       refetch();
     } catch (err: any) {
       toast.error(err.data?.message || 'Failed to submit request.');
@@ -40,10 +42,10 @@ export default function SubscriptionRequestPage() {
         </div>
         
         <h1 className="text-3xl font-space font-bold text-foreground tracking-tight mb-2">
-          Access Restricted
+          {t('accessRestricted')}
         </h1>
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          AvorX CRM requires an active, approved subscription to access its core features. Please request access from the platform administrators.
+          {t('requestAccess')}
         </p>
 
         {isLoading ? (
@@ -53,29 +55,29 @@ export default function SubscriptionRequestPage() {
         ) : pendingRequest ? (
           <div className="bg-blue-500/10 border border-blue-500/20 p-6 rounded-2xl">
             <Clock className="w-8 h-8 text-blue-400 mx-auto mb-3" />
-            <h3 className="text-blue-400 font-bold mb-1">Request Pending</h3>
-            <p className="text-blue-400/80 text-sm">Your request was submitted on {new Date(pendingRequest.createdAt).toLocaleDateString()}. Please wait for an administrator to review it.</p>
+            <h3 className="text-blue-400 font-bold mb-1">{t('requestPending')}</h3>
+            <p className="text-blue-400/80 text-sm">{t('pendingOnDate', { date: new Date(pendingRequest.createdAt).toLocaleDateString() })}</p>
           </div>
         ) : rejectedRequest && !approvedRequest ? (
           <div className="space-y-6">
             <div className="bg-rose-500/10 border border-rose-500/20 p-6 rounded-2xl">
               <XCircle className="w-8 h-8 text-rose-400 mx-auto mb-3" />
-              <h3 className="text-rose-400 font-bold mb-1">Request Rejected</h3>
-              <p className="text-rose-400/80 text-sm">Your previous request was rejected. You can submit a new one.</p>
+              <h3 className="text-rose-400 font-bold mb-1">{t('requestRejected')}</h3>
+              <p className="text-rose-400/80 text-sm">{t('rejectedHint')}</p>
             </div>
             <button 
               onClick={handleRequestAccess}
               disabled={isSubmitting}
               className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50"
             >
-              {isSubmitting ? 'Submitting...' : 'Submit New Request'}
+              {isSubmitting ? t('submitting') : t('submitNew')}
             </button>
           </div>
         ) : approvedRequest ? (
            <div className="bg-emerald-500/10 border border-emerald-500/20 p-6 rounded-2xl">
             <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-3" />
-            <h3 className="text-emerald-400 font-bold mb-1">Subscription Approved</h3>
-            <p className="text-emerald-400/80 text-sm">Please refresh the page to access your dashboard.</p>
+            <h3 className="text-emerald-400 font-bold mb-1">{t('subscriptionApproved')}</h3>
+            <p className="text-emerald-400/80 text-sm">{t('refreshHint')}</p>
           </div>
         ) : (
           <button 
@@ -83,7 +85,7 @@ export default function SubscriptionRequestPage() {
             disabled={isSubmitting}
             className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50"
           >
-            {isSubmitting ? 'Submitting...' : 'Request Subscription Access'}
+            {isSubmitting ? t('submitting') : t('requestSubscriptionAccess')}
           </button>
         )}
       </div>

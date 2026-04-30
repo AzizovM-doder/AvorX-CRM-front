@@ -19,7 +19,7 @@ export default function LoginPage() {
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
-    setMounted(true);
+    setMounted(true); 
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {

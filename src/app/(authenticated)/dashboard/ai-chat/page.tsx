@@ -17,7 +17,9 @@ import {
   Store,
   Activity,
   Crown,
-  ShieldAlert
+  ShieldAlert,
+  AlertTriangle,
+  Key
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -114,6 +116,9 @@ export default function AIChatPage() {
 
   const superAdminWelcome = 'Салом, Админи Асосӣ! Ман ёвари стратегии AI-и AvorX ҳастам. Ман маълумоти пурраи тамоми системаро дорам — ҳамаи мағозаҳо, менеҷерон, фурӯшандагон ва амалиётҳо. Чӣ тавр метавонам ба шумо кӯмак кунам? Масалан: "Кадом мағоза беҳтар кор мекунад?" ё "Корбарони фаъол кистанд?"';
   const managerWelcome = 'Салом! Ман ёвари ҳуши сунъии AvorX ҳастам. Ман маълумоти мағозаи шуморо медонам ва метавонам ба саволҳои шумо дар бораи фурӯш, анбор ва фоида ҷавоб диҳам. Чӣ тавр метавонам ба шумо кӯмак кунам?';
+  
+  // Check if AI is configured (API key missing warning)
+  const [apiKeyMissing, setApiKeyMissing] = useState(false);
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -131,7 +136,28 @@ export default function AIChatPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { 
+    setMounted(true); 
+    // Check for API key error in first message
+    const checkApiKey = async () => {
+      try {
+        if (isSuperAdmin) {
+          const result = await systemChat({ message: 'test' }).unwrap();
+          if (result.message?.includes('API key missing')) {
+            setApiKeyMissing(true);
+          }
+        } else if (storeId) {
+          const result = await storeChat({ storeId, message: 'test' }).unwrap();
+          if (result.message?.includes('API key missing')) {
+            setApiKeyMissing(true);
+          }
+        }
+      } catch {
+        // Ignore test errors
+      }
+    };
+    checkApiKey();
+  }, []);
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -203,6 +229,25 @@ export default function AIChatPage() {
   return (
     <>
       <div className="h-[calc(100vh-8rem)] flex flex-col space-y-4">
+        {/* API Key Warning */}
+        {apiKeyMissing && (
+          <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <Key className="w-4 h-4 text-red-500" />
+                <h3 className="font-bold text-red-500">AI Configuration Required</h3>
+              </div>
+              <p className="text-sm text-red-400/80 mt-1">
+                AI Chat requires a Google Gemini API key. Please set the <code className="bg-red-500/10 px-1.5 py-0.5 rounded text-red-500 font-mono text-xs">GOOGLE_AI_API_KEY</code> environment variable in your backend <code className="bg-red-500/10 px-1.5 py-0.5 rounded text-red-500 font-mono text-xs">.env</code> file.
+              </p>
+              <p className="text-xs text-muted-foreground mt-2">
+                Get your API key at: <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="text-amber-500 hover:underline">Google AI Studio</a>
+              </p>
+            </div>
+          </div>
+        )}
+        
         {/* Header */}
         <div className="flex items-center justify-between shrink-0">
           <div>

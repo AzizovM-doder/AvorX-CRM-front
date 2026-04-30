@@ -1,7 +1,7 @@
 import { useGetCurrentSubscriptionQuery, useGetLimitsStatusQuery, SubscriptionTier } from '../store/api/subscriptionApi';
 import { useMemo } from 'react';
 
-const TIER_ORDER: Record<SubscriptionTier, number> = {
+export const TIER_ORDER: Record<SubscriptionTier, number> = {
   [SubscriptionTier.FREE]: 0,
   [SubscriptionTier.LITE]: 1,
   [SubscriptionTier.LITE_PLUS]: 2,

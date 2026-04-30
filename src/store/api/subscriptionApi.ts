@@ -35,6 +35,26 @@ export interface LimitsResponse {
   tier: SubscriptionTier;
 }
 
+export interface SubscriptionPlan {
+  id: string;
+  name: string;
+  price: number;
+  description: string | null;
+  features: string[];
+  color: string;
+  isPopular: boolean;
+  tier: SubscriptionTier;
+}
+
+export interface SubscriptionRequestWithDetails {
+  id: string;
+  requestedTier: SubscriptionTier | null;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
+  rejectionReason: string | null;
+  createdAt: string;
+  store?: { name: string } | null;
+}
+
 export const subscriptionApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
@@ -54,14 +74,26 @@ export const subscriptionApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Subscription'],
     }),
-    createSubscriptionRequest: builder.mutation<any, void>({
-      query: () => ({
+    getPlans: builder.query<SubscriptionPlan[], void>({
+      query: () => '/subscriptions/plans',
+      providesTags: ['Subscription'],
+    }),
+    createSubscriptionRequest: builder.mutation<any, { requestedTier: SubscriptionTier }>({
+      query: (body) => ({
         url: '/subscriptions/requests',
         method: 'POST',
+        body,
       }),
       invalidatesTags: ['Subscription'],
     }),
-    getMySubscriptionRequests: builder.query<any[], void>({
+    cancelRequest: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/subscriptions/requests/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Subscription'],
+    }),
+    getMySubscriptionRequests: builder.query<SubscriptionRequestWithDetails[], void>({
       query: () => '/subscriptions/requests/my',
       providesTags: ['Subscription'],
     }),
@@ -72,6 +104,8 @@ export const {
   useGetCurrentSubscriptionQuery,
   useGetLimitsStatusQuery,
   useActivateMockSubscriptionMutation,
+  useGetPlansQuery,
   useCreateSubscriptionRequestMutation,
+  useCancelRequestMutation,
   useGetMySubscriptionRequestsQuery,
 } = subscriptionApi;

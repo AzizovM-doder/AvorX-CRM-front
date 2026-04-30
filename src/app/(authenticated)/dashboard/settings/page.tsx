@@ -25,11 +25,13 @@ import {
   Phone,
   Save,
   AlertCircle,
-  Sparkles
+  Sparkles,
+  Globe
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Ном бояд ҳадди аққал 2 ҳарф бошад'),
@@ -201,6 +203,22 @@ export default function SettingsPage() {
             {/* Telegram Notification Section */}
             <section className="bg-card/40 border border-border/60 rounded-[32px] p-8 backdrop-blur-2xl relative overflow-hidden group">
               <TelegramLinking />
+            </section>
+
+            {/* Language Settings */}
+            <section className="bg-card/40 border border-border/60 rounded-[32px] p-8 backdrop-blur-2xl relative overflow-hidden">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center border border-blue-500/20">
+                  <Globe className="w-6 h-6 text-blue-500" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-foreground">Забон / Language</h3>
+                  <p className="text-muted-foreground text-sm">Интихоби забони интерфейс</p>
+                </div>
+              </div>
+              <div className="bg-background/50 rounded-2xl border border-border p-4">
+                <LanguageSwitcher />
+              </div>
             </section>
           </div>
 
