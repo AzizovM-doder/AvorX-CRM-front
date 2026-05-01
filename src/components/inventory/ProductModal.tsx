@@ -5,9 +5,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Save, Loader2, Package, Barcode, DollarSign, Database, Sparkles, FileText, AlertCircle } from 'lucide-react';
+import { X, Save, Loader2, Package, Barcode, DollarSign, Database, Sparkles, FileText, AlertCircle, ChevronDown } from 'lucide-react';
 import { useCreateProductMutation, useUpdateProductMutation } from '@/store/api/productsApi';
+import { useGetStoresQuery } from '@/store/api/storesApi';
 import { useGenerateDescriptionMutation } from '@/store/api/analyticsApi';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store';
 import { toast } from 'sonner';
 import { useSubscription } from '@/hooks/useSubscription';
 import Link from 'next/link';
@@ -21,6 +24,7 @@ const productSchema = z.object({
   quantity: z.coerce.number().min(0, 'Миқдор бояд мусбат бошад'),
   minStock: z.coerce.number().min(0, 'Ҳадди ақал бояд мусбат бошад').optional(),
   description: z.string().optional(),
+  storeId: z.string().uuid('Лутфан мағозаро интихоб кунед'),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -29,9 +33,12 @@ interface ProductModalProps {
   isOpen: boolean;
   onClose: () => void;
   editData?: any;
+  defaultStoreId?: string | null;
 }
 
-export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
+export function ProductModal({ isOpen, onClose, editData, defaultStoreId }: ProductModalProps) {
+  const { user } = useSelector((state: RootState) => state.auth);
+  const { data: stores } = useGetStoresQuery();
   const [createProduct, { isLoading: isCreating }] = useCreateProductMutation();
   const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
   const [generateDescription, { isLoading: isGenerating }] = useGenerateDescriptionMutation();
@@ -40,6 +47,7 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
     resolver: zodResolver(productSchema),
     defaultValues: {
       quantity: 0,
+      storeId: editData?.storeId || defaultStoreId || user?.storeId || '',
     }
   });
 
@@ -65,9 +73,10 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
         quantity: 0,
         minStock: 5,
         description: '',
+        storeId: defaultStoreId || user?.storeId || '',
       });
     }
-  }, [editData, reset, isOpen]);
+  }, [editData, reset, isOpen, defaultStoreId, user?.storeId]);
 
   const productName = watch('name');
 
@@ -160,6 +169,27 @@ export function ProductModal({ isOpen, onClose, editData }: ProductModalProps) {
                   </div>
                   {errors.name && <p className="text-red-500 text-xs font-bold mt-1 ml-1">{errors.name.message}</p>}
                 </div>
+
+                {/* Store Selection (Only if adding new and multiple stores possible) */}
+                {!editData && (user?.role === 'MANAGER' || user?.role === 'SUPERADMIN') && (
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Интихоби мағоза</label>
+                    <div className="relative">
+                      <Database className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                      <select 
+                        {...register('storeId')}
+                        className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all font-bold appearance-none"
+                      >
+                        <option value="">Мағозаро интихоб кунед...</option>
+                        {stores?.map(store => (
+                          <option key={store.id} value={store.id}>{store.name}</option>
+                        ))}
+                      </select>
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
+                    </div>
+                    {errors.storeId && <p className="text-red-500 text-xs font-bold mt-1 ml-1">{errors.storeId.message}</p>}
+                  </div>
+                )}
 
                 <div className="space-y-2">
                   <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Штрих-код</label>

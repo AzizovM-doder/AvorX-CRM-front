@@ -9,10 +9,15 @@ import { Users, Plus, Phone, CreditCard, Search, Loader2, Edit2, Trash2 } from '
 import { toast } from 'sonner';
 import { CustomerModal } from '@/components/customers/CustomerModal';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
+import { StoreSelector } from '@/components/dashboard/StoreSelector';
 
 export default function CustomersPage() {
   const { user } = useSelector((state: RootState) => state.auth);
-  const { data: customers = [], isLoading } = useGetCustomersQuery();
+  const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
+
+  const { data: customers = [], isLoading } = useGetCustomersQuery(
+    selectedStoreId ? { storeId: selectedStoreId } : undefined
+  );
   const [deleteCustomer, { isLoading: isDeleting }] = useDeleteCustomerMutation();
   
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -47,7 +52,7 @@ export default function CustomersPage() {
   return (
     <>
       <div className="space-y-8">
-        <header className="flex justify-between items-center">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
               <Users className="text-amber-500 w-8 h-8" />
@@ -55,13 +60,21 @@ export default function CustomersPage() {
             </h1>
             <p className="text-muted-foreground text-sm mt-1">Идоракунии пойгоҳи мизоҷон ва қарзҳо</p>
           </div>
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
-          >
-            <Plus className="w-5 h-5" />
-            МИЗОҶИ НАВ
-          </button>
+          <div className="flex items-center gap-4 w-full md:w-auto">
+            {user?.role === 'MANAGER' && (
+              <StoreSelector 
+                selectedStoreId={selectedStoreId} 
+                onSelect={setSelectedStoreId} 
+              />
+            )}
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap"
+            >
+              <Plus className="w-5 h-5" />
+              МИЗОҶИ НАВ
+            </button>
+          </div>
         </header>
 
         <CustomerModal 

@@ -13,6 +13,7 @@ export interface CreateTransactionDto {
   customerId?: string;
   type: 'SALE' | 'RETURN' | 'DEBT_PAYMENT';
   paymentMethod: 'CASH' | 'CARD' | 'DEBT';
+  originalPaymentMethod?: 'CASH' | 'CARD' | 'DEBT';
   amount?: number;
   note: string;
   promoCode?: string;
@@ -26,11 +27,17 @@ export const transactionsApi = apiSlice.injectEndpoints({
       query: () => '/transactions',
       providesTags: ['Transaction'],
     }),
-    getTransactionsFiltered: builder.query<any[], { sellerId?: string } | void>({
-      query: (params) => ({
-        url: '/transactions',
-        params: params?.sellerId ? { sellerId: params.sellerId } : {},
-      }),
+    getTransactionsFiltered: builder.query<any[], { sellerId?: string, storeId?: string } | void>({
+      query: (params) => {
+        const queryParams: Record<string, string> = {};
+        if (params?.sellerId) queryParams.sellerId = params.sellerId;
+        if (params?.storeId) queryParams.storeId = params.storeId;
+        
+        return {
+          url: '/transactions',
+          params: queryParams,
+        };
+      },
       providesTags: ['Transaction'],
     }),
     createTransaction: builder.mutation<any, CreateTransactionDto>({

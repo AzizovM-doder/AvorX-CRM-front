@@ -15,8 +15,11 @@ export interface Product {
 export const productsApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    getProducts: builder.query<Product[], void>({
-      query: () => '/products',
+    getProducts: builder.query<Product[], { storeId?: string } | void>({
+      query: (arg) => {
+        const storeId = arg ? arg.storeId : undefined;
+        return storeId ? `/products?storeId=${storeId}` : '/products';
+      },
       providesTags: ['Product'],
     }),
     createProduct: builder.mutation<Product, Partial<Product>>({
@@ -42,6 +45,12 @@ export const productsApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Product'],
     }),
+    globalSearchProducts: builder.query<(Product & { store: { name: string } })[], string>({
+      query: (q) => ({
+        url: '/products/global/search',
+        params: { q },
+      }),
+    }),
   }),
 });
 
@@ -50,4 +59,5 @@ export const {
   useCreateProductMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,
+  useGlobalSearchProductsQuery,
 } = productsApi;

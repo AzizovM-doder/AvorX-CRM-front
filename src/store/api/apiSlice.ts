@@ -21,6 +21,6 @@ export const apiSlice = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Product', 'Transaction', 'Customer', 'Promo', 'Subscription', 'AuditLog', 'User', 'Procurement', 'Inventory', 'Defective'],
+  tagTypes: ['Product', 'Transaction', 'Customer', 'Promo', 'Subscription', 'AuditLog', 'User', 'Procurement', 'Inventory', 'Defective', 'Store'],
   endpoints: () => ({}),
 });

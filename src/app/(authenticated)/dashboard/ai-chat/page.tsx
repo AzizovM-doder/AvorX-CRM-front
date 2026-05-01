@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 
 import { useAiChatMutation, useSystemChatMutation, useGetSystemOverviewQuery } from '@/store/api/analyticsApi';
+import { useGetStoresQuery } from '@/store/api/storesApi';
 import { 
   Bot, 
   User, 
@@ -113,6 +114,14 @@ export default function AIChatPage() {
   const user = useSelector((state: RootState) => state.auth.user);
   const storeId = user?.storeId;
   const isSuperAdmin = user?.role === 'SUPERADMIN';
+  const isManager = user?.role === 'MANAGER';
+
+  // Managers own stores (no storeId in JWT) — fetch their first store
+  const { data: managedStores } = useGetStoresQuery(undefined, { skip: !isManager });
+  const managerStoreId = managedStores?.[0]?.id;
+
+  // Effective store ID: seller uses storeId from JWT, manager uses their first managed store
+  const effectiveStoreId = storeId ?? managerStoreId;
 
   const superAdminWelcome = 'Салом, Админи Асосӣ! Ман ёвари стратегии AI-и AvorX ҳастам. Ман маълумоти пурраи тамоми системаро дорам — ҳамаи мағозаҳо, менеҷерон, фурӯшандагон ва амалиётҳо. Чӣ тавр метавонам ба шумо кӯмак кунам? Масалан: "Кадом мағоза беҳтар кор мекунад?" ё "Корбарони фаъол кистанд?"';
   const managerWelcome = 'Салом! Ман ёвари ҳуши сунъии AvorX ҳастам. Ман маълумоти мағозаи шуморо медонам ва метавонам ба саволҳои шумо дар бораи фурӯш, анбор ва фоида ҷавоб диҳам. Чӣ тавр метавонам ба шумо кӯмак кунам?';
@@ -167,7 +176,8 @@ export default function AIChatPage() {
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
-    if (!isSuperAdmin && !storeId) return;
+    if (!isSuperAdmin && !isManager && !storeId) return;
+
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -186,7 +196,7 @@ export default function AIChatPage() {
       if (isSuperAdmin) {
         response = await systemChat({ message: sentInput }).unwrap();
       } else {
-        response = await storeChat({ storeId: storeId!, message: sentInput }).unwrap();
+        response = await storeChat({ storeId: effectiveStoreId!, message: sentInput }).unwrap();
       }
 
       setMessages(prev => [...prev, {
@@ -214,7 +224,8 @@ export default function AIChatPage() {
     }]);
   };
 
-  const isInputDisabled = isLoading || (!isSuperAdmin && !storeId);
+  const isInputDisabled = isLoading || (!isSuperAdmin && !isManager && !storeId);
+
 
   if (!mounted) {
     return (

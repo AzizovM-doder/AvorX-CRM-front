@@ -22,7 +22,8 @@ import {
   CreditCard,
   ShieldCheck,
   RotateCcw,
-  AlertTriangle
+  AlertTriangle,
+  Search
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSelector, useDispatch } from 'react-redux';
@@ -124,6 +125,11 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 
             {!isLoading && (
               <>
+                {/* Home link for Managers and Superadmins */}
+                {(user?.role === 'MANAGER' || user?.role === 'SUPERADMIN') && (
+                  <NavLink item={{ name: t('home'), href: '/dashboard', icon: LayoutDashboard }} isActive={pathname === '/dashboard'} colorClass="bg-amber-500" />
+                )}
+
                 {/* All items driven by backend permissions */}
                 {permissions?.pages.includes('/dashboard/pos') && (
                   <NavLink item={{ name: t('pos'), href: '/dashboard/pos', icon: ShoppingCart }} isActive={pathname === '/dashboard/pos'} colorClass="bg-amber-500" />
@@ -133,6 +139,9 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                 )}
                 {permissions?.pages.includes('/dashboard/inventory') && (
                   <NavLink item={{ name: t('inventory'), href: '/dashboard/inventory', icon: Package }} isActive={pathname === '/dashboard/inventory'} colorClass="bg-amber-500" />
+                )}
+                {permissions?.pages.includes('/dashboard/inventory/global') && (
+                  <NavLink item={{ name: 'Global Search', href: '/dashboard/inventory/global', icon: Search }} isActive={pathname === '/dashboard/inventory/global'} colorClass="bg-amber-500" />
                 )}
                 {permissions?.pages.includes('/dashboard/history') && (
                   <NavLink item={{ name: t('history'), href: '/dashboard/history', icon: History }} isActive={pathname === '/dashboard/history'} colorClass="bg-amber-500" />

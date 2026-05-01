@@ -14,10 +14,12 @@ import {
   FileText,
   Zap,
   ShieldCheck,
-  Smartphone
+  Smartphone,
+  QrCode
 } from 'lucide-react';
 import { useGetTelegramLinkQuery, useGetMeQuery } from '@/store/api/usersApi';
 import { toast } from 'sonner';
+import { QRCodeSVG } from 'qrcode.react';
 
 export const TelegramLinking: React.FC = () => {
   const { data: user, refetch: refetchUser } = useGetMeQuery();
@@ -150,6 +152,23 @@ export const TelegramLinking: React.FC = () => {
                       </>
                     )}
                   </button>
+
+                  {!isLoading && linkData?.botUrl && (
+                    <div className="flex flex-col items-center gap-3 pt-2">
+                      <div className="p-3 bg-white rounded-2xl border-4 border-white shadow-2xl">
+                        <QRCodeSVG 
+                          value={linkData.botUrl} 
+                          size={120}
+                          level="H"
+                          includeMargin={false}
+                        />
+                      </div>
+                      <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest flex items-center gap-2">
+                        <QrCode className="w-3 h-3" /> Скан бо камера
+                      </p>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-center gap-2 text-[10px] text-muted-foreground font-bold uppercase tracking-[0.2em]">
                     <span className="w-8 h-[1px] bg-muted" />
                     @AvorXBot

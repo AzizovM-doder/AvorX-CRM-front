@@ -10,8 +10,11 @@ export interface Customer {
 export const customersApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    getCustomers: builder.query<Customer[], void>({
-      query: () => '/customers',
+    getCustomers: builder.query<Customer[], { storeId?: string } | void>({
+      query: (arg) => {
+        const storeId = arg ? arg.storeId : undefined;
+        return storeId ? `/customers?storeId=${storeId}` : '/customers';
+      },
       providesTags: ['Customer' as any],
     }),
     createCustomer: builder.mutation<Customer, Partial<Customer> & { storeId: string }>({

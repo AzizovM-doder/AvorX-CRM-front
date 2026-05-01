@@ -5,8 +5,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Save, Loader2, UserPlus, Shield, Lock, Phone, User } from 'lucide-react';
+import { X, Save, Loader2, UserPlus, Shield, Lock, Phone, User, ChevronDown, Database } from 'lucide-react';
 import { useCreateStaffMutation } from '@/store/api/usersApi';
+import { useGetStoresQuery } from '@/store/api/storesApi';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store';
 import { toast } from 'sonner';
 
 const userSchema = z.object({
@@ -14,6 +17,7 @@ const userSchema = z.object({
   phone: z.string().min(9, 'Рақами телефон нодуруст'),
   password: z.string().min(6, 'Парол бояд ҳадди аққал 6 рамз бошад'),
   role: z.enum(['MANAGER', 'SELLER']),
+  storeId: z.string().uuid('Лутфан мағозаро интихоб кунед'),
 });
 
 type UserFormValues = z.infer<typeof userSchema>;
@@ -24,12 +28,15 @@ interface UserModalProps {
 }
 
 export function UserModal({ isOpen, onClose }: UserModalProps) {
+  const { user } = useSelector((state: RootState) => state.auth);
+  const { data: stores } = useGetStoresQuery();
   const [createStaff, { isLoading }] = useCreateStaffMutation();
   
   const { register, handleSubmit, reset, formState: { errors } } = useForm<UserFormValues>({
     resolver: zodResolver(userSchema),
     defaultValues: {
       role: 'SELLER',
+      storeId: user?.storeId || undefined,
     }
   });
 
@@ -134,6 +141,24 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
                       <option value="SELLER">Seller (Фурӯшанда)</option>
                     </select>
                   </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Мағоза (Store)</label>
+                  <div className="relative">
+                    <Database className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <select 
+                      {...register('storeId')}
+                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold appearance-none cursor-pointer"
+                    >
+                      <option value="">Мағозаро интихоб кунед...</option>
+                      {stores?.map(store => (
+                        <option key={store.id} value={store.id}>{store.name}</option>
+                      ))}
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
+                  </div>
+                  {errors.storeId && <p className="text-red-500 text-xs font-bold mt-1 ml-1">{errors.storeId.message}</p>}
                 </div>
               </div>
 

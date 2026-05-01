@@ -60,7 +60,7 @@ export const AuditLogFilters: React.FC<AuditLogFiltersProps> = ({
               className="w-full bg-background/40 border border-border rounded-2xl py-3 pl-12 pr-4 text-xs font-bold text-muted-foreground focus:outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/10 transition-all appearance-none cursor-pointer"
             >
               <option value="">Ҳамаи Мағозаҳо</option>
-              {storesData?.items.map((store) => (
+              {storesData?.items?.map((store: any) => (
                 <option key={store.id} value={store.id}>
                   {store.name}
                 </option>

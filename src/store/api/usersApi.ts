@@ -60,6 +60,18 @@ export const usersApi = apiSlice.injectEndpoints({
     getTelegramLink: builder.query<{ token: string; botUrl: string }, void>({
       query: () => '/users/telegram-link',
     }),
+    getManagedSellers: builder.query<(UserProfile & { store: { name: string } })[], void>({
+      query: () => '/users/managed-sellers',
+      providesTags: ['User'],
+    }),
+    moveSeller: builder.mutation<void, { sellerId: string; storeId: string }>({
+      query: ({ sellerId, ...body }) => ({
+        url: `/users/sellers/${sellerId}/move`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['User'],
+    }),
   }),
 });
 
@@ -71,4 +83,6 @@ export const {
   useRemoveStaffMutation,
   useGetMyPermissionsQuery,
   useGetTelegramLinkQuery,
+  useGetManagedSellersQuery,
+  useMoveSellerMutation,
 } = usersApi;

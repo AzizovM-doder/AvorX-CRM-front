@@ -187,10 +187,10 @@ export default function POSPage() {
   };
 
   return (
-    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-4 h-[calc(100dvh-4rem)] lg:h-[calc(100vh-6rem)] relative overflow-hidden safe-area-bottom">
+    <div className="flex flex-col lg:flex-row gap-4 h-[calc(100dvh-4rem)] lg:h-[calc(100vh-6rem)] relative overflow-hidden safe-area-bottom">
       
       {/* Products Column */}
-      <div className="lg:col-span-8 flex flex-col space-y-2 lg:space-y-3 overflow-hidden">
+      <div className="flex-1 flex flex-col space-y-2 lg:space-y-3 overflow-hidden">
         {/* Mobile-First Minimal Header */}
         <header className="flex items-center gap-2 lg:gap-3 pb-1 lg:pb-2 px-1">
           <div className="relative flex-1 max-w-xs">
@@ -248,13 +248,21 @@ export default function POSPage() {
         </div>
       </div>
 
+      {/* Mobile Cart Backdrop */}
+      {showCart && (
+        <div 
+          className="lg:hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40 animate-in fade-in duration-300" 
+          onClick={() => setShowCart(false)} 
+        />
+      )}
+
       {/* Cart Column - Mobile: Bottom Sheet, Desktop: Side Panel */}
       <div className={cn(
-        "lg:col-span-4 lg:bg-card/50 lg:border lg:border-border lg:rounded-3xl flex flex-col overflow-hidden lg:backdrop-blur-xl",
-        "fixed inset-x-0 bottom-0 z-50 lg:relative lg:inset-auto transition-transform duration-300 transform bg-background",
-        "rounded-t-3xl lg:rounded-3xl shadow-2xl lg:shadow-none",
-        showCart ? "translate-y-0 lg:translate-x-0" : "translate-y-[calc(100%-4rem)] lg:translate-y-0 lg:translate-x-full"
-      )} style={{ maxHeight: '85vh' }}>
+        "lg:w-[380px] lg:flex-shrink-0 lg:bg-card/50 lg:border lg:border-border lg:rounded-3xl flex flex-col overflow-hidden lg:backdrop-blur-xl",
+        "fixed inset-x-0 bottom-0 z-50 lg:relative lg:inset-auto transition-transform duration-300 ease-in-out bg-background",
+        "rounded-t-[32px] lg:rounded-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] lg:shadow-none",
+        showCart ? "translate-y-0" : "translate-y-full lg:translate-y-0"
+      )} style={{ height: showCart ? '85vh' : 'auto' }}>
         {/* Mobile Cart Handle / Header */}
         <div className="p-3 lg:p-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">

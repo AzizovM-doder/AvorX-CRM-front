@@ -123,7 +123,7 @@ export default function AuditLogsPage() {
                     <td colSpan={5} className="px-10 py-10"><div className="h-6 bg-muted/30 rounded-xl w-full" /></td>
                   </tr>
                 ))
-              ) : data?.items.length === 0 ? (
+              ) : (data?.items?.length || 0) === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-10 py-24 text-center">
                     <div className="flex flex-col items-center gap-4 opacity-20">
@@ -134,7 +134,7 @@ export default function AuditLogsPage() {
                     </div>
                   </td>
                 </tr>
-              ) : data?.items.map((log) => (
+              ) : data?.items?.map((log: any) => (
                 <tr key={log.id} className="hover:bg-muted/30 transition-colors group">
                   <td className="px-10 py-8">
                     <div className="flex flex-col gap-2">

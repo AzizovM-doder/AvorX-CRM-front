@@ -14,6 +14,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { StoreSelector } from '@/components/dashboard/StoreSelector';
 
 interface ReturnItem {
   productId: string;
@@ -42,9 +43,12 @@ export default function HistoryPage() {
   const [returnReason, setReturnReason] = useState('');
   const [isSubmittingReturn, setIsSubmittingReturn] = useState(false);
   
-  const { data: transactions = [], isLoading } = useGetTransactionsFilteredQuery(
-    sellerId ? { sellerId } : undefined,
-  );
+  const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
+
+  const { data: transactions = [], isLoading } = useGetTransactionsFilteredQuery({
+    sellerId: sellerId || undefined,
+    storeId: selectedStoreId || undefined,
+  });
   const { data: staff = [] } = useGetStaffQuery();
   const { data: products = [] } = useGetProductsQuery();
   const [createTransaction] = useCreateTransactionMutation();
@@ -110,7 +114,7 @@ export default function HistoryPage() {
     try {
       await createTransaction({
         idempotencyKey: crypto.randomUUID(),
-        storeId: user?.storeId,
+        storeId: user?.storeId || undefined,
         sellerId: user?.id || '',
         customerId: selectedTransaction?.customerId,
         type: 'RETURN',
@@ -141,12 +145,20 @@ export default function HistoryPage() {
   return (
     <>
       <div className="space-y-6">
-        <header>
-          <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
-            <History className="text-amber-500 w-8 h-8" />
-            {t('title') || 'Таърихи амалҳо'}
-          </h1>
-          <p className="text-muted-foreground text-sm mt-1">{t('subtitle') || 'Ҷустуҷӯ ва бозгашти фурӯшҳо'}</p>
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
+              <History className="text-amber-500 w-8 h-8" />
+              {t('title') || 'Таърихи амалҳо'}
+            </h1>
+            <p className="text-muted-foreground text-sm mt-1">{t('subtitle') || 'Ҷустуҷӯ ва бозгашти фурӯшҳо'}</p>
+          </div>
+          {user?.role === 'MANAGER' && (
+            <StoreSelector 
+              selectedStoreId={selectedStoreId} 
+              onSelect={setSelectedStoreId} 
+            />
+          )}
         </header>
 
         {/* Search Filters */}
@@ -261,6 +273,7 @@ export default function HistoryPage() {
                 <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Мизоҷ</th>
                 <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Фурӯшанда</th>
                 <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest text-right">Маблағ</th>
+                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Қайд</th>
                 <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest text-center">Амалҳо</th>
               </tr>
             </thead>
@@ -326,6 +339,11 @@ export default function HistoryPage() {
                             ҚАРЗ
                           </span>
                         )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="text-xs text-muted-foreground truncate max-w-[120px]" title={tx.note}>
+                        {tx.note || '—'}
                       </div>
                     </td>
                     <td className="px-4 py-3 text-center">

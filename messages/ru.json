@@ -22,7 +22,8 @@
     "operator": "Оператор",
     "history": "История",
     "returns": "Возврат",
-    "defective": "Брак"
+    "defective": "Брак",
+    "home": "Главная"
   },
   "theme": {
     "light": "Светлая",

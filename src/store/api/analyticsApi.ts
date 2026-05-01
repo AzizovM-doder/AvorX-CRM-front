@@ -28,13 +28,13 @@ export interface SellerPerformance {
 export const analyticsApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    getAnalyticsSummary: builder.query<AnalyticsSummary, { startDate?: string; endDate?: string }>({
+    getAnalyticsSummary: builder.query<AnalyticsSummary, { startDate?: string; endDate?: string; storeId?: string }>({
       query: (params) => ({
         url: '/analytics/summary',
         params,
       }),
     }),
-    getAnalyticsTrends: builder.query<SalesTrend[], { period?: string; limit?: number }>({
+    getAnalyticsTrends: builder.query<SalesTrend[], { period?: string; limit?: number; storeId?: string }>({
       query: (params) => ({
         url: '/analytics/trends',
         params,
@@ -99,6 +99,16 @@ export const analyticsApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+    getManagedStoresSummary: builder.query<{
+      id: string;
+      name: string;
+      revenueToday: number;
+      transactionsToday: number;
+      sellerCount: number;
+      lowStockCount: number;
+    }[], void>({
+      query: () => '/analytics/managed-stores',
+    }),
   }),
 });
 
@@ -114,4 +124,5 @@ export const {
   useGenerateDescriptionMutation,
   useGetSystemOverviewQuery,
   useSystemChatMutation,
+  useGetManagedStoresSummaryQuery,
 } = analyticsApi;

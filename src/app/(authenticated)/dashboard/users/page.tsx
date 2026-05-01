@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { useGetStaffQuery, useRemoveStaffMutation } from '@/store/api/usersApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
-import { Users, UserPlus, Shield, Phone, Trash2, Loader2, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { Users, UserPlus, Shield, Phone, Trash2, Loader2, ShieldCheck, ShieldAlert, Store } from 'lucide-react';
 import { toast } from 'sonner';
 import { UserModal } from '@/components/users/UserModal';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
@@ -92,6 +92,7 @@ export default function UsersPage() {
               <tr className="border-b border-border bg-card/50">
                 <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Корманд</th>
                 <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Логин (Телефон)</th>
+                <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Мағоза</th>
                 <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">Нақш</th>
                 <th className="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-widest text-right">Амалҳо</th>
               </tr>
@@ -120,8 +121,18 @@ export default function UsersPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4">
+                    <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
+                      <Store className="w-3.5 h-3.5 text-purple-500/50" />
+                      {member.storeId || '—'}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      {member.role === 'MANAGER' ? (
+                      {member.role === 'SUPERADMIN' ? (
+                        <span className="flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-amber-500 text-[10px] font-black rounded-full border border-amber-500/20">
+                          <Shield className="w-3 h-3" /> SUPERADMIN
+                        </span>
+                      ) : member.role === 'MANAGER' ? (
                         <span className="flex items-center gap-1.5 px-3 py-1 bg-purple-500/10 text-purple-400 text-[10px] font-black rounded-full border border-purple-500/20">
                           <ShieldCheck className="w-3 h-3" /> MANAGER
                         </span>

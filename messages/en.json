@@ -22,7 +22,8 @@
     "operator": "Operator",
     "history": "History",
     "returns": "Returns",
-    "defective": "Defective"
+    "defective": "Defective",
+    "home": "Home"
   },
   "theme": {
     "light": "Light",

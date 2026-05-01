@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 
 import { useGetProductsQuery } from '@/store/api/productsApi';
+import { useGetStoresQuery } from '@/store/api/storesApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { Package, Plus, Search, AlertTriangle, Loader2, Edit2, Trash2 } from 'lucide-react';
@@ -11,10 +12,15 @@ import { useDeleteProductMutation } from '@/store/api/productsApi';
 import { toast } from 'sonner';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import DefectiveModal from '@/components/inventory/DefectiveModal';
+import { StoreSelector } from '@/components/dashboard/StoreSelector';
 
 export default function InventoryPage() {
   const { user } = useSelector((state: RootState) => state.auth);
-  const { data: products = [], isLoading } = useGetProductsQuery();
+  const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
+  
+  const { data: products = [], isLoading } = useGetProductsQuery(
+    selectedStoreId ? { storeId: selectedStoreId } : undefined
+  );
   const [deleteProduct, { isLoading: isDeleting }] = useDeleteProductMutation();
   
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,7 +56,7 @@ export default function InventoryPage() {
   return (
     <>
       <div className="space-y-8">
-        <header className="flex justify-between items-center">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-3xl font-space font-bold text-foreground tracking-tight flex items-center gap-3">
               <Package className="text-amber-500 w-8 h-8" />
@@ -58,19 +64,28 @@ export default function InventoryPage() {
             </h1>
             <p className="text-muted-foreground text-sm mt-1">Идоракунии миқдор ва нархҳои маҳсулот</p>
           </div>
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95"
-          >
-            <Plus className="w-5 h-5" />
-            МАҲСУЛОТИ НАВ
-          </button>
+          <div className="flex items-center gap-4 w-full md:w-auto">
+            {(user?.role === 'MANAGER' || user?.role === 'SUPERADMIN') && (
+              <StoreSelector 
+                selectedStoreId={selectedStoreId} 
+                onSelect={setSelectedStoreId} 
+              />
+            )}
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap"
+            >
+              <Plus className="w-5 h-5" />
+              МАҲСУЛОТИ НАВ
+            </button>
+          </div>
         </header>
 
         <ProductModal 
           isOpen={isModalOpen} 
           onClose={closeModal}
           editData={editingProduct}
+          defaultStoreId={selectedStoreId}
         />
 
         <ConfirmModal 
