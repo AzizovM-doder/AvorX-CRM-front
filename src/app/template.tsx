@@ -8,7 +8,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   // Auth pages handle their own animations via AuthSwiper — skip template transition
   const isAuthRoute = pathname === '/login' || pathname === '/register';
-  if (isAuthRoute) return <>{children}</>;
+  // Dashboard handles inner-content animations separately so the sidebar stays fixed
+  const isDashboardRoute = pathname.startsWith('/dashboard') || pathname.startsWith('/subscription-request');
+  
+  if (isAuthRoute || isDashboardRoute) return <>{children}</>;
 
   return (
     <AnimatePresence mode="wait">
