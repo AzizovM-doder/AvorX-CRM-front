@@ -9,18 +9,31 @@ export interface Product {
   maxPrice: number;
   quantity: number;
   minStock?: number;
+  description?: string;
   storeId: string;
 }
 
 export const productsApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    getProducts: builder.query<Product[], { storeId?: string } | void>({
+    getProducts: builder.query<Product[], { storeId?: string; search?: string; minPrice?: number; maxPrice?: number; inStock?: string } | void>({
       query: (arg) => {
-        const storeId = arg ? arg.storeId : undefined;
-        return storeId ? `/products?storeId=${storeId}` : '/products';
+        const params = new URLSearchParams();
+        if (arg) {
+          if (arg.storeId) params.append('storeId', arg.storeId);
+          if (arg.search) params.append('search', arg.search);
+          if (arg.minPrice) params.append('minPrice', arg.minPrice.toString());
+          if (arg.maxPrice) params.append('maxPrice', arg.maxPrice.toString());
+          if (arg.inStock) params.append('inStock', arg.inStock);
+        }
+        const queryString = params.toString();
+        return queryString ? `/products?${queryString}` : '/products';
       },
       providesTags: ['Product'],
+    }),
+    getProductById: builder.query<Product & { supplier?: any; store?: any }, string>({
+      query: (id) => `/products/${id}`,
+      providesTags: (result, error, id) => [{ type: 'Product', id }],
     }),
     createProduct: builder.mutation<Product, Partial<Product>>({
       query: (body) => ({
@@ -56,6 +69,7 @@ export const productsApi = apiSlice.injectEndpoints({
 
 export const {
   useGetProductsQuery,
+  useGetProductByIdQuery,
   useCreateProductMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,

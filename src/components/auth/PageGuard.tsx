@@ -6,6 +6,7 @@ import { useGetMyPermissionsQuery } from '@/store/api/usersApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import NotFound from '@/app/not-found';
+import { Loading } from '@/components/ui/Loading';
 
 // Pages that are always accessible to authenticated users
 const PUBLIC_DASHBOARD_PAGES = [
@@ -16,36 +17,44 @@ const PUBLIC_DASHBOARD_PAGES = [
 export function PageGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user } = useSelector((state: RootState) => state.auth);
+  const userRole = user?.role?.toUpperCase();
+  const isPrivilegedRole = userRole === 'SUPERADMIN' || userRole === 'MANAGER';
   const { data: permissions, isLoading } = useGetMyPermissionsQuery(undefined, {
-    skip: !user
+    skip: !user || isPrivilegedRole
   });
+  const [mounted, setMounted] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
 
   useEffect(() => {
-    if (isLoading) return;
+    setMounted(true);
+    // Immediate bypass for privileged roles (SuperAdmin/Manager)
+    if (isPrivilegedRole) {
+      setIsAuthorized(true);
+      return;
+    }
 
-    // If user is not logged in, let the main AuthGuard handle it
-    if (!user) return;
+    if (isLoading || !user) return;
 
     // Check if current path is allowed
     const isPublic = PUBLIC_DASHBOARD_PAGES.includes(pathname);
     const isAllowed = permissions?.pages.some(p => pathname.startsWith(p));
     
-    // Special case for SuperAdmin accessing the permissions page itself
-    const isPermissionsPage = pathname === '/dashboard/permissions' && user.role === 'SUPERADMIN';
+    const authorized = isPublic || isAllowed || false;
+    
+    setIsAuthorized(authorized);
+  }, [pathname, permissions, user, isLoading, isPrivilegedRole]);
 
-    setIsAuthorized(isPublic || isAllowed || isPermissionsPage || false);
-  }, [pathname, permissions, user, isLoading]);
-
-  if (isLoading || isAuthorized === null) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500"></div>
-      </div>
-    );
+  // Loading state for server and initial client render
+  if (!mounted || isLoading || isAuthorized === null) {
+    return <Loading text={!mounted ? 'Initializing...' : 'Checking Permissions'} />;
   }
 
-  if (!isAuthorized) {
+  // If Privileged, we always render children
+  if (isPrivilegedRole) {
+    return <>{children}</>;
+  }
+
+  if (isAuthorized === false) {
     return <NotFound />;
   }
 

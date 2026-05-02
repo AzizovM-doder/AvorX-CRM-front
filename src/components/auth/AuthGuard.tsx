@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
+import { Loading } from '@/components/ui/Loading';
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
@@ -13,12 +14,22 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    const isPublicPath = pathname === '/login' || pathname === '/register';
+    const publicPaths = ['/login', '/register', '/tj', '/ru', '/en', '/tj/', '/ru/', '/en/'];
+    const isPublicPath = publicPaths.includes(pathname);
     
+    if (isAuthenticated && isPublicPath) {
+      router.push('/dashboard');
+      return;
+    }
+
     if (!isAuthenticated && !isPublicPath) {
       router.push('/login');
-    } else if (isAuthenticated && user) {
-      const isSeller = user.role === 'SELLER';
+      return;
+    }
+
+    if (isAuthenticated && user) {
+      const userRole = user.role?.toUpperCase();
+      const isSeller = userRole === 'SELLER';
       const adminPaths = ['/dashboard/analytics', '/dashboard/reports', '/dashboard/audit', '/dashboard/promo'];
       const isTryingToAccessAdmin = adminPaths.some(path => pathname === path);
       
@@ -28,17 +39,14 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     }
   }, [isAuthenticated, user, pathname, router]);
 
-  const isPublicPath = pathname === '/login' || pathname === '/register';
+  const publicPaths = ['/login', '/register', '/tj', '/ru', '/en', '/tj/', '/ru/', '/en/'];
+  const isPublicPath = publicPaths.includes(pathname);
 
   // Prevent hydration mismatch: initially render children on server
   if (!mounted) return <>{children}</>;
 
   if (!isAuthenticated && !isPublicPath) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-amber-500/20 border-t-amber-500 rounded-full animate-spin"></div>
-      </div>
-    );
+    return <Loading text="Authenticating..." />;
   }
 
   return <>{children}</>;

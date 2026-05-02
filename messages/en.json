@@ -1,4 +1,85 @@
 {
+  "landing": {
+    "hero": {
+      "title": "AvorX CRM (Industrial)",
+      "subtitle": "Comprehensive management system for industrial business and automotive parts.",
+      "getStarted": "Get Started",
+      "watchDemo": "Watch Demo"
+    },
+    "features": {
+      "title": "Core Capabilities",
+      "subtitle": "All the tools you need to scale your enterprise in one place.",
+      "inventory": {
+        "title": "Inventory Control",
+        "desc": "Full visibility of stock levels and locations across multiple branches."
+      },
+      "sales": {
+        "title": "Sales Intelligence",
+        "desc": "Detailed reporting on profit margins and real-time sales dynamics."
+      },
+      "pos": {
+        "title": "POS Terminal",
+        "desc": "Fast and intuitive interface for sales staff with barcode integration."
+      },
+      "multiStore": {
+        "title": "Multi-Store Network",
+        "desc": "Manage multiple stores and warehouses from a single central hub."
+      }
+    },
+    "stats": {
+      "stores": "Stores",
+      "products": "Products",
+      "transactions": "Transactions"
+    },
+    "cta": {
+      "title": "Ready to",
+      "accent": "Scale?",
+      "button": "Launch AvorX CRM"
+    },
+    "footer": {
+      "rights": "© 2026 AvorX Industrial Systems · All Rights Reserved"
+    },
+    "pricing": {
+      "title": "Industrial Plans",
+      "subtitle": "Choose the capacity that fits your operation.",
+      "starter": {
+        "name": "Workshop",
+        "price": "299",
+        "desc": "Perfect for small workshops and single-store operations."
+      },
+      "pro": {
+        "name": "Plant",
+        "price": "899",
+        "desc": "Scale your production with multi-store support and advanced AI."
+      },
+      "enterprise": {
+        "name": "Infrastructure",
+        "price": "Custom",
+        "desc": "Unlimited capacity for large-scale industrial complexes."
+      },
+      "features": {
+        "inventory": "Inventory Management",
+        "pos": "Unlimited POS Terminals",
+        "analytics": "Basic Analytics",
+        "ai": "AI Assistant",
+        "multiStore": "Multi-Store Support",
+        "dedicated": "Dedicated Support"
+      }
+    }
+  },
+  "common": {
+    "somoni": "Somoni",
+    "month": "mo",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search",
+    "actions": "Actions",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "delete": "Delete"
+  },
   "nav": {
     "dashboard": "Dashboard",
     "pos": "POS (Sales)",
@@ -129,6 +210,131 @@
     "quantityExceeds": "Quantity exceeds stock",
     "success": "Product added to defective list",
     "noDefective": "No defective goods found"
+  },
+  "ai": {
+    "title": "Artificial Intelligence",
+    "subtitle": "Advanced business analytics & digital assistant",
+    "systemStatus": "System Status",
+    "active": "Active",
+    "diagnosticShortcuts": "Diagnostic Protocols",
+    "inventoryAudit": "Inventory Audit",
+    "salesForecast": "Sales Forecast",
+    "customerIntelligence": "Customer Intelligence",
+    "systemOptimization": "System Optimization",
+    "inputPlaceholder": "Enter command or request...",
+    "send": "Send",
+    "core": "CORE",
+    "operator": "OPERATOR",
+    "ready": "Ready",
+    "thinking": "Thinking...",
+    "error": "AI connection error. Please try again later.",
+    "accessDenied": "ACCESS DENIED. No linked store found in current session.",
+    "superAdminWelcome": "SYSTEM INITIALIZED. Accessing Global Enterprise Hub... \n\nGreetings, Commander. AvorX Intelligence is active. I have cross-departmental visibility into all logistics, sales, and personnel metrics. What strategic analysis do you require?",
+    "managerWelcome": "UNIT READY. Awaiting store parameters... \n\nHello. I am the AvorX Intelligence Core. I have indexed your store data and am ready to assist with inventory optimization, sales analysis, and profit margin reporting."
+  },
+  "subscription": {
+    "manageSubscriptions": "Manage Subscriptions",
+    "allSubscriptions": "All Subscriptions",
+    "active": "Active",
+    "expires": "Expires",
+    "somoni": "TJS",
+    "month": "/mo",
+    "planCatalog": "Plan Catalog",
+    "popular": "Popular",
+    "features": "Features",
+    "editPlan": "Edit Plan",
+    "createPlan": "Create Plan",
+    "user": "User",
+    "tier": "Tier",
+    "noSubscriptions": "No active subscriptions",
+    "confirmYes": "Confirm",
+    "confirmNo": "Cancel",
+    "tierChanged": "Tier changed",
+    "free": "Free",
+    "subscriptionAndLimits": "Subscription & Limits",
+    "managePlan": "Manage your plan and store capabilities",
+    "plan": "Plan",
+    "currentPlanActive": "Your current subscription is active and providing premium access.",
+    "endsAt": "Ends At",
+    "never": "Never",
+    "pending": "Pending",
+    "cancelRequest": "Cancel Request",
+    "resourceUsage": "Resource Usage",
+    "productInventory": "Product Inventory",
+    "staffAccounts": "Staff Accounts",
+    "currentPlan": "Current Plan",
+    "requestPending": "Request Pending",
+    "upgradePlan": "Upgrade Plan",
+    "totalMRR": "Total MRR",
+    "sevenDays": "7 Days",
+    "actions": "Actions",
+    "selectPlan": "Select Plan",
+    "commitPlan": "Commit Plan",
+    "saveModifications": "Save Modifications",
+    "industrialPlanConfig": "Industrial Plan Configuration",
+    "planIdentifier": "Plan Identifier",
+    "pricingTJS": "Pricing (TJS/MO)",
+    "visualTheme": "Visual Theme",
+    "coreCapabilities": "Core Capabilities (one per line)",
+    "highlightPopular": "Highlight as Popular/Recommended Plan"
+  },
+  "dashboard": {
+    "welcome": "Welcome",
+    "status": "Current status of AvorX Industrial CRM in the control center.",
+    "planFree": "Your Plan: FREE",
+    "planLimited": "Some analytics and management features are limited. Upgrade your plan for full access.",
+    "upgradePlan": "CHANGE PLAN",
+    "totalStores": "Total Stores",
+    "platformUsers": "Platform Users",
+    "totalSalesVolume": "Total Sales Volume",
+    "globalTransactions": "Global Transactions",
+    "storeSales": "Store Sales",
+    "totalSalesToday": "Total Sales Today",
+    "transactionCount": "Transaction Count",
+    "newCustomers": "New Customers",
+    "lowStock": "Low Stock",
+    "revenue": "Revenue",
+    "sellers": "Sellers",
+    "salesDynamics": "Sales Dynamics",
+    "globalSearch": "GLOBAL SEARCH",
+    "cashState": "Cash State",
+    "cashBalance": "Cash Balance",
+    "cardBalance": "Card Balance",
+    "noData": "No data available",
+    "preparing": "Preparing Dashboard...",
+    "warning": "Warning"
+  },
+  "inventory": {
+    "title": "Inventory",
+    "subtitle": "Manage product quantities and pricing",
+    "newProduct": "NEW PRODUCT",
+    "filterAndSearch": "Filter and Search",
+    "searchPlaceholder": "Search by name or barcode...",
+    "priceFrom": "Price From",
+    "priceTo": "Price To",
+    "allProducts": "All Products",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "clear": "Clear",
+    "productTypes": "Product Types",
+    "totalQuantity": "Total Quantity",
+    "lowStockCount": "Low Stock Items",
+    "product": "Product",
+    "barcode": "Barcode",
+    "quantity": "Quantity",
+    "priceMax": "Price (Max)",
+    "actions": "Actions",
+    "loading": "Loading...",
+    "noProducts": "No products found",
+    "noBarcode": "NO BARCODE",
+    "details": "Details",
+    "defective": "Defective",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete Product",
+    "deleteConfirmMessage": "Are you sure you want to delete this product? This action cannot be undone.",
+    "deleteSuccess": "Product deleted successfully",
+    "deleteError": "Error deleting product"
   },
   "pos": {
     "title": "Sales",

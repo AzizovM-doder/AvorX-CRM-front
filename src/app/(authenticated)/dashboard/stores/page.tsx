@@ -26,6 +26,7 @@ import { useGetStoresQuery, useUpdateStoreMutation } from '@/store/api/superadmi
 import { useGetStoresQuery as useGetManagedStoresQuery, useRenameStoreMutation, useDeleteStoreMutation, useCreateStoreMutation as useCreateManagedStoreMutation } from '@/store/api/storesApi';
 import { useGetManagedSellersQuery, useMoveSellerMutation } from '@/store/api/usersApi';
 import { toast } from 'sonner';
+import { Loading } from '@/components/ui/Loading';
 
 export default function StoresPage() {
   const router = useRouter();
@@ -114,7 +115,9 @@ export default function StoresPage() {
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return <Loading fullScreen={false} text="Preparing Stores..." />;
+  }
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">

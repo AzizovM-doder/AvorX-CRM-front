@@ -13,15 +13,22 @@ interface ProvidersProps {
 
 export function Providers({ children, locale, messages }: ProvidersProps) {
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem={false}
-      storageKey="avorx-theme"
+    <NextIntlClientProvider 
+      locale={locale ?? 'tj'} 
+      messages={messages ?? {}}
+      timeZone="UTC"
     >
-      <NextIntlClientProvider locale={locale ?? 'tj'} messages={messages ?? {}}>
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="dark"
+        enableSystem={false}
+        storageKey="avorx-theme"
+        enableColorScheme={false}
+        disableTransitionOnChange
+        nonce=""
+      >
         <Provider store={store}>{children}</Provider>
-      </NextIntlClientProvider>
-    </ThemeProvider>
+      </ThemeProvider>
+    </NextIntlClientProvider>
   );
 }

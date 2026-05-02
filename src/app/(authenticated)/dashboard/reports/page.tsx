@@ -6,6 +6,7 @@ import { RootState } from '@/store';
 
 import { FileText, Download, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Loading } from '@/components/ui/Loading';
 
 export default function ReportsPage() {
   const user = useSelector((state: RootState) => state.auth.user);
@@ -22,7 +23,9 @@ export default function ReportsPage() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return <Loading fullScreen={false} text="Preparing Reports..." />;
+  }
 
   const handleDownloadCsv = () => {
     if (!storeId) return;

@@ -384,3 +384,16 @@ html, body {
 .touch-manipulation {
   touch-action: manipulation;
 }
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-4px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 3s ease-in-out infinite;
+}

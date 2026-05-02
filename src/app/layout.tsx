@@ -38,7 +38,10 @@ export default async function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-background text-foreground selection:bg-amber-500/30 selection:text-amber-200">
+      <body 
+        className="min-h-full bg-background text-foreground selection:bg-amber-500/30 selection:text-amber-200"
+        suppressHydrationWarning
+      >
         <Providers locale={locale} messages={messages}>
           <AuthGuard>{children}</AuthGuard>
         </Providers>

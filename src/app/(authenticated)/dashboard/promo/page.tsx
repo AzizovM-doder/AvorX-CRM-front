@@ -24,6 +24,7 @@ import { useRouter } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { useEffect } from 'react';
+import { Loading } from '@/components/ui/Loading';
 
 export default function PromoAdminPage() {
   const router = useRouter();
@@ -51,13 +52,7 @@ export default function PromoAdminPage() {
   }, [user, router, mounted]);
 
   if (!mounted || !user || user.role !== 'SUPERADMIN') {
-    return (
-      <>
-        <div className="flex items-center justify-center h-[60vh]">
-          <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
-        </div>
-      </>
-    );
+    return <Loading text="Verifying Access..." />;
   }
 
   const handleCreate = async (e: React.FormEvent) => {
