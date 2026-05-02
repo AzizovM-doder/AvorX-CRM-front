@@ -1,16 +1,17 @@
 'use client';
 
 import React from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Save, Loader2, UserPlus, Shield, Lock, Phone, User, ChevronDown, Database } from 'lucide-react';
+import { X, Save, Loader2, UserPlus, Shield, Lock, Phone, User, Database } from 'lucide-react';
 import { useCreateStaffMutation } from '@/store/api/usersApi';
 import { useGetStoresQuery } from '@/store/api/storesApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { toast } from 'sonner';
+import { PremiumSelect } from '@/components/ui/PremiumSelect';
 
 const userSchema = z.object({
   name: z.string().min(2, 'Ном бояд ҳадди аққал 2 ҳарф бошад'),
@@ -32,7 +33,7 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
   const { data: stores } = useGetStoresQuery();
   const [createStaff, { isLoading }] = useCreateStaffMutation();
   
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<UserFormValues>({
+  const { register, handleSubmit, reset, control, formState: { errors } } = useForm<UserFormValues>({
     resolver: zodResolver(userSchema),
     defaultValues: {
       role: 'SELLER',
@@ -130,34 +131,40 @@ export function UserModal({ isOpen, onClose }: UserModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Вазифа (Рол)</label>
-                  <div className="relative">
-                    <Shield className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                    <select 
-                      {...register('role')}
-                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold appearance-none cursor-pointer"
-                    >
-                      <option value="MANAGER">Manager (Мудир)</option>
-                      <option value="SELLER">Seller (Фурӯшанда)</option>
-                    </select>
-                  </div>
+                  <Controller
+                    name="role"
+                    control={control}
+                    render={({ field }) => (
+                      <PremiumSelect
+                        label="Вазифа (Рол)"
+                        value={field.value}
+                        onChange={field.onChange}
+                        icon={<Shield className="w-5 h-5" />}
+                        options={[
+                          { value: 'MANAGER', label: 'Manager (Мудир)' },
+                          { value: 'SELLER', label: 'Seller (Фурӯшанда)' },
+                        ]}
+                      />
+                    )}
+                  />
+                  {errors.role && <p className="text-red-500 text-xs font-bold mt-1 ml-1">{errors.role.message}</p>}
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Мағоза (Store)</label>
-                  <div className="relative">
-                    <Database className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                    <select 
-                      {...register('storeId')}
-                      className="w-full bg-background border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-bold appearance-none cursor-pointer"
-                    >
-                      <option value="">Мағозаро интихоб кунед...</option>
-                      {stores?.map(store => (
-                        <option key={store.id} value={store.id}>{store.name}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
-                  </div>
+                  <Controller
+                    name="storeId"
+                    control={control}
+                    render={({ field }) => (
+                      <PremiumSelect
+                        label="Мағоза (Store)"
+                        placeholder="Мағозаро интихоб кунед..."
+                        value={field.value}
+                        onChange={field.onChange}
+                        icon={<Database className="w-5 h-5" />}
+                        options={stores?.map(store => ({ value: store.id, label: store.name })) || []}
+                      />
+                    )}
+                  />
                   {errors.storeId && <p className="text-red-500 text-xs font-bold mt-1 ml-1">{errors.storeId.message}</p>}
                 </div>
               </div>

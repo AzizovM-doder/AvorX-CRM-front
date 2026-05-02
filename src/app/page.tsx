@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import { LandingPageClient } from './landing/LandingPageClient';
 
-export default function RootPage() {
-  redirect('/tj');
+export default function LandingPage() {
+  return <LandingPageClient />;
 }

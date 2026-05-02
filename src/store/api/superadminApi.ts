@@ -6,14 +6,14 @@ export const superadminApi = apiSlice.injectEndpoints({
     getPlatformStats: builder.query<any, void>({
       query: () => '/superadmin/stats',
     }),
-    getStores: builder.query<{ items: any[]; total: number }, { skip?: number; take?: number }>({
+    adminGetStores: builder.query<{ items: any[]; total: number }, { skip?: number; take?: number }>({
       query: (params) => ({
         url: '/superadmin/stores',
         params,
       }),
       providesTags: ['User'], // Re-using User tag or we can add 'Store'
     }),
-    createStore: builder.mutation<any, { name: string; managerPhone: string }>({
+    adminCreateStore: builder.mutation<any, { name: string; managerPhone: string }>({
       query: (body) => ({
         url: '/superadmin/stores',
         method: 'POST',
@@ -104,8 +104,8 @@ export const superadminApi = apiSlice.injectEndpoints({
 
 export const {
   useGetPlatformStatsQuery,
-  useGetStoresQuery,
-  useCreateStoreMutation,
+  useAdminGetStoresQuery,
+  useAdminCreateStoreMutation,
   useUpdateStoreMutation,
   useGetRevenueAnalyticsQuery,
   useGetTopStoresQuery,

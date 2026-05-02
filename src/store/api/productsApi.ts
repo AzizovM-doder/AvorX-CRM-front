@@ -10,6 +10,7 @@ export interface Product {
   quantity: number;
   minStock?: number;
   description?: string;
+  imageUrl?: string;
   storeId: string;
 }
 

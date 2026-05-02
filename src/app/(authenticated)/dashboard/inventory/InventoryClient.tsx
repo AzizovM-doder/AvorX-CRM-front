@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useGetProductsQuery } from '@/store/api/productsApi';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { Package, Plus, Search, AlertTriangle, Loader2, Edit2, Trash2 } from 'lucide-react';
@@ -106,58 +106,68 @@ export function InventoryClient() {
           </div>
         </header>
 
-        {/* Advanced Filters */}
-        <div className="bg-card/40 border border-border p-6 rounded-[2rem] backdrop-blur-xl space-y-6">
-          <div className="flex items-center gap-2 text-amber-500 font-bold mb-2">
-            <Search className="w-5 h-5" />
-            <span>{t('filterAndSearch')}</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
-              <input
-                type="text"
-                name="search"
-                value={filters.search}
-                onChange={handleFilterChange}
-                placeholder={t('searchPlaceholder')}
-                className="w-full bg-background/50 border border-border focus:border-amber-500/50 rounded-xl py-3 pl-12 pr-4 text-sm outline-none transition-all"
-              />
+        {/* Search and Filters */}
+        <div className="space-y-6">
+          <div className="relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/0 via-amber-500/10 to-amber-500/0 rounded-[2.5rem] blur-xl opacity-0 group-focus-within:opacity-100 transition-all duration-700" />
+            <div className="relative bg-card/40 border border-border p-2 rounded-[2.5rem] backdrop-blur-xl shadow-2xl flex flex-col md:flex-row items-center gap-2">
+              <div className="relative flex-1 w-full">
+                <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
+                <input
+                  type="text"
+                  name="search"
+                  value={filters.search}
+                  onChange={handleFilterChange}
+                  placeholder={t('searchPlaceholder')}
+                  className="w-full bg-transparent border-none focus:ring-0 py-6 pl-16 pr-6 text-lg font-bold text-foreground placeholder:text-muted-foreground/50"
+                />
+              </div>
+              <div className="flex items-center gap-2 w-full md:w-auto px-2 pb-2 md:pb-0">
+                <button
+                  onClick={clearFilters}
+                  className="px-6 py-4 rounded-2xl font-black text-[10px] text-muted-foreground hover:text-foreground uppercase tracking-widest transition-all border border-transparent hover:border-border whitespace-nowrap"
+                >
+                  {t('clear')}
+                </button>
+              </div>
             </div>
-            <div className="flex gap-2">
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-card/30 border border-border/50 rounded-2xl p-2 flex items-center gap-4">
+              <div className="px-4 py-2 text-[10px] font-black text-muted-foreground uppercase tracking-widest border-r border-border">Нарх</div>
               <input
                 type="number"
                 name="minPrice"
                 value={filters.minPrice}
                 onChange={handleFilterChange}
                 placeholder={t('priceFrom')}
-                className="w-1/2 bg-background/50 border border-border focus:border-amber-500/50 rounded-xl py-3 px-4 text-sm outline-none transition-all"
+                className="flex-1 bg-transparent border-none focus:ring-0 py-2 text-sm font-bold placeholder:text-muted-foreground/30"
               />
+              <div className="w-px h-4 bg-border" />
               <input
                 type="number"
                 name="maxPrice"
                 value={filters.maxPrice}
                 onChange={handleFilterChange}
                 placeholder={t('priceTo')}
-                className="w-1/2 bg-background/50 border border-border focus:border-amber-500/50 rounded-xl py-3 px-4 text-sm outline-none transition-all"
+                className="flex-1 bg-transparent border-none focus:ring-0 py-2 text-sm font-bold placeholder:text-muted-foreground/30"
               />
             </div>
-            <select
-              name="inStock"
-              value={filters.inStock}
-              onChange={handleFilterChange}
-              className="bg-background/50 border border-border focus:border-amber-500/50 rounded-xl py-3 px-4 text-sm outline-none transition-all appearance-none cursor-pointer"
-            >
-              <option value="all">{t('allProducts')}</option>
-              <option value="true">{t('inStock')}</option>
-              <option value="false">{t('outOfStock')}</option>
-            </select>
-            <button
-              onClick={clearFilters}
-              className="border border-border hover:bg-muted/50 text-foreground px-6 py-3 rounded-xl font-bold transition-all active:scale-95 text-sm"
-            >
-              {t('clear')}
-            </button>
+
+            <div className="bg-card/30 border border-border/50 rounded-2xl p-2 flex items-center gap-4">
+              <div className="px-4 py-2 text-[10px] font-black text-muted-foreground uppercase tracking-widest border-r border-border">Ҳолат</div>
+              <select
+                name="inStock"
+                value={filters.inStock}
+                onChange={handleFilterChange}
+                className="flex-1 bg-transparent border-none focus:ring-0 py-2 text-sm font-bold appearance-none cursor-pointer"
+              >
+                <option value="all" className="bg-background">{t('allProducts')}</option>
+                <option value="true" className="bg-background">{t('inStock')}</option>
+                <option value="false" className="bg-background">{t('outOfStock')}</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -207,15 +217,33 @@ export function InventoryClient() {
                 ) : products.map((product) => (
                   <tr key={product.id} className="hover:bg-muted/30 transition-colors group">
                     <td className="px-6 py-5">
-                      <Link 
-                        href={`/dashboard/inventory/${product.id}`}
-                        className="font-bold text-foreground group-hover:text-amber-500 transition-colors block"
-                      >
-                        {product.name}
-                        <span className="sm:hidden block text-[10px] text-muted-foreground font-mono mt-0.5">
-                          {product.barcode || t('noBarcode')}
-                        </span>
-                      </Link>
+                      <div className="flex items-center gap-4">
+                        <div className="relative w-12 h-12 rounded-xl bg-muted/30 border border-border overflow-hidden shrink-0 group-hover:border-amber-500/30 transition-colors shadow-sm">
+                          {product.imageUrl ? (
+                            <img 
+                              src={product.imageUrl} 
+                              alt={product.name}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = 'https://placehold.co/100x100/1e293b/fbbf24?text=📦';
+                              }}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-muted-foreground/30">
+                              <Package className="w-6 h-6" />
+                            </div>
+                          )}
+                        </div>
+                        <Link 
+                          href={`/dashboard/inventory/${product.id}`}
+                          className="font-bold text-foreground group-hover:text-amber-500 transition-colors block"
+                        >
+                          {product.name}
+                          <span className="sm:hidden block text-[10px] text-muted-foreground font-mono mt-0.5">
+                            {product.barcode || t('noBarcode')}
+                          </span>
+                        </Link>
+                      </div>
                     </td>
                     <td className="px-6 py-5 text-sm text-muted-foreground font-mono hidden sm:table-cell">
                       {product.barcode || '—'}

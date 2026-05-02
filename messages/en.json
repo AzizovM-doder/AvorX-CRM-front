@@ -369,5 +369,35 @@
     "itemAdded": "Added to cart",
     "saleComplete": "Sale completed",
     "debtSale": "Debt sale"
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Please enter your details to gain access.",
+      "phone": "Phone Number",
+      "password": "Password",
+      "button": "Authorization",
+      "noAccount": "New Registration",
+      "success": "Authorization successful",
+      "error": "Invalid phone or password"
+    },
+    "register": {
+      "title": "Registration",
+      "subtitle": "Create an account to start using the system.",
+      "name": "Full Name",
+      "namePlaceholder": "e.g. Alisher",
+      "phone": "Phone Number",
+      "password": "Secret Password",
+      "button": "Start Registration",
+      "hasAccount": "I already have an account",
+      "success": "Account created",
+      "error": "Technical error"
+    },
+    "common": {
+      "coreEngine": "AvorX Core Engine",
+      "branding": "Premium Industrial CRM Solution for high-scale operations.",
+      "brandingReg": "Initialize your enterprise workflow and scale rapidly.",
+      "network": "Global Network v2.4"
+    }
   }
 }

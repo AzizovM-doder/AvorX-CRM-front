@@ -142,17 +142,35 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--card);
+  background: var(--muted);
   border-radius: 10px;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.5);
 }
 
 .somoni-symbol {
@@ -396,4 +414,40 @@ html, body {
 
 .animate-bounce-subtle {
   animation: bounce-subtle 3s ease-in-out infinite;
+}
+
+/* ─── Global Select & Option Design ──────────────────────────── */
+select {
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Style the dropdown list in some browsers (like Chrome/Firefox) */
+select option {
+  background-color: var(--card);
+  color: var(--foreground);
+  padding: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+/* Chrome, Safari, and newer versions of Firefox */
+select::-ms-expand {
+  display: none;
+}
+
+/* Target the dropdown container specifically for Chromium browsers if possible */
+select:focus option {
+  background-color: var(--card);
+}
+
+/* Light/Dark mode consistency for options */
+.dark select option {
+  background-color: #1e293b; /* --card for dark */
+  color: #f8fafc;
+}
+
+.light select option {
+  background-color: #ffffff; /* --card for light */
+  color: #0f172a;
 }

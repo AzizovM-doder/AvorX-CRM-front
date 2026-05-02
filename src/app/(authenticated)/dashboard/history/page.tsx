@@ -15,6 +15,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { StoreSelector } from '@/components/dashboard/StoreSelector';
+import { PremiumSelect } from '@/components/ui/PremiumSelect';
 
 interface ReturnItem {
   productId: string;
@@ -162,64 +163,80 @@ export default function HistoryPage() {
         </header>
 
         {/* Search Filters */}
-        <div className="bg-card/40 border border-border rounded-2xl p-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-card/40 border border-border rounded-[32px] p-6 space-y-6 backdrop-blur-xl overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {/* Search by product/customer */}
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Ҷустуҷӯ (мизоҷ, маҳсулот, ID)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-background border border-border rounded-xl py-2.5 pl-10 pr-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-              />
+            <div className="space-y-2">
+              <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-1">
+                Ҷустуҷӯ
+              </label>
+              <div className="relative group">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
+                <input
+                  type="text"
+                  placeholder="Мизоҷ, маҳсулот..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-background/50 border border-border rounded-2xl py-3 pl-11 pr-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 transition-all"
+                />
+              </div>
             </div>
             
             {/* Type filter */}
-            <select
+            <PremiumSelect
+              label="Намуд"
+              placeholder="Ҳама намудҳо"
               value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value)}
-              className="bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-            >
-              <option value="">Ҳама намудҳо</option>
-              <option value="SALE">Фурӯш</option>
-              <option value="RETURN">Бозгашт</option>
-              <option value="DEBT_PAYMENT">Пардохти қарз</option>
-            </select>
+              onChange={setTypeFilter}
+              icon={<Package className="w-4 h-4" />}
+              options={[
+                { value: 'SALE', label: 'Фурӯш' },
+                { value: 'RETURN', label: 'Бозгашт' },
+                { value: 'DEBT_PAYMENT', label: 'Пардохти қарз' },
+              ]}
+            />
             
             {/* Seller filter */}
-            <select
+            <PremiumSelect
+              label="Фурӯшанда"
+              placeholder="Ҳама фурӯшандагон"
               value={sellerId}
-              onChange={(e) => setSellerId(e.target.value)}
-              className="bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-            >
-              <option value="">Ҳама фурӯшандагон</option>
-              {staff.map((s: any) => (
-                <option key={s.id} value={s.id}>{s.name}</option>
-              ))}
-            </select>
+              onChange={setSellerId}
+              icon={<Users className="w-4 h-4" />}
+              options={staff.map((s: any) => ({
+                value: s.id,
+                label: s.name
+              }))}
+            />
             
-            {/* Date filters */}
-            <div className="flex gap-2">
-              <div className="relative flex-1">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            {/* Date From */}
+            <div className="space-y-2">
+              <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-1">
+                Аз санаи
+              </label>
+              <div className="relative group">
+                <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
                 <input
                   type="date"
-                  placeholder="Аз"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="w-full bg-background border border-border rounded-xl py-2.5 pl-10 pr-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+                  className="w-full bg-background/50 border border-border rounded-2xl py-3 pl-11 pr-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 transition-all"
                 />
               </div>
-              <div className="relative flex-1">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            </div>
+
+            {/* Date To */}
+            <div className="space-y-2">
+              <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-1">
+                То санаи
+              </label>
+              <div className="relative group">
+                <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
                 <input
                   type="date"
-                  placeholder="То"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="w-full bg-background border border-border rounded-xl py-2.5 pl-10 pr-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+                  className="w-full bg-background/50 border border-border rounded-2xl py-3 pl-11 pr-4 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500/50 transition-all"
                 />
               </div>
             </div>
@@ -227,32 +244,40 @@ export default function HistoryPage() {
           
           {/* Active filters display */}
           {(searchQuery || typeFilter || sellerId || dateFrom || dateTo) && (
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border">
-              <span className="text-xs text-muted-foreground">Филтрҳо:</span>
-              {searchQuery && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 bg-amber-500/10 text-amber-500 text-xs rounded-lg">
-                  {searchQuery}
-                  <button onClick={() => setSearchQuery('')}><X className="w-3 h-3" /></button>
-                </span>
-              )}
-              {typeFilter && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 bg-amber-500/10 text-amber-500 text-xs rounded-lg">
-                  {typeFilter}
-                  <button onClick={() => setTypeFilter('')}><X className="w-3 h-3" /></button>
-                </span>
-              )}
-              {(dateFrom || dateTo) && (
-                <span className="inline-flex items-center gap-1 px-2 py-1 bg-amber-500/10 text-amber-500 text-xs rounded-lg">
-                  {dateFrom || '...'} - {dateTo || '...'}
-                  <button onClick={() => { setDateFrom(''); setDateTo(''); }}><X className="w-3 h-3" /></button>
-                </span>
-              )}
-              <button 
-                onClick={() => { setSearchQuery(''); setTypeFilter(''); setSellerId(''); setDateFrom(''); setDateTo(''); }}
-                className="text-xs text-muted-foreground hover:text-foreground underline"
-              >
-                Тоза кардан
-              </button>
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/50">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Филтрҳои фаъол:</span>
+              <div className="flex flex-wrap gap-2">
+                {searchQuery && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-amber-500 text-[11px] font-bold rounded-full border border-amber-500/20">
+                    {searchQuery}
+                    <button onClick={() => setSearchQuery('')} className="hover:text-amber-400 transition-colors"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
+                {typeFilter && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/10 text-blue-500 text-[11px] font-bold rounded-full border border-blue-500/20">
+                    {typeFilter === 'SALE' ? 'Фурӯш' : typeFilter === 'RETURN' ? 'Бозгашт' : typeFilter}
+                    <button onClick={() => setTypeFilter('')} className="hover:text-blue-400 transition-colors"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
+                {sellerId && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-500/10 text-purple-500 text-[11px] font-bold rounded-full border border-purple-500/20">
+                    {staff.find((s: any) => s.id === sellerId)?.name || 'Seller'}
+                    <button onClick={() => setSellerId('')} className="hover:text-purple-400 transition-colors"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
+                {(dateFrom || dateTo) && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 text-emerald-500 text-[11px] font-bold rounded-full border border-emerald-500/20">
+                    {dateFrom || '...'} — {dateTo || '...'}
+                    <button onClick={() => { setDateFrom(''); setDateTo(''); }} className="hover:text-emerald-400 transition-colors"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
+                <button 
+                  onClick={() => { setSearchQuery(''); setTypeFilter(''); setSellerId(''); setDateFrom(''); setDateTo(''); }}
+                  className="text-[11px] font-bold text-muted-foreground hover:text-red-400 transition-colors underline underline-offset-4 decoration-muted-foreground/30"
+                >
+                  Тоза кардани ҳама
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -263,21 +288,21 @@ export default function HistoryPage() {
         </div>
 
         {/* Transactions Table */}
-        <div className="bg-card/40 border border-border rounded-3xl overflow-hidden backdrop-blur-xl">
-          <table className="w-full text-left">
+        <div className="bg-card/30 border border-border/50 rounded-[32px] overflow-hidden backdrop-blur-2xl shadow-2xl shadow-black/20">
+          <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-border bg-card/50">
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Сана</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Намуд</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Маҳсулот</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Мизоҷ</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Фурӯшанда</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest text-right">Маблағ</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest">Қайд</th>
-                <th className="px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-widest text-center">Амалҳо</th>
+              <tr className="bg-muted/50 border-b border-border/50">
+                <th className="px-6 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Сана</th>
+                <th className="px-4 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Намуд</th>
+                <th className="px-4 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Маҳсулот</th>
+                <th className="px-4 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Мизоҷ</th>
+                <th className="px-4 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Фурӯшанда</th>
+                <th className="px-4 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Маблағ</th>
+                <th className="px-4 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Қайд</th>
+                <th className="px-6 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-center">Амалҳо</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-border/30">
               {isLoading ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-muted-foreground">
@@ -294,15 +319,15 @@ export default function HistoryPage() {
               ) : filteredTransactions.map((tx: any) => (
                 <React.Fragment key={tx.id}>
                   <tr className="hover:bg-muted/30 transition-colors group">
-                    <td className="px-4 py-3 text-sm text-muted-foreground">
+                    <td className="px-6 py-4 text-sm text-muted-foreground font-medium">
                       {new Date(tx.createdAt).toLocaleString('ru-RU', { 
                         day: '2-digit', month: '2-digit', year: '2-digit',
                         hour: '2-digit', minute: '2-digit'
                       })}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-4">
                       <span className={cn(
-                        "inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-bold uppercase",
+                        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm",
                         tx.type === 'SALE' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 
                         tx.type === 'RETURN' ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 
                         'bg-blue-500/10 text-blue-500 border border-blue-500/20'
@@ -310,48 +335,48 @@ export default function HistoryPage() {
                         {tx.type === 'SALE' ? 'ФУРӮШ' : tx.type === 'RETURN' ? 'БОЗГАШТ' : tx.type}
                       </span>
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="text-sm text-foreground">
+                    <td className="px-4 py-4">
+                      <div className="text-sm font-bold text-foreground">
                         {tx.items?.length || 0} адад
                       </div>
-                      <div className="text-xs text-muted-foreground truncate max-w-[150px]">
+                      <div className="text-[11px] text-muted-foreground truncate max-w-[150px] font-medium opacity-70">
                         {tx.items?.map((i: any) => i.product?.name).filter(Boolean).join(', ') || '—'}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-muted-foreground">
+                    <td className="px-4 py-4 text-sm text-foreground font-semibold">
                       {tx.customer?.name || '—'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-muted-foreground">
+                    <td className="px-4 py-4 text-sm text-muted-foreground font-medium">
                       {tx.seller?.name || '—'}
                     </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex flex-col items-end gap-1">
+                    <td className="px-4 py-4 text-right">
+                      <div className="flex flex-col items-end gap-1.5">
                         <div className={cn(
-                          "font-space font-bold",
+                          "font-space font-black text-[15px]",
                           tx.type === 'RETURN' ? 'text-red-500' : 'text-foreground'
                         )}>
-                          {tx.type === 'RETURN' ? '-' : ''}{Number(tx.totalAmount).toLocaleString()} TJS
+                          {tx.type === 'RETURN' ? '−' : ''}{Number(tx.totalAmount).toLocaleString()} TJS
                         </div>
                         {/* Debt indicator - orange badge */}
                         {tx.paymentMethod === 'DEBT' && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-orange-500/10 text-orange-500 text-[10px] font-bold rounded-full border border-orange-500/20">
-                            <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span>
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-orange-500/10 text-orange-500 text-[9px] font-black rounded-full border border-orange-500/20">
+                            <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(249,115,22,0.5)]"></span>
                             ҚАРЗ
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="text-xs text-muted-foreground truncate max-w-[120px]" title={tx.note}>
+                    <td className="px-4 py-4">
+                      <div className="text-[11px] text-muted-foreground font-medium italic opacity-60 truncate max-w-[120px]" title={tx.note}>
                         {tx.note || '—'}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-center">
-                      <div className="flex items-center justify-center gap-2">
+                    <td className="px-6 py-4 text-center">
+                      <div className="flex items-center justify-center gap-3">
                         {/* Expand button */}
                         <button
                           onClick={() => setExpandedTx(expandedTx === tx.id ? null : tx.id)}
-                          className="p-1.5 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                          className="p-2 hover:bg-muted rounded-xl text-muted-foreground hover:text-foreground transition-all active:scale-90 border border-transparent hover:border-border"
                         >
                           {expandedTx === tx.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                         </button>
@@ -360,7 +385,7 @@ export default function HistoryPage() {
                         {tx.type === 'SALE' && (
                           <button
                             onClick={() => openReturnModal(tx)}
-                            className="p-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg transition-colors"
+                            className="p-2 bg-red-500/5 hover:bg-red-500/10 text-red-500/70 hover:text-red-500 rounded-xl transition-all active:scale-90 border border-red-500/0 hover:border-red-500/20"
                             title="Бозгашт"
                           >
                             <RotateCcw className="w-4 h-4" />

@@ -46,7 +46,7 @@ export const transactionsApi = apiSlice.injectEndpoints({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Transaction', 'Product'],
+      invalidatesTags: ['Transaction', 'Product', 'Customer'],
     }),
   }),
 });

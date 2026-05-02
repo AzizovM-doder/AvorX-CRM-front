@@ -369,5 +369,35 @@
     "deleteConfirmMessage": "Оё шумо дар ҳақиқат мехоҳед ин маҳсулотро нест кунед? Ин амалро баргардонида намешавад.",
     "deleteSuccess": "Маҳсулот муваффақона нест карда шуд",
     "deleteError": "Хатогӣ ҳангоми нест кардани маҳсулот"
+  },
+  "auth": {
+    "login": {
+      "title": "Вуруд",
+      "subtitle": "Лутфан маълумоти худро барои дастрасӣ ворид кунед.",
+      "phone": "Рақами телефон",
+      "password": "Рамзи воридотӣ",
+      "button": "Авторизатсия",
+      "noAccount": "Бақайдгирии нав",
+      "success": "Авторизатсия бомуваффақият гузашт",
+      "error": "Телефон ё рамз хато аст"
+    },
+    "register": {
+      "title": "Бақайдгирӣ",
+      "subtitle": "Барои оғози кор дар система хисоб созед.",
+      "name": "Номи Пурра",
+      "namePlaceholder": "Масалан: Алишер",
+      "phone": "Рақами телефон",
+      "password": "Рамзи махфӣ",
+      "button": "Оғози Бақайдгирӣ",
+      "hasAccount": "Албатта хисоб дорам",
+      "success": "Хисоб сохта шуд",
+      "error": "Хатогии техникӣ"
+    },
+    "common": {
+      "coreEngine": "AvorX Core Engine",
+      "branding": "Premium Industrial CRM Solution for high-scale operations.",
+      "brandingReg": "Initialize your enterprise workflow and scale rapidly.",
+      "network": "Global Network v2.4"
+    }
   }
 }

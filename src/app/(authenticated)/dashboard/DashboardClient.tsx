@@ -21,7 +21,7 @@ import {
 } from '@/store/api/analyticsApi';
 import { UsageOverview } from '@/components/UsageOverview';
 import { StoreSelector } from '@/components/dashboard/StoreSelector';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useGetCurrentSubscriptionQuery } from '@/store/api/subscriptionApi';
 import { Lock } from 'lucide-react';
 import { Loading } from '@/components/ui/Loading';
@@ -260,9 +260,6 @@ export function DashboardClient() {
                   <TrendingUp className="text-amber-500" />
                   {t('salesDynamics')}
                 </h3>
-                <Link href="/dashboard/inventory" className="text-xs font-bold text-amber-500 hover:underline flex items-center gap-1">
-                  <Search size={14} /> {t('globalSearch')}
-                </Link>
               </div>
               <div className="h-[300px] flex items-end gap-4">
                 {trendsLoading ? (

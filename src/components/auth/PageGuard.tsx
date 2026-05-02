@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/i18n/navigation';
 import { useGetMyPermissionsQuery } from '@/store/api/usersApi';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';

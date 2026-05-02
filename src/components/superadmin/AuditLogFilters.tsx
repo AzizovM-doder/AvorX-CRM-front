@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Search, Filter, Calendar, Store, User, X } from 'lucide-react';
-import { useGetStoresQuery } from '@/store/api/superadminApi';
+import { useAdminGetStoresQuery } from '@/store/api/superadminApi';
 
 interface AuditLogFiltersProps {
   filters: {
@@ -22,7 +22,7 @@ export const AuditLogFilters: React.FC<AuditLogFiltersProps> = ({
   setFilters,
   onClear,
 }) => {
-  const { data: storesData } = useGetStoresQuery({ take: 100 });
+  const { data: storesData } = useAdminGetStoresQuery({ take: 100 });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;

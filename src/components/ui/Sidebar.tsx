@@ -1,8 +1,7 @@
 'use client';
 
-import Link from 'next/link';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import Image from 'next/image';
-import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -65,23 +64,23 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
       href={item.href}
       onClick={onClose}
       className={cn(
-        "group flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-300",
+        "group flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-300",
         isActive
           ? `${colorClass}/10 ${colorClass.replace('bg-', 'text-')} shadow-sm`
           : "text-muted-foreground hover:text-foreground hover:bg-muted"
       )}
     >
-      <div className="flex items-center gap-4">
-        <item.icon className={cn("w-5 h-5 transition-transform duration-300 group-hover:scale-110", isActive ? colorClass.replace('bg-', 'text-') : "text-muted-foreground")} />
-        <span className="font-medium text-sm">{item.name}</span>
+      <div className="flex items-center gap-3">
+        <item.icon className={cn("w-4.5 h-4.5 transition-transform duration-300 group-hover:scale-110", isActive ? colorClass.replace('bg-', 'text-') : "text-muted-foreground")} />
+        <span className="font-medium text-[13px]">{item.name}</span>
       </div>
       {isActive && <ChevronRight className="w-4 h-4" />}
     </Link>
   );
 
   const NavSkeleton = () => (
-    <div className="px-3 py-2.5 flex items-center gap-4 animate-pulse">
-      <div className="w-5 h-5 bg-muted rounded-md" />
+    <div className="px-3 py-2 flex items-center gap-3 animate-pulse">
+      <div className="w-4.5 h-4.5 bg-muted rounded-md" />
       <div className="h-4 bg-muted rounded-md flex-1" />
     </div>
   );
@@ -90,31 +89,34 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
   if (isError) return null;
 
   return (
-    <aside className="h-full w-64 bg-background border-r border-border flex flex-col overflow-y-auto">
+    <aside className="h-full w-64 bg-background border-r border-border flex flex-col overflow-y-auto scrollbar-hide">
       <div className="p-6">
-        <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10">
-            <Image
-              src="/AvorX-icon.png"
-              alt="AvorX Icon"
-              fill
-              sizes="40px"
-              className="object-contain"
-            />
+        <div className="flex items-center gap-4">
+          <div className="relative w-10 h-10 shrink-0">
+            <div className="absolute inset-0 bg-amber-500 blur-xl opacity-20 rounded-full animate-pulse" />
+            <div className="relative bg-black rounded-xl p-2 h-full w-full flex items-center justify-center border border-border/50 shadow-xl shadow-amber-500/10">
+              <Image
+                src="/AvorX-icon.png"
+                alt="AvorX"
+                width={24}
+                height={24}
+                className="object-contain"
+              />
+            </div>
           </div>
-          <div>
-            {/* <h1 className="font-space font-bold text-xl tracking-tight text-foreground leading-none">AvorX</h1> */}
-            <p className="text-[20px] text-muted-foreground font-bold uppercase tracking-widest mt-1"> / CRM</p>
+          <div className="flex flex-col">
+            <span className="text-[14px] font-black text-foreground tracking-[0.2em] uppercase leading-none">AvorX</span>
+            <span className="text-[10px] font-bold text-amber-500/80 tracking-[0.3em] uppercase mt-1 leading-none">Industrial CRM</span>
           </div>
         </div>
       </div>
 
-      <nav className="flex-1 px-4 space-y-1 mt-4">
+      <nav className="flex-1 px-4 space-y-0.5 mt-2">
         {mounted && (
           <>
             {/* Loading state skeletons */}
             {isLoading && (
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 <NavSkeleton />
                 <NavSkeleton />
                 <NavSkeleton />
@@ -139,9 +141,6 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                 )}
                 {permissions?.pages.includes('/dashboard/inventory') && (
                   <NavLink item={{ name: t('inventory'), href: '/dashboard/inventory', icon: Package }} isActive={pathname === '/dashboard/inventory'} colorClass="bg-amber-500" />
-                )}
-                {permissions?.pages.includes('/dashboard/inventory/global') && (
-                  <NavLink item={{ name: 'Global Search', href: '/dashboard/inventory/global', icon: Search }} isActive={pathname === '/dashboard/inventory/global'} colorClass="bg-amber-500" />
                 )}
                 {permissions?.pages.includes('/dashboard/history') && (
                   <NavLink item={{ name: t('history'), href: '/dashboard/history', icon: History }} isActive={pathname === '/dashboard/history'} colorClass="bg-amber-500" />
@@ -176,8 +175,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 
                 {/* Platform Admin Section — shown only if user has platform pages */}
                 {permissions?.pages.some((p: string) => ['/dashboard/admin', '/dashboard/stores', '/dashboard/audit', '/dashboard/requests', '/dashboard/permissions'].includes(p)) && (
-                  <div className="pt-4 mt-4 border-t border-border space-y-1">
-                    <p className="px-3 text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] mb-2 ml-1">{t('platformAdmin')}</p>
+                  <div className="pt-2 mt-2 border-t border-border space-y-0.5">
                     {permissions?.pages.includes('/dashboard/admin') && (
                       <NavLink item={{ name: t('adminOverview'), href: '/dashboard/admin', icon: LayoutDashboard }} isActive={pathname === '/dashboard/admin'} colorClass="bg-indigo-500" />
                     )}
@@ -209,17 +207,17 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
         )}
       </nav>
 
-      <div className="p-4 mt-auto border-t border-border">
-        <div className="mb-3">
+      <div className="p-3 mt-auto border-t border-border bg-background/50 backdrop-blur-md">
+        <div className="mb-2">
           <ThemeToggle />
         </div>
-        <div className="flex items-center gap-3 px-3 py-3 bg-card/50 rounded-2xl border border-border mb-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-muted to-muted/80 flex items-center justify-center border border-border">
-            <Users className="w-4 h-4 text-muted-foreground" />
+        <div className="flex items-center gap-2.5 px-3 py-2.5 bg-card/50 rounded-xl border border-border mb-2">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-muted to-muted/80 flex items-center justify-center border border-border">
+            <Users className="w-3.5 h-3.5 text-muted-foreground" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-[9px] text-muted-foreground font-black uppercase tracking-[0.1em] leading-none mb-1">{t('operator')}</div>
-            <div className="text-xs font-bold text-foreground truncate">
+            <div className="text-[8px] text-muted-foreground font-black uppercase tracking-[0.1em] mb-0.5">{t('operator')}</div>
+            <div className="text-[11px] font-bold text-foreground truncate">
               {mounted ? (
                 `${user?.name || 'Бахтиёр'} (${user?.role === 'SUPERADMIN' ? 'Admin' : user?.role === 'MANAGER' ? 'Manager' : 'Seller'})`
               ) : '...'}
@@ -228,10 +226,10 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
         </div>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-3 text-muted-foreground hover:text-red-400 hover:bg-red-400/5 rounded-2xl transition-all active:scale-[0.98]"
+          className="w-full flex items-center gap-3 px-3 py-2 text-muted-foreground hover:text-red-400 hover:bg-red-400/5 rounded-xl transition-all active:scale-[0.98]"
         >
-          <LogOut className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-          <span className="font-bold text-xs uppercase tracking-widest">{t('logout')}</span>
+          <LogOut className="w-4 h-4" />
+          <span className="font-bold text-[11px] uppercase tracking-widest">{t('logout')}</span>
         </button>
       </div>
     </aside>

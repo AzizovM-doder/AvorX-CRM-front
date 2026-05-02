@@ -44,21 +44,21 @@ interface Message {
 }
 
 const StatWidget = ({ label, value, icon: Icon, color, trend }: any) => (
-  <div className="group relative bg-[#141417] border border-white/5 rounded-xl p-4 transition-all duration-500 hover:border-amber-500/30 hover:bg-[#1a1a1e]">
-    <div className="absolute inset-0 bg-amber-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity rounded-xl" />
+  <div className="group relative bg-card border border-border/50 rounded-xl p-4 transition-all duration-500 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
+    <div className="absolute inset-0 bg-primary/[0.02] opacity-0 group-hover:opacity-100 transition-opacity rounded-xl" />
     <div className="flex items-start justify-between relative z-10">
       <div className="space-y-1">
-        <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500">{label}</p>
+        <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{label}</p>
         <h3 className={cn("text-xl font-bold tracking-tight", color)}>{value}</h3>
       </div>
-      <div className={cn("p-2 rounded-lg bg-white/5 border border-white/5 group-hover:border-amber-500/20 group-hover:bg-amber-500/5 transition-all duration-500", color)}>
+      <div className={cn("p-2 rounded-lg bg-muted border border-border group-hover:border-primary/20 group-hover:bg-primary/5 transition-all duration-500", color)}>
         <Icon className="w-4 h-4" />
       </div>
     </div>
     {trend && (
       <div className="mt-3 flex items-center gap-1.5 relative z-10">
-        <span className="text-[10px] font-mono text-emerald-500/80">{trend}</span>
-        <div className="h-[1px] flex-1 bg-white/5" />
+        <span className="text-[10px] font-mono text-secondary/80">{trend}</span>
+        <div className="h-[1px] flex-1 bg-border/30" />
       </div>
     )}
   </div>
@@ -81,15 +81,15 @@ const MessageBubble = ({ msg, isSuperAdmin }: { msg: Message, isSuperAdmin: bool
         <div className={cn(
           "w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-500 relative z-10",
           !isAI 
-            ? "bg-slate-900 border-white/10 text-slate-400" 
+            ? "bg-card border-border text-muted-foreground" 
             : isSuperAdmin 
-              ? "bg-amber-500/10 border-amber-500/30 text-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.1)]" 
-              : "bg-slate-800 border-white/5 text-amber-500"
+              ? "bg-primary/10 border-primary/30 text-primary shadow-lg shadow-primary/10" 
+              : "bg-muted border-border text-primary"
         )}>
           {!isAI ? <User className="w-5 h-5" /> : isSuperAdmin ? <Crown className="w-5 h-5" /> : <Cpu className="w-5 h-5" />}
         </div>
         {isAI && (
-          <div className="absolute inset-0 bg-amber-500/20 blur-xl opacity-0 group-hover:opacity-40 transition-opacity" />
+          <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-40 transition-opacity" />
         )}
       </div>
 
@@ -101,8 +101,8 @@ const MessageBubble = ({ msg, isSuperAdmin }: { msg: Message, isSuperAdmin: bool
         <div className={cn(
           "relative px-5 py-4 rounded-2xl text-[15px] leading-relaxed transition-all duration-500",
           !isAI
-            ? "bg-[#1a1a1e] border border-white/10 text-slate-200 rounded-tr-none shadow-xl"
-            : "bg-[#141417]/80 backdrop-blur-sm border border-white/5 text-slate-300 rounded-tl-none group-hover:border-white/10"
+            ? "bg-primary/10 border border-primary/20 text-foreground rounded-tr-none shadow-xl"
+            : "bg-card/80 backdrop-blur-sm border border-border text-foreground rounded-tl-none group-hover:border-primary/20"
         )}>
           {/* Subtle Monospace Pattern for AI messages */}
           {isAI && (
@@ -116,11 +116,11 @@ const MessageBubble = ({ msg, isSuperAdmin }: { msg: Message, isSuperAdmin: bool
         
         {/* Timestamp & Meta */}
         <div className={cn(
-          "flex items-center gap-3 mt-2 px-1 text-[9px] font-mono uppercase tracking-[0.15em] text-slate-600 transition-opacity",
+          "flex items-center gap-3 mt-2 px-1 text-[9px] font-mono uppercase tracking-[0.15em] text-muted-foreground transition-opacity",
           !isAI ? "flex-row-reverse" : "flex-row"
         )}>
-          <span className="font-bold text-slate-500">{!isAI ? 'OPERATOR' : 'AVORX INTELLIGENCE CORE'}</span>
-          <span className="w-1 h-1 bg-slate-700 rounded-full" />
+          <span className="font-bold text-muted-foreground/80">{!isAI ? 'OPERATOR' : 'AVORX INTELLIGENCE CORE'}</span>
+          <span className="w-1 h-1 bg-border rounded-full" />
           <span>{msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
         </div>
       </div>
@@ -224,9 +224,9 @@ export function AIChatClient() {
   if (!mounted) return <Loading fullScreen text="Loading Core..." />;
 
   return (
-    <div className="fixed inset-0 top-16 md:left-64 bg-[#0a0a0c] text-slate-200 overflow-hidden flex flex-col md:flex-row">
+    <div className="fixed inset-0 top-16 md:left-64 bg-background text-foreground overflow-hidden flex flex-col md:flex-row">
       {/* Sidebar: System Status & History (Desktop Only) */}
-      <aside className="hidden lg:flex w-80 shrink-0 border-r border-white/5 bg-[#0d0d0f] flex-col overflow-hidden">
+      <aside className="hidden lg:flex w-80 shrink-0 border-r border-border bg-card flex-col overflow-hidden">
         <div className="p-6 space-y-8 overflow-y-auto">
           {/* System Header */}
           <div className="space-y-4">
@@ -246,29 +246,29 @@ export function AIChatClient() {
 
           {/* Context Stats */}
           {isSuperAdmin && (
-            <div className="space-y-4 pt-4 border-t border-white/5">
-              <p className="text-[9px] font-mono font-black text-slate-500 uppercase tracking-[0.2em]">{t('systemStatus')}</p>
+            <div className="space-y-4 pt-4 border-t border-border">
+              <p className="text-[9px] font-mono font-black text-muted-foreground uppercase tracking-[0.2em]">{t('systemStatus')}</p>
               <div className="grid grid-cols-1 gap-3">
                 <StatWidget 
                   label="Total Assets" 
                   value={`${(overview?.totalRevenue ?? 0).toLocaleString()} TJS`} 
                   icon={TrendingUp} 
-                  color="text-emerald-500"
+                  color="text-secondary"
                   trend="+12.5% vs LW"
                 />
                 <StatWidget 
                   label="Active Nodes" 
                   value={overview?.totalUsers ?? 0} 
                   icon={Users} 
-                  color="text-amber-500"
+                  color="text-primary"
                 />
               </div>
             </div>
           )}
 
           {/* Prompt Shortcuts */}
-          <div className="space-y-3 pt-4 border-t border-white/5">
-            <p className="text-[9px] font-mono font-black text-slate-500 uppercase tracking-[0.2em]">{t('diagnosticShortcuts')}</p>
+          <div className="space-y-3 pt-4 border-t border-border">
+            <p className="text-[9px] font-mono font-black text-muted-foreground uppercase tracking-[0.2em]">{t('diagnosticShortcuts')}</p>
             <div className="space-y-1">
               {[
                 { label: t('inventoryAudit'), icon: Package },
@@ -279,7 +279,7 @@ export function AIChatClient() {
                 <button 
                   key={item.label} 
                   onClick={() => setInput(item.label)}
-                  className="w-full text-left p-2.5 rounded-lg hover:bg-white/5 text-[11px] text-slate-400 hover:text-amber-500 transition-colors flex items-center justify-between group"
+                  className="w-full text-left p-2.5 rounded-lg hover:bg-muted text-[11px] text-muted-foreground hover:text-primary transition-colors flex items-center justify-between group"
                 >
                   {item.label}
                   <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -290,36 +290,36 @@ export function AIChatClient() {
         </div>
 
         {/* Footer info */}
-        <div className="mt-auto p-6 border-t border-white/5 bg-[#0a0a0c]">
-          <div className="flex items-center justify-between text-[8px] font-mono text-slate-600 uppercase tracking-widest">
+        <div className="mt-auto p-6 border-t border-border bg-background">
+          <div className="flex items-center justify-between text-[8px] font-mono text-muted-foreground uppercase tracking-widest">
             <span>Encrypted Layer</span>
             <div className="flex gap-2">
-              <History className="w-3 h-3 cursor-pointer hover:text-amber-500" />
-              <LayoutDashboard className="w-3 h-3 cursor-pointer hover:text-amber-500" />
+              <History className="w-3 h-3 cursor-pointer hover:text-primary" />
+              <LayoutDashboard className="w-3 h-3 cursor-pointer hover:text-primary" />
             </div>
           </div>
         </div>
       </aside>
 
       {/* Main Chat Interface */}
-      <main className="flex-1 flex flex-col relative bg-[#0a0a0c]">
+      <main className="flex-1 flex flex-col relative bg-background">
         {/* Top Header (Mobile Visible) */}
-        <header className="h-16 shrink-0 border-b border-white/5 flex items-center justify-between px-6 bg-[#0d0d0f]/50 backdrop-blur-xl z-20">
+        <header className="h-16 shrink-0 border-b border-border flex items-center justify-between px-6 bg-card/50 backdrop-blur-xl z-20">
           <div className="flex items-center gap-4">
-            <div className="lg:hidden w-8 h-8 bg-amber-500/10 rounded-lg flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-amber-500" />
+            <div className="lg:hidden w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-primary" />
             </div>
             <div>
-              <h1 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
+              <h1 className="text-sm font-bold tracking-tight text-foreground flex items-center gap-2">
                 {isSuperAdmin ? t('title') : t('subtitle')}
-                {isSuperAdmin && <div className="px-1.5 py-0.5 bg-amber-500/10 border border-amber-500/30 rounded text-[8px] font-mono text-amber-500 uppercase tracking-tighter">Root</div>}
+                {isSuperAdmin && <div className="px-1.5 py-0.5 bg-primary/10 border border-primary/30 rounded text-[8px] font-mono text-primary uppercase tracking-tighter">Root</div>}
               </h1>
-              <p className="text-[9px] font-mono text-slate-500 uppercase tracking-[0.2em] hidden sm:block">{t('ready')}</p>
+              <p className="text-[9px] font-mono text-muted-foreground uppercase tracking-[0.2em] hidden sm:block">{t('ready')}</p>
             </div>
           </div>
           <button 
             onClick={() => setMessages([messages[0]])}
-            className="p-2 text-slate-500 hover:text-red-500 hover:bg-red-500/5 rounded-lg transition-all"
+            className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/5 rounded-lg transition-all"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -341,15 +341,15 @@ export function AIChatClient() {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex gap-4"
               >
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-                  <Loader2 className="w-5 h-5 text-amber-500 animate-spin" />
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+                  <Loader2 className="w-5 h-5 text-primary animate-spin" />
                 </div>
-                <div className="bg-[#141417]/80 backdrop-blur-sm border border-white/5 px-5 py-4 rounded-2xl rounded-tl-none">
-                  <p className="text-[10px] font-mono text-amber-500/50 uppercase tracking-widest mb-2">{t('thinking')}</p>
+                <div className="bg-card/80 backdrop-blur-sm border border-border px-5 py-4 rounded-2xl rounded-tl-none">
+                  <p className="text-[10px] font-mono text-primary/50 uppercase tracking-widest mb-2">{t('thinking')}</p>
                   <div className="flex gap-2">
-                    <span className="w-1.5 h-1.5 bg-amber-500/50 rounded-full animate-pulse" />
-                    <span className="w-1.5 h-1.5 bg-amber-500/50 rounded-full animate-pulse delay-75" />
-                    <span className="w-1.5 h-1.5 bg-amber-500/50 rounded-full animate-pulse delay-150" />
+                    <span className="w-1.5 h-1.5 bg-primary/50 rounded-full animate-pulse" />
+                    <span className="w-1.5 h-1.5 bg-primary/50 rounded-full animate-pulse delay-75" />
+                    <span className="w-1.5 h-1.5 bg-primary/50 rounded-full animate-pulse delay-150" />
                   </div>
                 </div>
               </motion.div>
@@ -358,15 +358,15 @@ export function AIChatClient() {
         </div>
 
         {/* Floating Input Container */}
-        <div className="p-6 md:p-10 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c] to-transparent pt-20">
+        <div className="p-6 md:p-10 bg-gradient-to-t from-background via-background to-transparent pt-20">
           <form 
             onSubmit={handleSend}
             className="max-w-4xl mx-auto relative group"
           >
             {/* Input Background Glow */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/0 via-amber-500/5 to-amber-500/0 rounded-3xl blur-xl opacity-0 group-focus-within:opacity-100 transition-all duration-700" />
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 rounded-3xl blur-xl opacity-0 group-focus-within:opacity-100 transition-all duration-700" />
             
-            <div className="relative flex items-end gap-3 bg-[#141417] border border-white/10 rounded-2xl p-2 pl-6 focus-within:border-amber-500/40 transition-all duration-500 shadow-2xl">
+            <div className="relative flex items-end gap-3 bg-card border border-border rounded-2xl p-2 pl-6 focus-within:border-primary/40 transition-all duration-500 shadow-2xl">
               <textarea
                 rows={1}
                 value={input}
@@ -378,13 +378,13 @@ export function AIChatClient() {
                   }
                 }}
                 placeholder={isLoading ? t('thinking') : t('inputPlaceholder')}
-                className="flex-1 bg-transparent border-none focus:ring-0 py-4 text-[15px] text-white placeholder:text-slate-600 resize-none min-h-[56px] max-h-32 scrollbar-none"
+                className="flex-1 bg-transparent border-none focus:ring-0 py-4 text-[15px] text-foreground placeholder:text-muted-foreground/50 resize-none min-h-[56px] max-h-32 scrollbar-none"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="h-12 w-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center transition-all hover:scale-105 active:scale-95 disabled:opacity-0 disabled:scale-90 shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+                className="h-12 w-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center transition-all hover:scale-105 active:scale-95 disabled:opacity-0 disabled:scale-90 shadow-lg shadow-primary/20"
               >
                 <Send className="w-5 h-5" />
               </button>

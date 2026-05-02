@@ -216,25 +216,56 @@ export default function POSPage() {
               ))}
             </div>
           ) : filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-3 pb-20 lg:pb-0">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 lg:gap-3 pb-20 lg:pb-0">
               {filteredProducts.map((product) => (
                 <button 
                   key={product.id}
                   onClick={() => addToCart(product)}
-                  className="group bg-card border border-border p-2 lg:p-3 rounded-xl text-left hover:border-amber-500/50 hover:shadow-sm transition-all flex flex-col min-h-[80px] lg:min-h-0 active:scale-95 touch-manipulation"
+                  className="group bg-card border border-border p-2 lg:p-2.5 rounded-2xl text-left hover:border-amber-500/50 hover:shadow-lg hover:shadow-amber-500/5 transition-all flex flex-col min-h-[140px] lg:min-h-[160px] active:scale-[0.98] touch-manipulation overflow-hidden"
                 >
-                  <div className="text-[9px] lg:text-[10px] text-muted-foreground uppercase mb-0.5 truncate">{product.barcode || '—'}</div>
-                  <h3 className="font-medium text-xs lg:text-sm text-foreground leading-tight line-clamp-2 flex-1">{product.name}</h3>
-                  <div className="mt-1.5 lg:mt-2 flex items-center justify-between">
-                    <span className="font-bold text-sm lg:text-base text-foreground">
-                      {Number(product.maxPrice).toLocaleString()}
-                    </span>
-                    <span className={cn(
-                      "text-[9px] lg:text-[10px] font-medium px-1.5 py-0.5 rounded",
-                      product.quantity <= 5 ? "text-red-500 bg-red-500/10" : "text-muted-foreground bg-muted"
-                    )}>
-                      {product.quantity}
-                    </span>
+                  <div className="relative aspect-square w-full rounded-xl bg-muted/30 mb-2 overflow-hidden border border-border/50 group-hover:border-amber-500/20 transition-colors">
+                    {product.imageUrl ? (
+                      <img 
+                        src={product.imageUrl} 
+                        alt={product.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = 'https://placehold.co/100x100/1e293b/fbbf24?text=📦';
+                        }}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-muted-foreground/20">
+                        <PackageSearch className="w-8 h-8" />
+                      </div>
+                    )}
+                    <div className="absolute top-1 right-1">
+                      <span className={cn(
+                        "text-[8px] lg:text-[9px] font-black px-1.5 py-0.5 rounded-lg backdrop-blur-md border",
+                        product.quantity <= 5 
+                          ? "bg-red-500/10 text-red-500 border-red-500/20" 
+                          : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                      )}>
+                        {product.quantity}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="text-[8px] lg:text-[9px] font-black text-muted-foreground uppercase tracking-wider mb-0.5 truncate opacity-50">{product.barcode || 'NO BARCODE'}</div>
+                      <h3 className="font-bold text-[11px] lg:text-[12px] text-foreground leading-tight line-clamp-2 group-hover:text-amber-500 transition-colors">{product.name}</h3>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between">
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase tracking-tighter leading-none mb-0.5">Price</span>
+                        <span className="font-black text-xs lg:text-sm text-foreground tracking-tight">
+                          {Number(product.maxPrice).toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="w-6 h-6 rounded-lg bg-amber-500/10 flex items-center justify-center group-hover:bg-amber-500 transition-colors">
+                        <Plus className="w-3.5 h-3.5 text-amber-500 group-hover:text-white" />
+                      </div>
+                    </div>
                   </div>
                 </button>
               ))}

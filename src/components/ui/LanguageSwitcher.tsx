@@ -4,19 +4,15 @@ import { useLocale } from 'next-intl';
 import { locales, type Locale } from '@/i18n/config';
 import { Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useRouter } from 'next/navigation';
-
-function setLocaleCookie(locale: string) {
-  document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;
-}
+import { useRouter, usePathname } from '@/i18n/navigation';
 
 export function LanguageSwitcher() {
   const current = useLocale() as Locale;
-
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleChange = (locale: Locale) => {
-    setLocaleCookie(locale);
+    document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000`;
     router.refresh();
   };
 

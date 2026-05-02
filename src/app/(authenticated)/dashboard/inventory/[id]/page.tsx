@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Loading } from '@/components/ui/Loading';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();

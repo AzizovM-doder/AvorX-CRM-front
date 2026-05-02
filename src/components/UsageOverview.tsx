@@ -3,7 +3,7 @@
 import React from 'react';
 import { useSubscription } from '../hooks/useSubscription';
 import { Package, Users, Zap, AlertCircle } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 export const UsageOverview: React.FC = () => {
   const { checkLimit, currentTier, isLoading } = useSubscription();

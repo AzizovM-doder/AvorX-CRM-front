@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter, usePathname } from '@/i18n/navigation';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { Loading } from '@/components/ui/Loading';
@@ -14,7 +14,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    const publicPaths = ['/login', '/register', '/tj', '/ru', '/en', '/tj/', '/ru/', '/en/'];
+    const publicPaths = ['/login', '/register', '/', '/landing'];
     const isPublicPath = publicPaths.includes(pathname);
     
     if (isAuthenticated && isPublicPath) {
@@ -39,7 +39,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     }
   }, [isAuthenticated, user, pathname, router]);
 
-  const publicPaths = ['/login', '/register', '/tj', '/ru', '/en', '/tj/', '/ru/', '/en/'];
+  const publicPaths = ['/login', '/register', '/', '/landing'];
   const isPublicPath = publicPaths.includes(pathname);
 
   // Prevent hydration mismatch: initially render children on server

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { 
@@ -22,7 +22,7 @@ import {
   UserPlus,
   Trash2
 } from 'lucide-react';
-import { useGetStoresQuery, useUpdateStoreMutation } from '@/store/api/superadminApi';
+import { useAdminGetStoresQuery, useUpdateStoreMutation } from '@/store/api/superadminApi';
 import { useGetStoresQuery as useGetManagedStoresQuery, useRenameStoreMutation, useDeleteStoreMutation, useCreateStoreMutation as useCreateManagedStoreMutation } from '@/store/api/storesApi';
 import { useGetManagedSellersQuery, useMoveSellerMutation } from '@/store/api/usersApi';
 import { toast } from 'sonner';
@@ -41,7 +41,7 @@ export default function StoresPage() {
   const isManager = user?.role === 'MANAGER';
 
   // SuperAdmin Data
-  const { data: adminStores, isLoading: adminLoading } = useGetStoresQuery({}, { skip: !isAdmin || !mounted });
+  const { data: adminStores, isLoading: adminLoading } = useAdminGetStoresQuery({}, { skip: !isAdmin || !mounted });
 
   // Manager Data
   const { data: managedStores, isLoading: managedLoading } = useGetManagedStoresQuery(undefined, { skip: !isManager || !mounted });
