@@ -27,7 +27,7 @@ export function InventoryClient() {
   });
   
   const { data: products = [], isLoading } = useGetProductsQuery({
-    storeId: selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined),
+    storeId: (selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined)) ?? undefined,
     search: filters.search || undefined,
     minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
     maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,

@@ -46,7 +46,7 @@ const itemSlide = {
     opacity: 0, 
     x: 20, 
     filter: 'blur(10px)',
-    transition: { duration: 0.3, ease: 'easeIn' }
+    transition: { duration: 0.3, ease: 'easeIn' as const }
   }
 };
 

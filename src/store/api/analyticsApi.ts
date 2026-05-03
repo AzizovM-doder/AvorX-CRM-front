@@ -43,15 +43,16 @@ export const analyticsApi = apiSlice.injectEndpoints({
         params,
       }),
     }),
-    getTopProducts: builder.query<TopProduct[], { limit?: number }>({
+    getTopProducts: builder.query<TopProduct[], { limit?: number; storeId?: string }>({
       query: (params) => ({
         url: '/analytics/top-products',
         params,
       }),
     }),
-    getSellerPerformance: builder.query<SellerPerformance[], void>({
-      query: () => ({
+    getSellerPerformance: builder.query<SellerPerformance[], { storeId?: string }>({
+      query: (params) => ({
         url: '/analytics/seller-performance',
+        params,
       }),
     }),
     getAIForecast: builder.query<{ predictedTotal: number; confidence: number; slope: number }, { productId: string; storeId: string; days?: number }>({

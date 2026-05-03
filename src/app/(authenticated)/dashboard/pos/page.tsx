@@ -60,7 +60,7 @@ export default function POSPage() {
   const { user } = useSelector((state: RootState) => state.auth);
   const t = useTranslations('pos');
   const { data: products = [], isLoading: isLoadingProducts } = useGetProductsQuery({
-    storeId: selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined)
+    storeId: (selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined)) ?? undefined
   });
   const { data: customers = [] } = useGetCustomersQuery();
   const [createTransaction, { isLoading: isSubmitting }] = useCreateTransactionMutation();

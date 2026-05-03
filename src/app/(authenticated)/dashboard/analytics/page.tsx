@@ -48,7 +48,7 @@ export default function AnalyticsPage() {
   
   const isSuperAdmin = user?.role === 'SUPERADMIN';
   const isManager = user?.role === 'MANAGER';
-  const storeId = selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined);
+  const storeId = (selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined)) ?? undefined;
 
   const { data: summary, isLoading: isSummaryLoading } = useGetAnalyticsSummaryQuery({ storeId }, { skip: !user });
   const { data: trends } = useGetAnalyticsTrendsQuery({ storeId }, { skip: !storeId });
@@ -190,7 +190,7 @@ export default function AnalyticsPage() {
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
+                transition={{ duration: 0.3, ease: 'easeIn' as const }}
                 className="bg-slate-900/40 border border-white/5 rounded-[2.5rem] overflow-hidden backdrop-blur-xl shadow-2xl shadow-black/20"
               >
                 <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
