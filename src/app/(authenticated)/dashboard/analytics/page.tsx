@@ -40,15 +40,20 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Loading } from '@/components/ui/Loading';
 
+import { StoreSelector } from '@/components/dashboard/StoreSelector';
+
 export default function AnalyticsPage() {
   const user = useSelector((state: RootState) => state.auth.user);
-  const storeId = user?.storeId || undefined;
+  const [selectedStoreId, setSelectedStoreId] = React.useState<string | null>(null);
+  
   const isSuperAdmin = user?.role === 'SUPERADMIN';
+  const isManager = user?.role === 'MANAGER';
+  const storeId = selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined);
 
-  const { data: summary, isLoading: isSummaryLoading } = useGetAnalyticsSummaryQuery({ storeId }, { skip: !storeId });
+  const { data: summary, isLoading: isSummaryLoading } = useGetAnalyticsSummaryQuery({ storeId }, { skip: !user });
   const { data: trends } = useGetAnalyticsTrendsQuery({ storeId }, { skip: !storeId });
-  const { data: topProducts } = useGetTopProductsQuery({ limit: 5 }, { skip: !storeId });
-  const { data: sellerPerformance } = useGetSellerPerformanceQuery(undefined, { skip: !storeId });
+  const { data: topProducts } = useGetTopProductsQuery({ storeId, limit: 5 }, { skip: !storeId });
+  const { data: sellerPerformance } = useGetSellerPerformanceQuery({ storeId }, { skip: !storeId });
   const { data: systemOverview, isLoading: isSystemLoading } = useGetSystemOverviewQuery(
     undefined,
     { skip: !isSuperAdmin }
@@ -73,10 +78,18 @@ export default function AnalyticsPage() {
             {title}
           </h1>
         </div>
-        <p className="text-muted-foreground text-[10px] md:text-xs font-black uppercase tracking-[0.3em] flex items-center gap-2 pl-1">
-          <span className={cn("w-1 h-1 rounded-full", `bg-${color}-500`)} />
-          {subtitle}
-        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <p className="text-muted-foreground text-[10px] md:text-xs font-black uppercase tracking-[0.3em] flex items-center gap-2 pl-1">
+            <span className={cn("w-1 h-1 rounded-full", `bg-${color}-500`)} />
+            {subtitle}
+          </p>
+          {(isSuperAdmin || isManager) && (
+            <StoreSelector 
+              selectedStoreId={selectedStoreId} 
+              onSelect={setSelectedStoreId} 
+            />
+          )}
+        </div>
       </div>
       
       <div className="flex items-center gap-3 bg-slate-900/50 backdrop-blur-xl border border-white/5 p-1.5 rounded-2xl">

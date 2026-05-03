@@ -65,6 +65,7 @@ export function ProductModal({ isOpen, onClose, editData, defaultStoreId }: Prod
         quantity: Number(editData.quantity),
         minStock: Number(editData.minStock || 5),
         description: editData.description || '',
+        storeId: editData.storeId,
       });
     } else {
       reset({

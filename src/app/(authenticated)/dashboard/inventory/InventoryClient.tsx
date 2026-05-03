@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { Package, Plus, Search, AlertTriangle, Loader2, Edit2, Trash2 } from 'lucide-react';
 import { ProductModal } from '@/components/inventory/ProductModal';
+import AddStockModal from '@/components/inventory/AddStockModal';
 import { useDeleteProductMutation } from '@/store/api/productsApi';
 import { toast } from 'sonner';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
@@ -26,7 +27,7 @@ export function InventoryClient() {
   });
   
   const { data: products = [], isLoading } = useGetProductsQuery({
-    storeId: selectedStoreId || undefined,
+    storeId: selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined),
     search: filters.search || undefined,
     minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
     maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
@@ -36,6 +37,7 @@ export function InventoryClient() {
   
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
+  const [stockUpdateProduct, setStockUpdateProduct] = useState<any>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [defectiveProduct, setDefectiveProduct] = useState<{ id: string; name: string; quantity: number } | null>(null);
 
@@ -275,6 +277,13 @@ export function InventoryClient() {
                           <Search size={18} />
                         </Link>
                         <button 
+                          onClick={() => setStockUpdateProduct(product)}
+                          className="p-2 text-emerald-400 hover:bg-emerald-400/10 rounded-xl transition-all"
+                          title={t('addStock')}
+                        >
+                          <Plus size={18} />
+                        </button>
+                        <button 
                           onClick={() => setDefectiveProduct({ id: product.id, name: product.name, quantity: product.quantity })}
                           className="p-2 text-amber-400 hover:bg-amber-400/10 rounded-xl transition-all"
                           title={t('defective')}
@@ -325,6 +334,12 @@ export function InventoryClient() {
         isOpen={!!defectiveProduct}
         onClose={() => setDefectiveProduct(null)}
         product={defectiveProduct}
+      />
+
+      <AddStockModal
+        isOpen={!!stockUpdateProduct}
+        onClose={() => setStockUpdateProduct(null)}
+        product={stockUpdateProduct}
       />
     </>
   );

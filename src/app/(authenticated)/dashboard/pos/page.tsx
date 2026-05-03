@@ -37,8 +37,11 @@ interface CartItem {
   stock: number;
 }
 
+import { StoreSelector } from '@/components/dashboard/StoreSelector';
+
 export default function POSPage() {
   const [search, setSearch] = useState('');
+  const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [customerId, setCustomerId] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<'CASH' | 'CARD' | 'DEBT'>('CASH');
@@ -56,7 +59,9 @@ export default function POSPage() {
   
   const { user } = useSelector((state: RootState) => state.auth);
   const t = useTranslations('pos');
-  const { data: products = [], isLoading: isLoadingProducts } = useGetProductsQuery();
+  const { data: products = [], isLoading: isLoadingProducts } = useGetProductsQuery({
+    storeId: selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined)
+  });
   const { data: customers = [] } = useGetCustomersQuery();
   const [createTransaction, { isLoading: isSubmitting }] = useCreateTransactionMutation();
   const [createCustomer, { isLoading: isCreatingCustomer }] = useCreateCustomerMutation();
@@ -158,7 +163,7 @@ export default function POSPage() {
     try {
       const payload: any = {
         idempotencyKey: crypto.randomUUID(),
-        storeId: user.storeId!,
+        storeId: selectedStoreId || user.storeId!,
         sellerId: user.id,
         customerId: customerId || undefined,
         type,
@@ -192,7 +197,13 @@ export default function POSPage() {
       {/* Products Column */}
       <div className="flex-1 flex flex-col space-y-2 lg:space-y-3 overflow-hidden">
         {/* Mobile-First Minimal Header */}
-        <header className="flex items-center gap-2 lg:gap-3 pb-1 lg:pb-2 px-1">
+        <header className="flex flex-col sm:flex-row sm:items-center gap-3 pb-2 px-1">
+          {(user?.role === 'MANAGER' || user?.role === 'SUPERADMIN') && (
+            <StoreSelector 
+              selectedStoreId={selectedStoreId} 
+              onSelect={setSelectedStoreId} 
+            />
+          )}
           <div className="relative flex-1 max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input 
