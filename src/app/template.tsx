@@ -7,9 +7,11 @@ export default function Template({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   // Auth pages handle their own animations via AuthSwiper — skip template transition
-  const isAuthRoute = pathname === '/login' || pathname === '/register';
-  // Dashboard handles inner-content animations separately so the sidebar stays fixed
-  const isDashboardRoute = pathname.startsWith('/dashboard') || pathname.startsWith('/subscription-request');
+  const isAuthRoute = pathname.includes('/login') || pathname.includes('/register');
+  
+  // Dashboard handles inner-content animations separately so the sidebar stays fixed.
+  // We use .includes() or regex because next-intl adds locale prefixes (e.g., /tg/dashboard)
+  const isDashboardRoute = pathname.includes('/dashboard') || pathname.includes('/subscription-request');
   
   if (isAuthRoute || isDashboardRoute) return <>{children}</>;
 

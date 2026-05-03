@@ -258,14 +258,33 @@ export default function AnalyticsPage() {
             <AIInsightsCard storeId={storeId} />
           </FeatureGate>
 
-          {/* Stats Grid - 4 Columns Responsive */}
+          {/* Stats Grid - Responsive Multi-Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             <StatsCard 
               title="Даромади умумӣ" 
               value={`${summary?.totalRevenue?.toLocaleString() || 0} с.`} 
               icon={DollarSign}
-              color="amber"
+              color="emerald"
               trend={{ value: 12, isPositive: true }}
+            />
+            <StatsCard 
+              title="Фоидаи соф" 
+              value={`${summary?.cleanEarned?.toLocaleString() || 0} с.`} 
+              icon={TrendingUp}
+              color="amber"
+              trend={{ value: 15, isPositive: true }}
+            />
+            <StatsCard 
+              title="Хароҷот (Харид)" 
+              value={`${summary?.spent?.toLocaleString() || 0} с.`} 
+              icon={Package}
+              color="rose"
+            />
+            <StatsCard 
+              title="Қарзҳои додашуда" 
+              value={`${summary?.givenDebt?.toLocaleString() || 0} с.`} 
+              icon={Users}
+              color="amber"
             />
             <StatsCard 
               title="Транзаксияҳо" 
@@ -277,14 +296,20 @@ export default function AnalyticsPage() {
             <StatsCard 
               title="Миёнаи чек" 
               value={`${summary?.avgOrderValue?.toFixed(2) || 0} с.`} 
-              icon={Users}
-              color="emerald"
+              icon={Activity}
+              color="blue"
               trend={{ value: 3, isPositive: false }}
             />
             <StatsCard 
               title="Операторони фаъол" 
               value={sellerPerformance?.length || 0} 
-              icon={Activity}
+              icon={Users}
+              color="purple"
+            />
+            <StatsCard 
+              title="Маҳсулоти беҳтарин" 
+              value={topProducts?.length || 0} 
+              icon={Box}
               color="purple"
             />
           </div>

@@ -2,6 +2,9 @@ import { apiSlice } from './apiSlice';
 
 export interface AnalyticsSummary {
   totalRevenue: number;
+  cleanEarned: number;
+  spent: number;
+  givenDebt: number;
   transactionCount: number;
   avgOrderValue: number;
   paymentMethods: { method: string; amount: number }[];
