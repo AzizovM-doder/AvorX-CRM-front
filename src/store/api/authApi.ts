@@ -37,5 +37,6 @@ export const {
   useLoginMutation, 
   useRegisterMutation, 
   useGenerateTelegramTokenMutation,
-  useGetProfileQuery
+  useGetProfileQuery,
+  useLazyGetProfileQuery
 } = authApi;

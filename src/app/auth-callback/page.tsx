@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useDispatch } from 'react-redux';
 import { setCredentials } from '@/store/slices/authSlice';
-import { useGetProfileQuery } from '@/store/api/authApi';
+import { useLazyGetProfileQuery } from '@/store/api/authApi';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -14,21 +14,24 @@ export default function AuthCallbackPage() {
   const dispatch = useDispatch();
   const token = searchParams.get('token');
 
-  // Skip query if no token yet
-  const { data: user, error, isLoading } = useGetProfileQuery(undefined, {
-    skip: !token,
-  });
+  const [triggerProfile, { data: user, error }] = useLazyGetProfileQuery();
 
   useEffect(() => {
     if (token) {
-      // First, set only the token so apiSlice can use it for subsequent queries
+      // 1. First, set the token in Redux
       dispatch(setCredentials({ token, user: null }));
+      
+      // 2. Then trigger the profile fetch manually
+      // We give Redux a tiny bit of time to update the state
+      setTimeout(() => {
+        triggerProfile();
+      }, 100);
     }
-  }, [token, dispatch]);
+  }, [token, dispatch, triggerProfile]);
 
   useEffect(() => {
     if (user && token) {
-      // Once user data is fetched, update the full credentials
+      // 3. Once user data is received, update full credentials
       dispatch(setCredentials({ token, user }));
       toast.success('Авторизатсия бомуваффақият гузашт');
       router.push('/dashboard');
@@ -37,6 +40,7 @@ export default function AuthCallbackPage() {
 
   useEffect(() => {
     if (error) {
+      console.error('Auth Error:', error);
       toast.error('Хатогӣ ҳангоми авторизатсия');
       router.push('/login');
     }
