@@ -15,9 +15,10 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { useGetPlatformStatsQuery } from '@/store/api/superadminApi';
 import { 
-  useGetAnalyticsSummaryQuery, 
+  useGetAnalyticsSummaryQuery,
   useGetAnalyticsTrendsQuery,
-  useGetManagedStoresSummaryQuery 
+  useGetManagedStoresSummaryQuery,
+  useGetDashboardStatsQuery
 } from '@/store/api/analyticsApi';
 import { UsageOverview } from '@/components/UsageOverview';
 import { StoreSelector } from '@/components/dashboard/StoreSelector';
@@ -81,6 +82,10 @@ export function DashboardClient() {
     storeId: selectedStoreId || undefined,
     limit: 12,
   }, { skip: !mounted });
+  
+  const { data: dashboardStats, isLoading: statsLoading } = useGetDashboardStatsQuery({
+    storeId: selectedStoreId!,
+  }, { skip: !mounted || !selectedStoreId });
 
   const { data: managedStores } = useGetManagedStoresSummaryQuery(undefined, {
     skip: user?.role !== 'MANAGER' || selectedStoreId !== null || !mounted,
@@ -95,14 +100,20 @@ export function DashboardClient() {
   }
 
   const revenueValue = selectedStoreId 
-    ? (summary?.totalRevenue || 0) 
+    ? (dashboardStats?.revenueToday || 0) 
     : (managedStores?.reduce((acc, s) => acc + s.revenueToday, 0) || summary?.totalRevenue || 0);
 
   const transactionValue = selectedStoreId
-    ? (summary?.transactionCount || 0)
+    ? (dashboardStats?.transactionsToday || 0)
     : (managedStores?.reduce((acc, s) => acc + s.transactionsToday, 0) || summary?.transactionCount || 0);
 
-  const lowStockValue = managedStores?.reduce((acc, s) => acc + s.lowStockCount, 0) || 0;
+  const lowStockValue = selectedStoreId
+    ? (dashboardStats?.lowStockCount || 0)
+    : (managedStores?.reduce((acc, s) => acc + s.lowStockCount, 0) || 0);
+
+  const cashBalance = selectedStoreId
+    ? (dashboardStats?.cashBalance || 0)
+    : (managedStores?.reduce((acc, s) => acc + (s as any).cashBalance || 0, 0) || 0); // ManagedStoresSummary might not have cashBalance yet
 
   return (
       <div className="space-y-8">
@@ -300,13 +311,13 @@ export function DashboardClient() {
                 <div className="p-4 bg-background/50 border border-border rounded-2xl">
                   <div className="text-muted-foreground text-xs uppercase font-bold tracking-widest">{t('cashBalance')}</div>
                   <div className="text-2xl font-space font-bold text-emerald-400 mt-1">
-                    {(revenueValue * 0.4).toLocaleString()} TJS
+                    {cashBalance.toLocaleString()} TJS
                   </div>
                 </div>
                 <div className="p-4 bg-background/50 border border-border rounded-2xl">
                   <div className="text-muted-foreground text-xs uppercase font-bold tracking-widest">{t('cardBalance')}</div>
                   <div className="text-2xl font-space font-bold text-blue-400 mt-1">
-                    {(revenueValue * 0.6).toLocaleString()} TJS
+                    {(revenueValue * 0.4).toLocaleString()} TJS
                   </div>
                 </div>
               </div>

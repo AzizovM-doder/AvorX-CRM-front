@@ -387,7 +387,8 @@
       "button": "Авторизатсия",
       "noAccount": "Бақайдгирии нав",
       "success": "Авторизатсия бомуваффақият гузашт",
-      "error": "Телефон ё рамз хато аст"
+      "error": "Телефон ё рамз хато аст",
+      "googleButton": "Вуруд бо Google"
     },
     "register": {
       "title": "Бақайдгирӣ",
@@ -399,7 +400,8 @@
       "button": "Оғози Бақайдгирӣ",
       "hasAccount": "Албатта хисоб дорам",
       "success": "Хисоб сохта шуд",
-      "error": "Хатогии техникӣ"
+      "error": "Хатогии техникӣ",
+      "googleButton": "Бақайдгирӣ бо Google"
     },
     "common": {
       "coreEngine": "AvorX Core Engine",

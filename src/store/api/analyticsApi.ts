@@ -28,6 +28,14 @@ export interface SellerPerformance {
   transactions: number;
 }
 
+export interface DashboardStats {
+  revenueToday: number;
+  transactionsToday: number;
+  lowStockCount: number;
+  cashBalance: number;
+  newCustomersToday: number;
+}
+
 export const analyticsApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
@@ -113,6 +121,12 @@ export const analyticsApi = apiSlice.injectEndpoints({
     }[], void>({
       query: () => '/analytics/managed-stores',
     }),
+    getDashboardStats: builder.query<DashboardStats, { storeId: string }>({
+      query: (params) => ({
+        url: '/analytics/dashboard-stats',
+        params,
+      }),
+    }),
   }),
 });
 
@@ -129,4 +143,5 @@ export const {
   useGetSystemOverviewQuery,
   useSystemChatMutation,
   useGetManagedStoresSummaryQuery,
+  useGetDashboardStatsQuery,
 } = analyticsApi;
