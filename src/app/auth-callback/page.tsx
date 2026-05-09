@@ -20,12 +20,20 @@ export default function AuthCallbackPage() {
   });
 
   useEffect(() => {
-    if (token && user) {
+    if (token) {
+      // First, set only the token so apiSlice can use it for subsequent queries
+      dispatch(setCredentials({ token, user: null }));
+    }
+  }, [token, dispatch]);
+
+  useEffect(() => {
+    if (user && token) {
+      // Once user data is fetched, update the full credentials
       dispatch(setCredentials({ token, user }));
       toast.success('Авторизатсия бомуваффақият гузашт');
       router.push('/dashboard');
     }
-  }, [token, user, dispatch, router]);
+  }, [user, token, dispatch, router]);
 
   useEffect(() => {
     if (error) {

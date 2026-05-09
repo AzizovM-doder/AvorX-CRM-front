@@ -3,7 +3,7 @@ import { RootState } from '../index';
 import { logout } from '../slices/authSlice';
 
 const baseQuery = fetchBaseQuery({ 
-  baseUrl: '/api/v1',
+  baseUrl: process.env.NEXT_PUBLIC_API_URL ? `${process.env.NEXT_PUBLIC_API_URL}/api/v1` : '/api/v1',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as RootState;
     const token = state.auth.token;
