@@ -156,6 +156,7 @@ export function AIChatClient() {
 
   const [input, setInput] = useState('');
   const [apiKeyMissing, setApiKeyMissing] = useState(false);
+  const [selectedModel, setSelectedModel] = useState('meta-llama/llama-3.1-405b-instruct');
   const [storeChat, { isLoading: isStoreChatLoading }] = useAiChatMutation();
   const [systemChat, { isLoading: isSystemChatLoading }] = useSystemChatMutation();
   const isLoading = isStoreChatLoading || isSystemChatLoading;
@@ -195,29 +196,58 @@ export function AIChatClient() {
     const sentInput = input;
     setInput('');
 
+    // Prepare assistant message for streaming
+    const assistantMessageId = (Date.now() + 1).toString();
+    setMessages(prev => [...prev, {
+      id: assistantMessageId,
+      role: 'assistant',
+      content: '',
+      timestamp: new Date()
+    }]);
+
     try {
-      let response: { message: string };
-      if (isSuperAdmin) {
-        response = await systemChat({ message: sentInput }).unwrap();
-      } else {
-        response = await storeChat({ storeId: effectiveStoreId!, message: sentInput }).unwrap();
+      const token = localStorage.getItem('token');
+      const url = `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1'}/ai-analytics/stream?storeId=${effectiveStoreId}&message=${encodeURIComponent(sentInput)}&model=${selectedModel}`;
+      
+      const response = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (!response.ok) throw new Error('Streaming failed');
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+      let fullContent = '';
+
+      if (reader) {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value);
+          // SSE data format is "data: content\n\n"
+          const lines = chunk.split('\n');
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              const content = line.replace('data: ', '').trim();
+              if (content) {
+                fullContent += content;
+                setMessages(prev => prev.map(m => 
+                  m.id === assistantMessageId ? { ...m, content: fullContent } : m
+                ));
+              }
+            }
+          }
+        }
       }
-
-      if (response.message?.includes('API key missing')) setApiKeyMissing(true);
-
-      setMessages(prev => [...prev, {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: response.message,
-        timestamp: new Date()
-      }]);
     } catch (err: any) {
-      setMessages(prev => [...prev, {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: err?.data?.message || t('error'),
-        timestamp: new Date()
-      }]);
+      setMessages(prev => prev.map(m => 
+        m.id === assistantMessageId 
+          ? { ...m, content: 'Хатогӣ дар вақти ҷараёни маълумот. Лутфан дубора кӯшиш кунед.' } 
+          : m
+      ));
     }
   };
 
@@ -317,6 +347,30 @@ export function AIChatClient() {
               <p className="text-[9px] font-mono text-muted-foreground uppercase tracking-[0.2em] hidden sm:block">{t('ready')}</p>
             </div>
           </div>
+
+          {/* Model Selector */}
+          <div className="hidden md:flex bg-muted/50 p-1 rounded-xl border border-border">
+            {[
+              { id: 'meta-llama/llama-3.1-405b-instruct', label: 'Llama 405B', icon: Cpu },
+              { id: 'anthropic/claude-3.5-sonnet', label: 'Claude 3.5', icon: Crown },
+              { id: 'google/gemini-pro-1.5', label: 'Gemini 1.5', icon: Sparkles },
+            ].map(model => (
+              <button
+                key={model.id}
+                onClick={() => setSelectedModel(model.id)}
+                className={cn(
+                  "flex items-center gap-2 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all",
+                  selectedModel === model.id 
+                    ? "bg-card text-primary shadow-sm border border-border" 
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <model.icon className="w-3 h-3" />
+                {model.label}
+              </button>
+            ))}
+          </div>
+
           <button 
             onClick={() => setMessages([messages[0]])}
             className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/5 rounded-lg transition-all"

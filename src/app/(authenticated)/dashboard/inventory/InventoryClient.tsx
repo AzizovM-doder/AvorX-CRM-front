@@ -14,6 +14,9 @@ import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import DefectiveModal from '@/components/inventory/DefectiveModal';
 import { StoreSelector } from '@/components/dashboard/StoreSelector';
 import { useTranslations } from 'next-intl';
+import { useSemanticSearchMutation } from '@/store/api/analyticsApi';
+import { Sparkles, X } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export function InventoryClient() {
   const { user } = useSelector((state: RootState) => state.auth);
@@ -34,6 +37,8 @@ export function InventoryClient() {
     inStock: filters.inStock === 'all' ? undefined : filters.inStock
   });
   const [deleteProduct, { isLoading: isDeleting }] = useDeleteProductMutation();
+  const [semanticSearch, { isLoading: isAiSearching }] = useSemanticSearchMutation();
+  const [aiResults, setAiResults] = useState<any[] | null>(null);
   
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
@@ -53,6 +58,7 @@ export function InventoryClient() {
       maxPrice: '',
       inStock: 'all'
     });
+    setAiResults(null);
   };
 
   const handleEdit = (product: any) => {
@@ -79,6 +85,28 @@ export function InventoryClient() {
     setIsModalOpen(false);
     setEditingProduct(null);
   };
+
+  const handleAiSearch = async () => {
+    if (!filters.search.trim()) return;
+    
+    const storeId = (selectedStoreId || (user?.role === 'SELLER' ? user.storeId : undefined)) ?? undefined;
+    if (!storeId) {
+      toast.error('Лутфан аввал мағозаро интихоб кунед.');
+      return;
+    }
+
+    try {
+      const results = await semanticSearch({ storeId, query: filters.search }).unwrap();
+      setAiResults(results);
+      if (results.length === 0) {
+        toast.info('Ҳеҷ чиз бо ин маъно ёфт нашуд.');
+      }
+    } catch (err) {
+      toast.error('Хатогӣ ҳангоми ҷустуҷӯи AI.');
+    }
+  };
+
+  const displayedProducts = aiResults !== null ? aiResults : products;
 
   return (
     <>
@@ -126,10 +154,27 @@ export function InventoryClient() {
               </div>
               <div className="flex items-center gap-2 w-full md:w-auto px-2 pb-2 md:pb-0">
                 <button
+                  onClick={handleAiSearch}
+                  disabled={isAiSearching || !filters.search.trim()}
+                  className={cn(
+                    "flex items-center gap-2 px-6 py-4 rounded-2xl font-bold transition-all shadow-lg active:scale-95 disabled:opacity-50",
+                    aiResults 
+                      ? "bg-amber-500/20 text-amber-500 border border-amber-500/30" 
+                      : "bg-primary text-primary-foreground hover:shadow-primary/20"
+                  )}
+                >
+                  {isAiSearching ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <Sparkles className={cn("w-5 h-5", !aiResults && "animate-pulse")} />
+                  )}
+                  {aiResults ? 'AI Active' : 'AI Magic'}
+                </button>
+                <button
                   onClick={clearFilters}
                   className="px-6 py-4 rounded-2xl font-black text-[10px] text-muted-foreground hover:text-foreground uppercase tracking-widest transition-all border border-transparent hover:border-border whitespace-nowrap"
                 >
-                  {t('clear')}
+                  {aiResults ? <X className="w-4 h-4" /> : t('clear')}
                 </button>
               </div>
             </div>
@@ -205,18 +250,18 @@ export function InventoryClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/50">
-                {isLoading ? (
+                {(isLoading || isAiSearching) ? (
                   <tr>
                     <td colSpan={5} className="px-6 py-12 text-center text-muted-foreground">
                       <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 opacity-20" />
                       {t('loading')}
                     </td>
                   </tr>
-                ) : products.length === 0 ? (
+                ) : displayedProducts.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-6 py-12 text-center text-muted-foreground font-medium">{t('noProducts')}</td>
                   </tr>
-                ) : products.map((product) => (
+                ) : displayedProducts.map((product) => (
                   <tr key={product.id} className="hover:bg-muted/30 transition-colors group">
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">

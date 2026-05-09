@@ -111,6 +111,13 @@ export const analyticsApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+    semanticSearch: builder.mutation<any[], { storeId: string; query: string }>({
+      query: (body) => ({
+        url: '/ai-analytics/semantic-search',
+        method: 'POST',
+        body,
+      }),
+    }),
     getManagedStoresSummary: builder.query<{
       id: string;
       name: string;
@@ -144,4 +151,5 @@ export const {
   useSystemChatMutation,
   useGetManagedStoresSummaryQuery,
   useGetDashboardStatsQuery,
+  useSemanticSearchMutation,
 } = analyticsApi;
