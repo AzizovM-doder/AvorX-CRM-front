@@ -51,8 +51,8 @@ const StatWidget = ({ label, value, icon: Icon, color, trend }: any) => (
         <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{label}</p>
         <h3 className={cn("text-xl font-bold tracking-tight", color)}>{value}</h3>
       </div>
-      <div className={cn("p-2 rounded-lg bg-muted border border-border group-hover:border-primary/20 group-hover:bg-primary/5 transition-all duration-500", color)}>
-        <Icon className="w-4 h-4" />
+      <div className={cn("p-2 rounded-lg bg-muted border border-border group-hover:border-primary/20 group-hover:bg-primary/5 transition-all duration-500")}>
+        <Icon className={cn("w-4 h-4", color)} />
       </div>
     </div>
     {trend && (
@@ -101,13 +101,13 @@ const MessageBubble = ({ msg, isSuperAdmin }: { msg: Message, isSuperAdmin: bool
         <div className={cn(
           "relative px-5 py-4 rounded-2xl text-[15px] leading-relaxed transition-all duration-500",
           !isAI
-            ? "bg-primary/10 border border-primary/20 text-foreground rounded-tr-none shadow-xl"
-            : "bg-card/80 backdrop-blur-sm border border-border text-foreground rounded-tl-none group-hover:border-primary/20"
+            ? "bg-primary/10 border border-primary/20 text-foreground rounded-tr-none shadow-lg shadow-primary/5"
+            : "bg-card/40 backdrop-blur-md border border-border/50 text-foreground rounded-tl-none group-hover:border-primary/20 group-hover:bg-card/60"
         )}>
           {/* Subtle Monospace Pattern for AI messages */}
           {isAI && (
             <div className="absolute top-0 right-0 p-1 opacity-10 pointer-events-none">
-              <Terminal className="w-3 h-3" />
+              <Terminal className="w-3 h-3 text-primary" />
             </div>
           )}
           
@@ -119,7 +119,7 @@ const MessageBubble = ({ msg, isSuperAdmin }: { msg: Message, isSuperAdmin: bool
           "flex items-center gap-3 mt-2 px-1 text-[9px] font-mono uppercase tracking-[0.15em] text-muted-foreground transition-opacity",
           !isAI ? "flex-row-reverse" : "flex-row"
         )}>
-          <span className="font-bold text-muted-foreground/80">{!isAI ? 'OPERATOR' : 'AVORX INTELLIGENCE CORE'}</span>
+          <span className="font-bold text-primary/70">{!isAI ? 'OPERATOR' : 'AVORX INTELLIGENCE CORE'}</span>
           <span className="w-1 h-1 bg-border rounded-full" />
           <span>{msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
         </div>
@@ -231,14 +231,14 @@ export function AIChatClient() {
           {/* System Header */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-amber-500" />
+              <div className="w-10 h-10 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <h2 className="text-sm font-mono font-bold tracking-widest uppercase">{t('title')}</h2>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[9px] font-mono text-slate-500 uppercase">{t('ready')} · V3.1</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+                  <span className="text-[9px] font-mono text-muted-foreground uppercase">{t('ready')} · V3.1</span>
                 </div>
               </div>
             </div>
@@ -358,15 +358,15 @@ export function AIChatClient() {
         </div>
 
         {/* Floating Input Container */}
-        <div className="p-6 md:p-10 bg-gradient-to-t from-background via-background to-transparent pt-20">
+        <div className="p-6 md:p-10 bg-gradient-to-t from-background via-background to-transparent pt-20 border-t border-border/10">
           <form 
             onSubmit={handleSend}
             className="max-w-4xl mx-auto relative group"
           >
             {/* Input Background Glow */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 rounded-3xl blur-xl opacity-0 group-focus-within:opacity-100 transition-all duration-700" />
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0 rounded-3xl blur-2xl opacity-0 group-focus-within:opacity-100 transition-all duration-1000" />
             
-            <div className="relative flex items-end gap-3 bg-card border border-border rounded-2xl p-2 pl-6 focus-within:border-primary/40 transition-all duration-500 shadow-2xl">
+            <div className="relative flex items-end gap-3 bg-card/60 backdrop-blur-xl border border-border/60 rounded-2xl p-2 pl-6 focus-within:border-primary/40 focus-within:bg-card/80 transition-all duration-500 shadow-2xl">
               <textarea
                 rows={1}
                 value={input}
@@ -378,25 +378,25 @@ export function AIChatClient() {
                   }
                 }}
                 placeholder={isLoading ? t('thinking') : t('inputPlaceholder')}
-                className="flex-1 bg-transparent border-none focus:ring-0 py-4 text-[15px] text-foreground placeholder:text-muted-foreground/50 resize-none min-h-[56px] max-h-32 scrollbar-none"
+                className="flex-1 bg-transparent border-none focus:ring-0 py-4 text-[15px] text-foreground placeholder:text-muted-foreground/40 resize-none min-h-[56px] max-h-32 scrollbar-none"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="h-12 w-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center transition-all hover:scale-105 active:scale-95 disabled:opacity-0 disabled:scale-90 shadow-lg shadow-primary/20"
+                className="h-12 w-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center transition-all hover:scale-105 active:scale-95 disabled:opacity-30 disabled:scale-95 shadow-lg shadow-primary/20"
               >
                 <Send className="w-5 h-5" />
               </button>
             </div>
 
             {/* Hint bar */}
-            <div className="flex items-center justify-center gap-4 mt-4 opacity-0 group-focus-within:opacity-100 transition-opacity duration-700">
-              <div className="flex items-center gap-2 text-[9px] font-mono text-slate-600 uppercase tracking-widest">
-                <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded">Enter</kbd>
+            <div className="flex items-center justify-center gap-4 mt-4 opacity-0 group-focus-within:opacity-60 transition-opacity duration-700">
+              <div className="flex items-center gap-2 text-[9px] font-mono text-muted-foreground uppercase tracking-widest">
+                <kbd className="px-1.5 py-0.5 bg-primary/5 border border-primary/20 rounded text-primary/70">Enter</kbd>
                 <span>to transmit</span>
-                <span className="mx-2">|</span>
-                <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded">Shift+Enter</kbd>
+                <span className="mx-2 text-border">|</span>
+                <kbd className="px-1.5 py-0.5 bg-primary/5 border border-primary/20 rounded text-primary/70">Shift+Enter</kbd>
                 <span>for newline</span>
               </div>
             </div>
