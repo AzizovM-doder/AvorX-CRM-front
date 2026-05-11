@@ -84,8 +84,8 @@ export default function AuthSwiper({ initialMode }: { initialMode: AuthMode }) {
   const [mounted, setMounted] = useState(false);
   const isLogin = mode === 'login';
 
-  const [loginPhone, setLoginPhone] = useState('902374422');
-  const [loginPass, setLoginPass] = useState('Azizov.2009');
+  const [loginPhone, setLoginPhone] = useState('');
+  const [loginPass, setLoginPass] = useState('');
   const [regName, setRegName] = useState('');
   const [regPhone, setRegPhone] = useState('');
   const [regPass, setRegPass] = useState('');
